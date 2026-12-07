@@ -1,0 +1,188 @@
+[
+ {
+  "id": "spoon",
+  "short": "tager maden fra skeen",
+  "text": "Tager maden fra skeen og synker den",
+  "typ": 4.5,
+  "typText": "4-6 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 9
+   },
+   {
+    "book": "mts",
+    "page": 13
+   },
+   {
+    "book": "mtb",
+    "page": "6–7"
+   }
+  ]
+ },
+ {
+  "id": "support",
+  "short": "sidder med støtte",
+  "text": "Sidder med støtte i højstolen",
+  "typ": 5,
+  "typText": "4-6 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 8
+   },
+   {
+    "book": "mts",
+    "page": 17
+   },
+   {
+    "book": "mtb",
+    "page": "6–7"
+   }
+  ]
+ },
+ {
+  "id": "cup",
+  "short": "drikker slurke af kop",
+  "text": "Drikker små slurke af kop med hjælp",
+  "typ": 6,
+  "typText": "5-6 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 87
+   },
+   {
+    "book": "mtb",
+    "page": "34–35"
+   },
+   {
+    "book": "sb",
+    "page": 83
+   }
+  ]
+ },
+ {
+  "id": "palm",
+  "short": "griber maden med hele hånden",
+  "text": "Griber om maden med hele hånden og får den i munden",
+  "typ": 6,
+  "typText": "ca. 6 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "id": "chew",
+  "short": "øver sig i at tygge",
+  "text": "Øver sig i at tygge med tunge og kæber",
+  "typ": 6.5,
+  "typText": "6-7 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 17
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "sit",
+  "short": "sidder selv",
+  "text": "Sidder selv i højstolen",
+  "typ": 7.5,
+  "typText": "7-8 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "pincer",
+  "short": "har pincetgreb",
+  "text": "Tager små ting med tommel- og pegefinger (pincetgreb)",
+  "typ": 8,
+  "typText": "7-8 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "chewwell",
+  "short": "tygger godt",
+  "text": "Tygger godt og klarer små, bløde stykker",
+  "typ": 8,
+  "typText": "ca. 8 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mts",
+    "page": 22
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "bite",
+  "short": "bider af rugbrød",
+  "text": "Bider et stykke af rugbrødet",
+  "typ": 9,
+  "typText": "9-12 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 25
+   },
+   {
+    "book": "mtb",
+    "page": "14–15"
+   }
+  ]
+ },
+ {
+  "id": "spoonself",
+  "short": "øver sig med ske",
+  "text": "Øver sig i at spise selv med ske",
+  "typ": 9.5,
+  "typText": "9-12 mdr.",
+  "sources": [
+   {
+    "book": "mts",
+    "page": 25
+   },
+   {
+    "book": "mtb",
+    "page": "14–15"
+   },
+   {
+    "book": "mtb",
+    "page": "34–35"
+   }
+  ]
+ }
+]

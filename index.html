@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra mælk til familiens mad</title>
+<meta name="description" content="Uofficielt sammendrag af Mad til små, Mad til børn og Sundhedsstyrelsens vejledninger: hvad kan dit barn spise nu, og hvad er det næste skridt? Alle punkter har sidehenvisninger.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c4401f'/%3E%3Cpath d='M20 34c0 7 5 12 12 12s12-5 12-12H20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#proev">Spring til forslagene</a>
+
+<header class="band tint">
+ <div class="wrap hrow">
+  <div>
+   <h1>Fra mælk til familiens mad</h1>
+   <p class="muted lead" style="margin-top:8px">Hvor er dit barn i overgangen fra mælk til familiens mad – og hvad kan I prøve nu? Alt på siden er et kort sammendrag af to hæfter og to af Sundhedsstyrelsens vejledninger. Hver knap som <span class="src" aria-hidden="true">MtS 13</span> åbner kildens PDF på den side, oplysningen kommer fra.</p>
+  </div>
+  <div class="born">
+   <label for="dob">Barnets fødselsdato</label>
+   <div class="row">
+    <input id="dob" type="date" autocomplete="off">
+    <button class="btn ghost small" id="forget" type="button">Ryd</button>
+   </div>
+   <div class="age" id="age" aria-live="polite">Indtast fødselsdato</div>
+   <div class="store-note">Datoen og dine kryds gemmes kun i denne browser (localStorage), så de huskes til næste gang. "Ryd" sletter dem.</div>
+  </div>
+ </div>
+</header>
+
+<nav class="secnav" aria-label="Afsnit">
+ <div class="wrap">
+  <a href="#lineal">Lineal</a><a href="#kan">Kryds</a><a href="#proev">Prøv</a><a href="#pas">Pas på</a><a href="#faser">Faser</a><a href="#soeg">Søg</a>
+ </div>
+</nav>
+
+<main>
+<div class="band">
+ <div class="wrap overview">
+  <section class="card" id="lineal" aria-labelledby="lineal-h">
+   <div class="rhead">
+    <h2 id="lineal-h">Konsistens-linealen</h2>
+    <div class="seg" role="group" aria-label="Tidsrum" id="range">
+     <button type="button" data-range="0" aria-pressed="true">4–12 mdr.</button>
+     <button type="button" data-range="1" aria-pressed="false">1–3 år</button>
+    </div>
+   </div>
+   <div id="rows"></div>
+   <p class="rsum" id="rsum" aria-live="polite"></p>
+   <p class="rnote">Følger skemaet "Måned for måned" i <span id="chart-src"></span>. Tal = måneder. Stiplet = gradvis start. Grøn = passer til barnets alder i dag. Den mørke streg er barnets alder. "›" = fortsætter efter 3 år.</p>
+  </section>
+
+  <section id="kan" aria-labelledby="kan-h">
+   <h2 id="kan-h">Hvad kan dit barn nu?</h2>
+   <p class="muted">Sæt kryds ved det, du ser. Forslagene ændrer sig efter barnets alder og dine kryds. Aldrene er typiske aldre fra kilderne – alle børn er forskellige.</p>
+   <div class="skills" id="skills"></div>
+   <div class="actions">
+    <button class="lnk" id="typical" type="button">Sæt kryds ved det typiske for barnets alder</button>
+    <button class="lnk" id="clear" type="button">Fjern alle kryds</button>
+   </div>
+  </section>
+
+  <section id="proev" aria-labelledby="proev-h">
+   <h2 id="proev-h">Hvad kan barnet prøve?</h2>
+   <div class="cols">
+    <div class="col nowc"><h3><span class="dot" style="background:var(--pea)"></span>Klar til at prøve nu</h3><div id="now-list"></div></div>
+    <div class="col"><h3><span class="dot" style="background:var(--carrot)"></span>Næste skridt</h3><div id="next-list"></div></div>
+   </div>
+   <details class="past"><summary>Tidligere trin, barnet er vokset fra</summary><div class="col" id="past-list"></div></details>
+  </section>
+ </div>
+</div>
+
+<section class="band tint" id="pas" aria-labelledby="pas-h">
+ <div class="wrap">
+  <h2 id="pas-h">Pas på i denne alder – og hver dag</h2>
+  <div class="two">
+   <div class="av"><h3>Undgå eller begræns</h3><div id="avoid"></div></div>
+   <div class="day"><h3>Hver dag</h3><div id="daily"></div></div>
+  </div>
+  <div class="aid" id="aid">
+   <h3>Hvis maden kommer i den gale hals</h3>
+   <p>Opkastningslyde i starten er normale: barnet har endnu ikke lært at styre maden med tungen, så den kommer for langt bagud og udløser opkastningsrefleksen. <span data-src='[{"book":"mts","page":15}]'></span></p>
+   <p>Hold opsyn med barnet under hele måltidet, og lad det aldrig sidde alene med maden. <span data-src='[{"book":"mts","page":23},{"book":"mts","page":113}]'></span></p>
+   <p><strong>Kan barnet ikke hoste maden op:</strong> læg barnet på maven langs din underarm med hovedet lavest (se tegningen i kilden), og giv 5 klask med flad hånd mellem skulderbladene. Hjælper det ikke, så vend barnet om på ryggen og giv 5 tryk på den nederste tredjedel af brystbenet. Bliv ved med at skifte mellem 5 klask og 5 tryk, til maden kommer op. <strong>Trækker barnet ikke vejret: ring 112.</strong> <span data-src='[{"book":"mts","page":23},{"book":"sb","page":84}]'></span></p>
+   <p class="muted">Bekymret for barnets helbred, vækst eller trivsel? Tal med jeres sundhedsplejerske eller læge.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faser" aria-labelledby="faser-h">
+ <div class="wrap">
+  <h2 id="faser-h">Fase for fase</h2>
+  <p class="muted lead">Hvad kilderne beskriver for hver periode, og en typisk dag fra <i>Mad til børn</i>s madplaner.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Perioder"></div>
+  <div class="phase" id="phase" role="tabpanel" tabindex="0"></div>
+ </div>
+</section>
+
+<section class="band tint" id="soeg" aria-labelledby="soeg-h">
+ <div class="wrap">
+  <h2 id="soeg-h">Søg i guiden</h2>
+  <p class="muted lead">Skriv på dansk eller engelsk, fx "hvor store skal stykkerne være", "gulerod", "choking" eller "D-vitamin". Søgningen finder guidens punkter med sidehenvisninger.</p>
+  <form class="sbox" id="sform" role="search">
+   <input id="q" type="search" placeholder="Hvad vil du vide?" autocomplete="off" aria-label="Søg i guiden">
+   <button class="btn" type="submit">Søg</button>
+  </form>
+  <div class="sem" id="sem">
+   <p><strong>Smart søgning (valgfri):</strong> forstår også spørgsmål med andre ord end guidens. Den henter sprogmodellen <span id="sem-model"></span> til din browser – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr, kun når du slår den til. Brug helst wifi. Din søgning bliver i browseren.</p>
+   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning til</button>
+   <progress id="sem-prog" max="100" value="0" hidden></progress>
+   <div class="hint" id="sem-status" aria-live="polite"></div>
+  </div>
+  <div class="hint" id="shint"></div>
+  <div id="results" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band" id="uenige" aria-labelledby="uenige-h">
+ <div class="wrap">
+  <h2 id="uenige-h">Hvor kilderne er uenige</h2>
+  <p class="muted lead">Kilderne er fra 2019 til 2024, og rådene har ændret sig undervejs. Hvor en nyere officiel kilde er tjekket, står den med mærket <span class="tag">Ikke fra hæfterne</span>.</p>
+  <div class="dis" id="dis"></div>
+ </div>
+</section>
+
+<section class="band tint" id="kilder" aria-labelledby="kilder-h">
+ <div class="wrap">
+  <h2 id="kilder-h">Kilder</h2>
+  <p class="muted lead">Sidetallene følger netop disse udgaver. Nyere udgaver kan have andre sidetal.</p>
+  <div class="books" id="books"></div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p><strong>Uofficielt sammendrag.</strong> Siden er ikke lavet af eller godkendt af Sundhedsstyrelsen, Fødevarestyrelsen, Komiteen for Sundhedsoplysning, Mejeriforeningen eller Landbrug &amp; Fødevarer. Den er et kort sammendrag med egne ord og sidehenvisninger, og den erstatter hverken kilderne eller jeres sundhedsplejerske eller læge, som kan se barnet spise.</p>
+  <p>Ingen cookies, ingen statistik og ingen sporing. Fødselsdato og kryds gemmes kun i din egen browser. Kildekode under MIT-licens; hæfterne tilhører deres udgivere.</p>
+ </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="vt">
+ <div class="vh">
+  <b id="vt"></b>
+  <div class="g">
+   <a class="btn small" id="vopen" href="#" target="_blank" rel="noopener">Åbn i ny fane ↗</a>
+   <button class="btn ghost small" id="vclose" type="button" aria-label="Luk">Luk</button>
+  </div>
+ </div>
+ <div class="vbody" id="vbody"></div>
+ <div class="vfoot">Vises siden ikke? Nogle browsere og hjemmesider tillader ikke PDF'er i et vindue – brug "Åbn i ny fane".</div>
+</dialog>
+</body>
+</html>

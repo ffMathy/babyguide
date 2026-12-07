@@ -1,0 +1,454 @@
+[
+ {
+  "id": "d-vitamin",
+  "title": "D-vitamin: til 2 år eller til 4 år",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "10 mikrogram om dagen de første 2 leveår",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 98
+     },
+     {
+      "book": "mts",
+      "page": 104
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "10 mikrogram om dagen fra 2 uger og indtil 4 år; fra 4 år i vinterhalvåret",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "20–21"
+     },
+     {
+      "book": "mtb",
+      "page": "34–35"
+     }
+    ]
+   },
+   {
+    "who": "Sunde børn",
+    "year": 2021,
+    "text": "Alle børn året rundt, til de fylder 4 år",
+    "sources": [
+     {
+      "book": "sb",
+      "page": 40
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Fra 2 uger til 2 år",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 89
+     }
+    ]
+   }
+  ],
+  "official": {
+   "text": "Officiel anbefaling i dag: 10 µg dagligt fra 2 uger til 4 år",
+   "ref": "sundhed-d"
+  }
+ },
+ {
+  "id": "rovfisk",
+  "title": "Store rovfisk: til 14 år eller til 3 år",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Dåsetun tidligst fra 3 år; tunbøffer og andre store rovfisk først fra 14 år",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 29
+     },
+     {
+      "book": "mts",
+      "page": 94
+     },
+     {
+      "book": "mts",
+      "page": 100
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Teksten siger 'under 3 år' – men hæftets eget skema siger, at børn under 14 år bør undgå store rovfisk",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "12–13"
+     },
+     {
+      "book": "mtb",
+      "page": "16–17"
+     },
+     {
+      "book": "mtb",
+      "page": "34–35"
+     }
+    ]
+   },
+   {
+    "who": "Sunde børn",
+    "year": 2021,
+    "text": "Ingen tun – hverken bøffer eller dåse – og ingen store rovfisk under 3 år",
+    "sources": [
+     {
+      "book": "sb",
+      "page": 85
+     }
+    ]
+   }
+  ],
+  "note": "Ingen af kilderne siger noget, der strider mod at vente til 14 år med tunbøffer og store rovfisk."
+ },
+ {
+  "id": "aeg",
+  "title": "Æg: fra 6 måneder eller 4-6 måneder",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Fra 6 måneder",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 22
+     },
+     {
+      "book": "mts",
+      "page": 93
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Fra 4-6 måneder, et par gange om ugen, for at forebygge æggeallergi",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "8–9"
+     },
+     {
+      "book": "mtb",
+      "page": "28–29"
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Fra 6 måneder",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 55
+     }
+    ]
+   }
+  ],
+  "official": {
+   "text": "Officiel anbefaling i dag: introducér æg ved 4-6 måneder",
+   "ref": "sundhed-mme"
+  }
+ },
+ {
+  "id": "allergi-mme",
+  "title": "Modermælkserstatning til børn disponeret for allergi",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Højt hydrolyseret erstatning indtil 4 måneder, hvis barnet ikke kan ammes fuldt",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 98
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Undgå almindelig erstatning kun i første leveuge; fra 2. uge kan alle børn få almindelig erstatning",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "4–5"
+     },
+     {
+      "book": "mtb",
+      "page": "28–29"
+     }
+    ]
+   },
+   {
+    "who": "Sunde børn",
+    "year": 2021,
+    "text": "Speciel erstatning, der forebygger mælkeallergi, hvis barnet ikke ammes fuldt de første 4 måneder",
+    "sources": [
+     {
+      "book": "sb",
+      "page": 37
+     },
+     {
+      "book": "sb",
+      "page": 48
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Højt hydrolyseret erstatning til fulde 4 måneder",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 81
+     },
+     {
+      "book": "hb",
+      "page": 82
+     }
+    ]
+   }
+  ],
+  "official": {
+   "text": "Officiel anbefaling i dag: undgå almindelig komælksbaseret erstatning i første leveuge – for alle børn, uanset disposition",
+   "ref": "sundhed-mme"
+  }
+ },
+ {
+  "id": "jern-vegetar",
+  "title": "Jerndråber til vegetarbørn, der ammes",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Indtil 1 år (s. 108: i hele overgangsperioden)",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 21
+     },
+     {
+      "book": "mts",
+      "page": 103
+     },
+     {
+      "book": "mts",
+      "page": 108
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Indtil 9 måneder",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "32–33"
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "I hele overgangsperioden",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 76
+     }
+    ]
+   }
+  ],
+  "note": "Tal med sundhedsplejersken om jerntilskud."
+ },
+ {
+  "id": "kanel",
+  "title": "Kanel",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Begræns det; risengrød med kanelsukker kan stadig indgå i en varieret kost",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 29
+     },
+     {
+      "book": "mts",
+      "page": 103
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Undgå ved 6-9 måneder; ikke regelmæssigt ved 9-12 måneder; kun ved særlige lejligheder ved 1-2 år",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "12–13"
+     },
+     {
+      "book": "mtb",
+      "page": "16–17"
+     },
+     {
+      "book": "mtb",
+      "page": "20–21"
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Kanelsukker på risengrød i begrænset omfang og med svag kanelsmag",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 59
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frosne-baer",
+  "title": "Frosne bær",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Kog frosne hindbær 1 minut; andre frosne bær, hvis du vil være helt sikker",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 100
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Alle frosne bær skal have et hurtigt opkog",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "8–9"
+     },
+     {
+      "book": "mtb",
+      "page": "12–13"
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Kog frosne bær et minut, før de spises",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 57
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hele-groentsager",
+  "title": "Hele, kogte grøntsager fra ca. 8 måneder",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Beskriver kun bløde, små stykker",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 13
+     },
+     {
+      "book": "mts",
+      "page": 18
+     },
+     {
+      "book": "mts",
+      "page": 22
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Fra ca. 8 måneder kan barnet bide i hele, kogte kartofler eller andre kogte grøntsager",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vegansk",
+  "title": "Vegansk kost",
+  "positions": [
+   {
+    "who": "Mad til små",
+    "year": 2020,
+    "text": "Kan ikke anbefales til spæd- og småbørn (ingen alder angivet)",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 108
+     }
+    ]
+   },
+   {
+    "who": "Mad til børn",
+    "year": 2024,
+    "text": "Ikke under 2 år; fra 2 år Fødevarestyrelsens anbefaling med de anbefalede kosttilskud",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "32–33"
+     }
+    ]
+   },
+   {
+    "who": "Håndbogen",
+    "year": 2019,
+    "text": "Kan ikke anbefales under 2 år",
+    "sources": [
+     {
+      "book": "hb",
+      "page": 73
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,243 @@
+{
+ "source": [
+  {
+   "book": "mtb",
+   "page": "34–35"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Tynd grød",
+   "segs": [
+    [
+     4,
+     6.2,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tykkere grød",
+   "segs": [
+    [
+     6,
+     6.2,
+     1
+    ],
+    [
+     6.2,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Kartoffel- og grøntsagsmos",
+   "segs": [
+    [
+     4,
+     6.5,
+     1
+    ],
+    [
+     6.5,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Ekstra fedtstof i grød og mos",
+   "segs": [
+    [
+     4,
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Findelte grøntsager",
+   "segs": [
+    [
+     6,
+     6.5,
+     1
+    ],
+    [
+     6.5,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Frugtmos / blød frugt",
+   "segs": [
+    [
+     4,
+     6,
+     1
+    ],
+    [
+     6,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Små stykker frugt",
+   "segs": [
+    [
+     8.7,
+     9.2,
+     1
+    ],
+    [
+     9.2,
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Kød, fisk og skaldyr",
+   "segs": [
+    [
+     6,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Ris, pasta og bulgur",
+   "segs": [
+    [
+     8,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Brød uden kerner",
+   "segs": [
+    [
+     7,
+     8,
+     1
+    ],
+    [
+     8,
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Pålæg",
+   "segs": [
+    [
+     7,
+     9,
+     1
+    ],
+    [
+     9,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Grøntsager, kogte eller rå",
+   "segs": [
+    [
+     7,
+     8,
+     1
+    ],
+    [
+     8,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Æg, hårdkogte",
+   "segs": [
+    [
+     4,
+     6,
+     1
+    ],
+    [
+     6,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Syrnede mælkeprodukter",
+   "segs": [
+    [
+     9,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Syrnede mælkeprod. med meget protein",
+   "segs": [
+    [
+     24,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Ost",
+   "segs": [
+    [
+     6,
+     8,
+     1
+    ],
+    [
+     8,
+     36,
+     0
+    ]
+   ],
+   "more": true
+  },
+  {
+   "name": "Fedtstof på brød under pålæg",
+   "segs": [
+    [
+     7,
+     8,
+     1
+    ],
+    [
+     8,
+     12,
+     0
+    ]
+   ]
+  }
+ ]
+}

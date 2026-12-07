@@ -1,0 +1,62 @@
+{
+ "books": {
+  "mts": {
+   "short": "MtS",
+   "title": "Mad til små – fra mælk til familiens mad",
+   "publisher": "Sundhedsstyrelsen, Fødevarestyrelsen og Komiteen for Sundhedsoplysning",
+   "edition": "5. udgave, 1. oplag",
+   "year": 2020,
+   "url": "https://www.sst.dk/media/vahjdbr4/mad-til-smaa-fra-maelk-til-familiens-mad.pdf",
+   "pages": "Trykte sidetal = PDF-sider.",
+   "pdfOffset": 0,
+   "frame": true
+  },
+  "mtb": {
+   "short": "MtB",
+   "title": "Mad til børn – fra skemad til madpakker",
+   "publisher": "Mejeriforeningen og Landbrug & Fødevarer",
+   "edition": "9. reviderede udgave, 1. oplag, marts 2024",
+   "year": 2024,
+   "url": "https://www.ernaeringsfokus.dk/media/dspptjlg/mad-til-boern_2024_web.pdf",
+   "pages": "Hver PDF-side er et opslag med to trykte sider; s. 34–35 er det udfoldelige skema 'Måned for måned' (PDF-side 18).",
+   "spreads": true,
+   "frame": false
+  },
+  "sb": {
+   "short": "SB",
+   "title": "Sunde børn – til forældre med børn i alderen 0-2 år",
+   "publisher": "Sundhedsstyrelsen og Komiteen for Sundhedsoplysning",
+   "edition": "23. udgave, 2021",
+   "year": 2021,
+   "url": "https://www.sst.dk/media/st3pmfct/sundeboern_tilgaengelig.pdf",
+   "pages": "PDF-side = trykt sidetal + 1.",
+   "pdfOffset": 1,
+   "frame": true
+  },
+  "hb": {
+   "short": "HB",
+   "title": "Ernæring til spædbørn og småbørn – en håndbog for sundhedspersonale",
+   "publisher": "Sundhedsstyrelsen",
+   "edition": "4. udgave, 1. oplag, 2019",
+   "year": 2019,
+   "url": "https://www.sst.dk/media/ke2lqjkj/ernaering-til-spaedboern-en-haandbog-for-sundhedspersonale.pdf",
+   "pages": "PDF-side = trykt sidetal + 1.",
+   "pdfOffset": 1,
+   "frame": true
+  }
+ },
+ "external": {
+  "sundhed-d": {
+   "label": "sundhed.dk: D-vitaminmangel",
+   "url": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/oevrige-sygdomme/d-vitamin-mangel/",
+   "checked": "2026-12-07",
+   "updated": "20.08.2026"
+  },
+  "sundhed-mme": {
+   "label": "sundhed.dk: Brystmælk eller modermælkserstatning",
+   "url": "https://www.sundhed.dk/borger/sygdomme-a-aa/boern/om-boern/det-nyfoedte-barn/brystmaelk-eller-modermaelkserstatning/",
+   "checked": "2026-12-07",
+   "updated": "06.03.2025"
+  }
+ }
+}

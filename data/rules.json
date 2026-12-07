@@ -1,0 +1,758 @@
+[
+ {
+  "id": "tynd-grod",
+  "text": "Tynd grød uden klumper, som en cremet suppe – fx af majs-, hirse- eller boghvedemel",
+  "min": 4,
+  "max": 6,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 11
+   },
+   {
+    "book": "mts",
+    "page": 13
+   },
+   {
+    "book": "mts",
+    "page": 37
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "smagsprover",
+  "text": "Start med smagsprøver – barnet bliver stadig mæt af bryst eller flaske",
+  "min": 4,
+  "max": 6,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 14
+   },
+   {
+    "book": "mtb",
+    "page": "6–7"
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "mos",
+  "text": "Cremet kartoffel-grøntsagsmos med modermælk/modermælkserstatning og 1 tsk. fedtstof pr. portion",
+  "min": 4,
+  "max": 7,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 11
+   },
+   {
+    "book": "mts",
+    "page": 42
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "frugtmos",
+  "text": "Frugtmos som topping på grøden eller som 'dessert' efter grøntsager – ikke som et måltid for sig",
+  "min": 4,
+  "max": 9,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 10
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "aeg",
+  "text": "Hårdkogt æg eller æg bagt i fx brød, i små mængder et par gange om ugen",
+  "min": 4,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 22
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "28–29"
+   }
+  ],
+  "flag": "Mad til små siger fra 6 måneder, Mad til børn fra 4-6 måneder. Se 'Hvor kilderne er uenige'."
+ },
+ {
+  "id": "tykkere-grod",
+  "text": "Tykkere grød – siden med flager og havregryn for en mere 'fnugget' konsistens",
+  "min": 5,
+  "max": 9,
+  "needs": [
+   "spoon"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 11
+   },
+   {
+    "book": "mts",
+    "page": 13
+   },
+   {
+    "book": "mts",
+    "page": 40
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "vand-kop",
+  "text": "Små slurke vand fra den kolde hane af kop",
+  "min": 5,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 87
+   },
+   {
+    "book": "mts",
+    "page": 89
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "sb",
+    "page": 83
+   }
+  ]
+ },
+ {
+  "id": "grovere-mos",
+  "text": "Gør mosen grovere: mos den med en gaffel, så der er bløde klumper at tygge på",
+  "min": 6,
+  "max": 9,
+  "needs": [
+   "spoon"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 13
+   },
+   {
+    "book": "mts",
+    "page": 17
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "kod-fisk",
+  "text": "Kød eller fisk hver dag for jernets skyld – start med ca. 1 spsk. findelt i mosen",
+  "min": 6,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 21
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "sb",
+    "page": 85
+   }
+  ]
+ },
+ {
+  "id": "al-frugt",
+  "text": "Al slags frugt – moset i starten",
+  "min": 6,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 11
+   },
+   {
+    "book": "mts",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "fingre",
+  "text": "Lad barnet spise selv med fingrene, og hjælp til med skeen",
+  "min": 6,
+  "needs": [
+   "palm"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 15
+   },
+   {
+    "book": "mts",
+    "page": 17
+   },
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "nitrat",
+  "text": "Spinat, rødbede, fennikel, selleri og rucola kun i små mængder",
+  "min": 6,
+  "max": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 105
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "igen",
+  "text": "Tilbyd ny mad igen andre dage – mange børn skal smage den 8-10 gange, før de tager imod den",
+  "min": 4,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 15
+   },
+   {
+    "book": "mts",
+    "page": 20
+   },
+   {
+    "book": "mtb",
+    "page": "26–27"
+   }
+  ]
+ },
+ {
+  "id": "grontsager-stykker",
+  "text": "Kogte, dampede eller ovnbagte grøntsager skåret i mindre stykker",
+  "min": 6,
+  "needs": [
+   "chew"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 13
+   },
+   {
+    "book": "mts",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "baer-frugt",
+  "text": "Friske bær og blød frugt som banan, moden pære og vandmelon",
+  "min": 6,
+  "needs": [
+   "chew"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 11
+   },
+   {
+    "book": "mts",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "blode-raa",
+  "text": "Bløde grøntsager friske i mindre stykker – fx ærter, majs, tomat uden skræl, agurk og avocado. Hårde grøntsager koges, rives eller snittes fint",
+  "min": 6,
+  "needs": [
+   "chew"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 20
+   },
+   {
+    "book": "mts",
+    "page": 94
+   }
+  ]
+ },
+ {
+  "id": "kod-aerter",
+  "text": "Blødt kød skåret i bidder på størrelse med ærter (blendet indtil da)",
+  "min": 7.5,
+  "needs": [
+   "chew"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "id": "rodfrugter",
+  "text": "Kogte rodfrugter – moset eller skåret i små stykker, med lidt fedtstof",
+  "min": 6,
+  "max": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "id": "brod",
+  "text": "Blødt rugbrød og andet brød uden hele kerner i små firkanter med smørbart pålæg – og fedtstof under, hvis pålægget ikke har fedt",
+  "min": 8,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 22
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "bidder",
+  "text": "Bløde bidder af kogte grøntsager og blød frugt i tern, fx banan",
+  "min": 8,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "hele-kartofler",
+  "text": "Bide i hele, kogte kartofler eller andre kogte grøntsager",
+  "min": 8,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ],
+  "flag": "Kun Mad til børn siger dette. Mad til små beskriver kun små, bløde stykker."
+ },
+ {
+  "id": "samle-op",
+  "text": "Små udskårne stykker, som barnet selv kan samle op",
+  "min": 8,
+  "needs": [
+   "pincer"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "ris-pasta",
+  "text": "Pasta, bulgur og ris ind imellem som variation (ris ikke hver dag)",
+  "min": 8,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 22
+   },
+   {
+    "book": "mts",
+    "page": 107
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "ost",
+  "text": "Ost i mindre mængder og på brød",
+  "min": 8,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 93
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "kop-selv",
+  "text": "Øve sig i selv at drikke af kop",
+  "min": 7,
+  "needs": [
+   "cup"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 18
+   },
+   {
+    "book": "mtb",
+    "page": "10–11"
+   }
+  ]
+ },
+ {
+  "id": "familiens-mad",
+  "text": "Familiens mad ved næsten alle måltider – blød og skåret i passende stykker, ikke længere moset",
+  "min": 9,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 25
+   },
+   {
+    "book": "mtb",
+    "page": "14–15"
+   }
+  ]
+ },
+ {
+  "id": "raa-grontsager",
+  "text": "Rå grøntsager: fintrevet gulerod og ærter, majs, agurk og peberfrugt i små tern på størrelse med ærter",
+  "min": 9,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "id": "yoghurt",
+  "text": "Yoghurt naturel eller A38 af sødmælkstypen: ½ dl om dagen, stigende til 1 dl ved 1 år",
+  "min": 9,
+  "max": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 25
+   },
+   {
+    "book": "mts",
+    "page": 87
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   },
+   {
+    "book": "mtb",
+    "page": "30–31"
+   }
+  ]
+ },
+ {
+  "id": "komaelk-mad",
+  "text": "Lidt komælk i maden – under 1 dl om dagen",
+  "min": 9,
+  "max": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 88
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "stegt-fisk",
+  "text": "Stegt fisk (før 9 måneder: dampet, kogt eller ovnbagt)",
+  "min": 9,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "kanter",
+  "text": "Skær stegte eller ovnbagte kanter af kødet, så barnet får det bløde kød indeni",
+  "min": 9,
+  "needs": [
+   "chewwell"
+  ],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "id": "flaske-ned",
+  "text": "Trap flasken ned til 1 om dagen; helt væk ved 1 år – resten af mælken i kop",
+  "min": 9,
+  "max": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 19
+   },
+   {
+    "book": "mts",
+    "page": 25
+   },
+   {
+    "book": "mtb",
+    "page": "14–15"
+   }
+  ]
+ },
+ {
+  "id": "ikke-blande",
+  "text": "Bland ikke maden sammen på tallerkenen – lad barnet se og vælge",
+  "min": 9,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 27
+   },
+   {
+    "book": "mtb",
+    "page": "22–23"
+   },
+   {
+    "book": "mtb",
+    "page": "26–27"
+   }
+  ]
+ },
+ {
+  "id": "letmaelk",
+  "text": "Letmælk af kop; i alt 3,5-5 dl mælk og mælkeprodukter om dagen",
+  "min": 12,
+  "max": 24,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 31
+   },
+   {
+    "book": "mts",
+    "page": 88
+   },
+   {
+    "book": "mtb",
+    "page": "18–19"
+   }
+  ]
+ },
+ {
+  "id": "intet-ekstra-fedt",
+  "text": "Der skal ikke længere ekstra fedtstof i maden",
+  "min": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 34
+   },
+   {
+    "book": "mtb",
+    "page": "18–19"
+   }
+  ]
+ },
+ {
+  "id": "ske-gaffel",
+  "text": "Øve med ske og gaffel – omkring 1½ år kan barnet føre skeen rigtigt vendt ind i munden",
+  "min": 12,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 30
+   },
+   {
+    "book": "mts",
+    "page": 31
+   },
+   {
+    "book": "mtb",
+    "page": "18–19"
+   }
+  ]
+ },
+ {
+  "id": "skummet",
+  "text": "Skummet-, mini- eller kærnemælk (nogle børn har brug for letmælk til ca. 3 år – spørg sundhedsplejersken)",
+  "min": 24,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 31
+   },
+   {
+    "book": "mts",
+    "page": 89
+   },
+   {
+    "book": "mtb",
+    "page": "18–19"
+   },
+   {
+    "book": "mtb",
+    "page": "30–31"
+   }
+  ]
+ },
+ {
+  "id": "hoj-protein",
+  "text": "Skyr, ymer, ylette og lignende proteinrige mælkeprodukter kan nu indgå i variation",
+  "min": 24,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 89
+   },
+   {
+    "book": "mtb",
+    "page": "34–35"
+   }
+  ]
+ },
+ {
+  "id": "haarde",
+  "text": "Hårde madvarer som rå gulerodsstave at gnave i – når barnet tygger godt. Udviklingen afgør mere end alderen",
+  "min": 36,
+  "needs": [],
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   },
+   {
+    "book": "hb",
+    "page": 60
+   }
+  ]
+ }
+]
