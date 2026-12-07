@@ -1,0 +1,465 @@
+[
+ {
+  "id": "p4",
+  "name": "4-6 mdr.",
+  "from": 4,
+  "to": 6,
+  "can": [
+   {
+    "text": "Holder hovedet, sidder med støtte og fører maden bagud med tungen og synker",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 8
+     },
+     {
+      "book": "mts",
+      "page": 9
+     },
+     {
+      "book": "mtb",
+      "page": "6–7"
+     }
+    ]
+   },
+   {
+    "text": "Er klar, når barnet kigger nysgerrigt efter maden, åbner munden for skeen og læner sig frem",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 8
+     }
+    ]
+   },
+   {
+    "text": "Viser mæthed ved at dreje hovedet væk eller lukke munden",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 9
+     },
+     {
+      "book": "mtb",
+      "page": "6–7"
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Bryst eller flaske"
+   ],
+   [
+    "Formiddag",
+    "Bryst eller flaske"
+   ],
+   [
+    "Frokost",
+    "Grød eller mos og bryst eller flaske efter behov"
+   ],
+   [
+    "Eftermiddag",
+    "Bryst eller flaske"
+   ],
+   [
+    "Sen eftermiddag",
+    "Evt. bryst eller flaske"
+   ],
+   [
+    "Aften",
+    "Kartoffel-/grøntsagsmos, måske lidt frugtmos og bryst eller flaske efter behov"
+   ],
+   [
+    "Sen aften",
+    "Bryst eller flaske"
+   ],
+   [
+    "Nat",
+    "Evt. bryst eller flaske"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "p6",
+  "name": "6-7 mdr.",
+  "from": 6,
+  "to": 7,
+  "can": [
+   {
+    "text": "Øver sig i at bruge tunge og kæber til at tygge – maden skal hurtigt gøres grovere",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 17
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "text": "Sidder med støtte og mades med ske i begyndelsen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 17
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "text": "Vil gerne holde om skeen og selv føre blød fingermad op til munden",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Bryst eller flaske"
+   ],
+   [
+    "Formiddag",
+    "Grød, evt. med lidt frugtmos"
+   ],
+   [
+    "Frokost",
+    "Grøntsagsmos med findelt kød eller fisk"
+   ],
+   [
+    "Eftermiddag",
+    "Grød eller bryst eller flaske"
+   ],
+   [
+    "Aften",
+    "Grøntsagsmos med findelt kød eller fisk, måske lidt frugtmos"
+   ],
+   [
+    "Sen aften",
+    "Bryst eller flaske"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "p7",
+  "name": "7-8 mdr.",
+  "from": 7,
+  "to": 8,
+  "can": [
+   {
+    "text": "Begynder at sidde selv i højstolen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 18
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "text": "Begynder på pincetgrebet og bruger ikke længere hele hånden",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 18
+     }
+    ]
+   },
+   {
+    "text": "Øver sig i at drikke af kop og griber måske ud efter andres mad",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 18
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Bryst eller flaske eller evt. grød"
+   ],
+   [
+    "Formiddag",
+    "Brød med ost og frugt"
+   ],
+   [
+    "Frokost",
+    "Middagsrester i små stykker"
+   ],
+   [
+    "Eftermiddag",
+    "Grød med frugt"
+   ],
+   [
+    "Aften",
+    "Rugbrødshapser med pålæg – fx æg, rester af fisk og kød – og lidt gnavegrønt"
+   ],
+   [
+    "Sen aften",
+    "Øllebrød, bryst eller flaske"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ],
+  "dayNote": "Denne plan har brød og ost før 8 måneder. Skemaet 'Måned for måned' viser dem som gradvis start fra 6-7 måneder, mens teksterne i begge hæfter siger brød fra ca. 8 måneder."
+ },
+ {
+  "id": "p8",
+  "name": "8-9 mdr.",
+  "from": 8,
+  "to": 9,
+  "can": [
+   {
+    "text": "Tygger godt og klarer små, bløde stykker rugbrød, kogte grøntsager og blød frugt",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 18
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "text": "Tager småbidder med tommel- og pegefinger",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "text": "Bider og tygger små stykker blød mad",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Bryst eller flaske eller evt. grød"
+   ],
+   [
+    "Formiddag",
+    "Grød eller frugtmos med modermælk/modermælkserstatning"
+   ],
+   [
+    "Frokost",
+    "Rugbrødshapser med fx leverpostej, torskerogn, avocado eller smøreost"
+   ],
+   [
+    "Eftermiddag",
+    "Brød med ost, frugt i små stykker – fx jordbær"
+   ],
+   [
+    "Aften",
+    "Små stykker kartoffel, grøntsager, kød eller fisk med fedtstof eller sovs"
+   ],
+   [
+    "Sen aften",
+    "Evt. bryst eller flaske"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "p9",
+  "name": "9-12 mdr.",
+  "from": 9,
+  "to": 12,
+  "can": [
+   {
+    "text": "Spiser stort set det samme som familien; bider af rugbrød og tygger godt",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 25
+     },
+     {
+      "book": "mtb",
+      "page": "14–15"
+     }
+    ]
+   },
+   {
+    "text": "Spiser med fingrene, ved at tallerken og ske hører sammen og øver sig med skeen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 25
+     },
+     {
+      "book": "mtb",
+      "page": "14–15"
+     }
+    ]
+   },
+   {
+    "text": "Fører koppen til munden med begge hænder",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 25
+     },
+     {
+      "book": "mtb",
+      "page": "14–15"
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Fuldkornsbrød med smør og lidt yoghurt naturel eller tykmælk med havregryn og bær"
+   ],
+   [
+    "Formiddag",
+    "Bolle med skæreost, melon"
+   ],
+   [
+    "Frokost",
+    "Øllebrød med lidt modermælk/modermælkserstatning, revet æble"
+   ],
+   [
+    "Eftermiddag",
+    "Pitabrød med skinke og majs"
+   ],
+   [
+    "Sen eftermiddag",
+    "Banan, brød med leverpostej"
+   ],
+   [
+    "Aften",
+    "Fisk med grøntsager og ris"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "p12",
+  "name": "1-3 år",
+  "from": 12,
+  "to": 36,
+  "can": [
+   {
+    "text": "Spiser det samme som familien – der skal ikke tages særlige hensyn",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 31
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   },
+   {
+    "text": "Omkring 1½ år spiser barnet selv med ske og gaffel uden at spilde meget",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 31
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   },
+   {
+    "text": "Appetitten kan svinge meget fra dag til dag – barnet bestemmer selv, hvor meget det spiser",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 32
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   }
+  ],
+  "day": [
+   [
+    "Morgen",
+    "Havregrød med æble og rosiner"
+   ],
+   [
+    "Formiddag",
+    "Skorpe med smøreost, bladselleri, revet gulerod"
+   ],
+   [
+    "Frokost",
+    "Rugbrød med kartoffel, sild, jordbær, peberfrugt"
+   ],
+   [
+    "Eftermiddag",
+    "Tortillas, kødpølse, tomat, salat"
+   ],
+   [
+    "Sen eftermiddag",
+    "Risengrød eller anden grød"
+   ],
+   [
+    "Aften",
+    "Lasagne, brød, salat"
+   ]
+  ],
+  "daySources": [
+   {
+    "book": "mtb",
+    "page": "20–21"
+   }
+  ]
+ }
+]

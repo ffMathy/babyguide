@@ -1,0 +1,20 @@
+{
+  "name": "fra-maelk-til-familiens-mad",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Uofficielt, kildehenvist sammendrag af danske hæfter om spædbørns mad",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "embeddings": "node scripts/build-embeddings.mjs",
+    "check-data": "node scripts/check-data.mjs",
+    "test": "node scripts/check-data.mjs && playwright test --trace off"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource-variable/nunito-sans": "5.3.1",
+    "@huggingface/transformers": "4.3.2",
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -1,0 +1,311 @@
+[
+ {
+  "key": "Mælk",
+  "ranges": [
+   {
+    "from": 0,
+    "to": 6,
+    "text": "Modermælk eller modermælkserstatning efter behov",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 7
+     },
+     {
+      "book": "mtb",
+      "page": "8–9"
+     }
+    ]
+   },
+   {
+    "from": 6,
+    "to": 9,
+    "text": "Ca. ¾ liter modermælk eller modermælkserstatning om dagen – efter måltidet, så der er appetit til maden",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 87
+     },
+     {
+      "book": "mtb",
+      "page": "12–13"
+     }
+    ]
+   },
+   {
+    "from": 9,
+    "to": 12,
+    "text": "5-7,5 dl mælk og mælkeprodukter i alt ved 9 måneder, trappes ned til 3,5-5 dl ved 1 år",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 25
+     },
+     {
+      "book": "mtb",
+      "page": "16–17"
+     },
+     {
+      "book": "mtb",
+      "page": "30–31"
+     }
+    ]
+   },
+   {
+    "from": 12,
+    "to": 24,
+    "text": "3,5-5 dl letmælk og mælkeprodukter om dagen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 31
+     },
+     {
+      "book": "mts",
+      "page": 88
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   },
+   {
+    "from": 24,
+    "to": 999,
+    "text": "Skummet-, mini- eller kærnemælk; Mad til børn: ca. 2,5 dl mælk og ½ skive ost – eller 3 dl mælk uden ost",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 31
+     },
+     {
+      "book": "mts",
+      "page": 89
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     },
+     {
+      "book": "mtb",
+      "page": "30–31"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "Måltider",
+  "ranges": [
+   {
+    "from": 0,
+    "to": 6,
+    "text": "Smagsprøver i starten, siden 2 (måske 3) måltider med skemad; bryst eller flaske resten",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 14
+     },
+     {
+      "book": "mtb",
+      "page": "8–9"
+     }
+    ]
+   },
+   {
+    "from": 6,
+    "to": 8,
+    "text": "Fra 2 op til 3-4 måltider med skemad, plus 2-3 med bryst eller flaske",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 18
+     },
+     {
+      "book": "mtb",
+      "page": "12–13"
+     }
+    ]
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "text": "4-5 måltider med familiens mad i små bidder, plus 2-3 med bryst eller flaske",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "12–13"
+     }
+    ]
+   },
+   {
+    "from": 9,
+    "to": 12,
+    "text": "3 hovedmåltider og 2-3 mellemmåltider – mad 5-6 gange om dagen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 24
+     },
+     {
+      "book": "mtb",
+      "page": "16–17"
+     }
+    ]
+   },
+   {
+    "from": 12,
+    "to": 999,
+    "text": "3 hovedmåltider og 2-3 mellemmåltider; hver 2.-3. time i den vågne tid",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 32
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "Fedtstof",
+  "ranges": [
+   {
+    "from": 0,
+    "to": 8,
+    "text": "1 tsk. fedtstof pr. portion i hjemmelavet grød og mos (ikke i færdigkøbt)",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 12
+     },
+     {
+      "book": "mtb",
+      "page": "8–9"
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     }
+    ]
+   },
+   {
+    "from": 8,
+    "to": 12,
+    "text": "1 tsk. fedtstof til hjemmelavet grød, mos og hovedmåltider; fedtstof på brødet under magert pålæg",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 22
+     },
+     {
+      "book": "mts",
+      "page": 28
+     },
+     {
+      "book": "mtb",
+      "page": "10–11"
+     },
+     {
+      "book": "mtb",
+      "page": "14–15"
+     }
+    ]
+   },
+   {
+    "from": 12,
+    "to": 999,
+    "text": "Ikke længere ekstra fedtstof",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 34
+     },
+     {
+      "book": "mtb",
+      "page": "18–19"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "D-vitamin",
+  "ranges": [
+   {
+    "from": 0,
+    "to": 48,
+    "text": "10 mikrogram D-dråber hver dag. Mad til små siger de første 2 år; Mad til børn, Sunde børn og de nuværende officielle råd siger indtil 4 år. Spørg sundhedsplejersken, hvis barnet drikker meget modermælkserstatning.",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 9
+     },
+     {
+      "book": "mts",
+      "page": 98
+     },
+     {
+      "book": "mtb",
+      "page": "8–9"
+     },
+     {
+      "book": "mtb",
+      "page": "34–35"
+     },
+     {
+      "book": "sb",
+      "page": 40
+     },
+     {
+      "label": "sundhed.dk ↗",
+      "url": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/oevrige-sygdomme/d-vitamin-mangel/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "Drikke",
+  "ranges": [
+   {
+    "from": 0,
+    "to": 5,
+    "text": "Mælken slukker tørsten; fra ca. 5 måneder små slurke vand af kop",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 87
+     },
+     {
+      "book": "mts",
+      "page": 89
+     },
+     {
+      "book": "sb",
+      "page": 85
+     }
+    ]
+   },
+   {
+    "from": 5,
+    "to": 999,
+    "text": "Vand fra den kolde hane af kop",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 89
+     },
+     {
+      "book": "mtb",
+      "page": "12–13"
+     }
+    ]
+   }
+  ]
+ }
+]

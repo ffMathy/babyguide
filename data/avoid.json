@@ -1,0 +1,405 @@
+[
+ {
+  "id": "protein-tidligt",
+  "text": "Mælkeprodukter, kød, fisk, ost og tørrede bønner før ca. 6 måneder – for meget protein",
+  "to": 6,
+  "sources": [
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ],
+  "flag": "Sådan skriver Mad til børn. Mad til små nævner kød og fisk fra 6 måneder (s. 21)."
+ },
+ {
+  "id": "honning",
+  "text": "Honning – risiko for spædbarnsbotulisme",
+  "to": 12,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 102
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "hb",
+    "page": 59
+   }
+  ]
+ },
+ {
+  "id": "komaelk",
+  "text": "Komælk som drikkemælk",
+  "to": 12,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 14
+   },
+   {
+    "book": "mts",
+    "page": 104
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "salt",
+  "text": "Salt i barnets mad – spar på det, når barnet spiser med af familiens mad",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 14
+   },
+   {
+    "book": "mts",
+    "page": 96
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "stegt",
+  "text": "Pande- og grydestegt kød, fisk og grøntsager, før barnet tygger godt",
+  "to": 9,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "id": "nitrat",
+  "text": "Spinat, rødbede, fennikel, selleri og rucola: ikke før 6 måneder, derefter kun ca. 1/10 af portionen eller hver 14. dag indtil 1 år",
+  "to": 12,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 105
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "raa-aeg",
+  "text": "Rå eller ikke gennemvarmede æg (brug pasteuriserede æg til fx røræg)",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 22
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   }
+  ]
+ },
+ {
+  "id": "kerner",
+  "text": "Brød og grød med hele kerner",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 94
+   },
+   {
+    "book": "mts",
+    "page": 104
+   }
+  ]
+ },
+ {
+  "id": "haarde",
+  "text": "Stykker af rå, hårde grøntsager (fx gulerodsstave), hele nødder, peanuts og popcorn",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   },
+   {
+    "book": "sb",
+    "page": 84
+   }
+  ]
+ },
+ {
+  "id": "vindruer",
+  "text": "Hele vindruer – skær dem på den lange led og fjern kernerne",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 94
+   },
+   {
+    "book": "sb",
+    "page": 84
+   }
+  ]
+ },
+ {
+  "id": "ris",
+  "text": "Risgrød hver dag, risdrik og riskiks (arsen)",
+  "to": 72,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 107
+   },
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "protein-maelk",
+  "text": "Skyr, ymer, ylette, kvark, fromage frais, hytteost og græsk yoghurt (for meget protein)",
+  "to": 24,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 87
+   },
+   {
+    "book": "mts",
+    "page": 106
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "daasetun",
+  "text": "Dåsetun",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 94
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "sb",
+    "page": 85
+   }
+  ]
+ },
+ {
+  "id": "rovfisk",
+  "text": "Tunbøffer og andre store rovfisk (gedde, helleflynder, sværdfisk, aborre, sandart, haj m.fl.) – kviksølv",
+  "to": 168,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 100
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "34–35"
+   }
+  ],
+  "flag": "Mad til små og Mad til børns skema: først fra 14 år. Mad til børns tekst og Sunde børn: 'under 3 år'."
+ },
+ {
+  "id": "rosiner",
+  "text": "Rosiner: højst ca. 50 g om ugen",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 107
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "kanel",
+  "text": "Kanel og kanelsukker – begræns det",
+  "to": 24,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 103
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   },
+   {
+    "book": "mtb",
+    "page": "20–21"
+   }
+  ],
+  "flag": "Mad til små: begræns kanel. Mad til børn: undgå ved 6-9 måneder, kun ved særlige lejligheder ved 1-2 år."
+ },
+ {
+  "id": "te",
+  "text": "Alle former for te, også iste",
+  "to": 72,
+  "sources": [
+   {
+    "book": "mtb",
+    "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "gront-drys",
+  "text": "Grønt drys på varm mad; rester med grønt drys kasseres",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 101
+   },
+   {
+    "book": "mts",
+    "page": 102
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   }
+  ]
+ },
+ {
+  "id": "frosne-baer",
+  "text": "Frosne bær uden opkog",
+  "to": 36,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 100
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "hb",
+    "page": 57
+   }
+  ],
+  "flag": "Mad til små kræver kun opkog af frosne hindbær; Mad til børn og håndbogen siger alle frosne bær."
+ },
+ {
+  "id": "sodt",
+  "text": "Slik, kage, is, juice, saftevand og klemposer med frugt",
+  "to": 72,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 90
+   },
+   {
+    "book": "mts",
+    "page": 91
+   },
+   {
+    "book": "mts",
+    "page": 97
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
+   }
+  ]
+ },
+ {
+  "id": "alene",
+  "text": "At lade barnet sidde alene med maden",
+  "to": 72,
+  "sources": [
+   {
+    "book": "mts",
+    "page": 23
+   },
+   {
+    "book": "mts",
+    "page": 113
+   },
+   {
+    "book": "sb",
+    "page": 84
+   }
+  ]
+ }
+]
