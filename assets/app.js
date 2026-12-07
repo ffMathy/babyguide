@@ -23,31 +23,10 @@ function chip(ref) {
     return `<a class="src ext" href="${esc(ref.url)}" target="_blank" rel="noopener"><span class="tag">Ikke fra hæfterne</span>${esc(ref.label)}</a>`;
   const b = D.sources.books[ref.book];
   return `<a class="src" href="${esc(pdfUrl(ref, D.sources))}" target="_blank" rel="noopener" data-book="${ref.book}"
-    title="${esc(`${b.title}, s. ${ref.page} (åbner PDF'en)`)}">${esc(refLabel(ref, D.sources))}</a>`;
+    title="${esc(`${b.title}, s. ${ref.page} (åbner PDF'en i en ny fane)`)}">${esc(refLabel(ref, D.sources))}</a>`;
 }
 const chips = refs => `<div class="srcs">${refs.map(chip).join("")}</div>`;
 const extRef = id => ({ ...D.sources.external[id], label: `${D.sources.external[id].label} ↗` });
-
-/* ---------- PDF viewer popover ---------- */
-
-const canFrame = () => navigator.pdfViewerEnabled !== false && matchMedia("(min-width: 760px) and (pointer: fine)").matches;
-
-function openViewer(a) {
-  const dlg = $("#viewer"), body = $("#vbody");
-  $("#vt").textContent = a.title.replace(/ \(åbner PDF'en\)$/, "");
-  $("#vopen").href = a.href;
-  body.replaceChildren(Object.assign(document.createElement("iframe"), { src: a.href, title: a.title, referrerPolicy: "no-referrer" }));
-  dlg.showModal();
-}
-function closeViewer() { $("#viewer").close(); }
-
-document.addEventListener("click", e => {
-  const a = e.target.closest("a.src[data-book]");
-  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if (!D.sources.books[a.dataset.book].frame || !canFrame()) return; // new tab
-  e.preventDefault();
-  openViewer(a);
-});
 
 /* ---------- age ---------- */
 
@@ -367,9 +346,6 @@ $("#forget").addEventListener("click", () => {
   $("#dob").focus();
 });
 
-$("#vclose").addEventListener("click", closeViewer);
-$("#viewer").addEventListener("close", () => $("#vbody").replaceChildren());
-$("#viewer").addEventListener("click", e => { if (e.target === e.currentTarget) closeViewer(); });
 
 /* ---------- start ---------- */
 

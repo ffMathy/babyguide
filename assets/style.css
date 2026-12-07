@@ -193,16 +193,5 @@ mark{background:var(--carrot-soft);color:inherit;border-radius:3px;padding:0 2px
 footer{font-size:14px;color:var(--soft)}
 footer p{max-width:90ch}
 
-/* PDF viewer */
-dialog.viewer{border:0;border-radius:16px;padding:0;width:min(96vw,1100px);height:min(92vh,1400px);background:var(--bg);color:var(--ink);display:none;flex-direction:column}
-dialog.viewer[open]{display:flex}
-dialog.viewer::backdrop{background:rgb(0 0 0 / .55)}
-.vh{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.vh b{font-size:15px}
-.vh .g{display:flex;gap:6px;align-items:center}
-.vbody{flex:1;min-height:0;position:relative;background:var(--panel)}
-.vbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.vfoot{font-size:13px;color:var(--soft);padding:6px 16px;border-top:1px solid var(--line)}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.sbox,.sem,.actions,.skip,.secnav,.seg,dialog,#tabs{display:none!important}.band{padding:12px 0}}
+@media print{.sbox,.sem,.actions,.skip,.secnav,.seg,#tabs{display:none!important}.band{padding:12px 0}}

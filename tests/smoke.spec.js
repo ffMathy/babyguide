@@ -47,6 +47,9 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   const chew = page.locator(".skw", { has: page.locator('.sk[data-id="chew"]') });
   await expect(chew.locator(".src", { hasText: "MtB 10–11" })).toHaveAttribute("href", `${MTB}#page=6`);
   await expect(chew.locator(".src", { hasText: "MtS 17" })).toHaveAttribute("href", `${MTS}#page=17`);
+  // Sources always open directly in a new tab – never in an iframe.
+  await expect(chew.locator(".src").first()).toHaveAttribute("target", "_blank");
+  await expect(page.locator("iframe, dialog")).toHaveCount(0);
   await expect(page.locator('.src[data-book="sb"]').first()).toHaveAttribute("href", /sundeboern_tilgaengelig\.pdf#page=\d+$/);
 
   // Keyword search, also in English.
