@@ -26,7 +26,9 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   // Birth date → age, ruler, suggestions.
   await page.locator("#dob").fill(dobMonthsAgo(7));
   await expect(page.locator("#age")).toContainText("7 måneder");
-  await expect(page.locator("#now")).toBeVisible();
+  await expect(page.locator(".nowl").first()).toBeVisible();
+  await expect(page.locator(".rl.on .pill.on").first()).toHaveText("Passer nu");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "ingen vandret rulning").toBe(true);
   await expect(page.locator(".rl.on").first()).toBeVisible();
   await expect(page.locator("#now-list .it").first()).toBeVisible();
   await expect(page.locator('.tab[aria-selected="true"]')).toContainText("7-8 mdr.");
@@ -59,6 +61,9 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   await expect(page.locator('.tab[aria-selected="true"]')).toContainText("8-9 mdr.");
 
   // "Ryd" forgets everything.
+  await page.locator("#range button", { hasText: "1–3 år" }).click();
+  await expect(page.locator(".rl", { hasText: "Syrnede mælkeprod. med meget protein" })).toBeVisible();
+
   await page.locator("#forget").click();
   await page.reload();
   await expect(page.locator("#age")).toHaveText("Indtast fødselsdato");

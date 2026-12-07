@@ -59,43 +59,63 @@ function setAge() {
 
 /* ---------- ruler ---------- */
 
-// First year stretched: 4–12 months take 60 % of the width, 1–3 years the rest.
-const X = m => (m <= 12 ? ((Math.max(m, 4) - 4) / 8) * 60 : 60 + ((Math.min(m, 36) - 12) / 24) * 40);
+// Two linear ranges instead of one squeezed axis, so nothing has to scroll sideways on a phone.
+const RANGES = [
+  { lo: 4, hi: 12, ticks: [[4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9"], [10, "10"], [11, "11"], [12, "1 år"]] },
+  { lo: 12, hi: 36, ticks: [[12, "1 år"], [18, "1½"], [24, "2 år"], [30, "2½"], [36, "3 år"]] },
+];
+let range = null; // null = follow the child's age
+const curRange = () => range ?? (state.f != null && state.f >= 12 ? 1 : 0);
 const inSeg = (f, [a, b]) => f != null && f >= a && f < b;
 
 function renderRuler() {
-  const f = state.f, on = [];
-  $("#rows").innerHTML = D.bands.rows.map((r, i) => {
+  const f = state.f, ri = curRange(), { lo, hi, ticks } = RANGES[ri], on = [];
+  const X = m => ((Math.min(Math.max(m, lo), hi) - lo) / (hi - lo)) * 100;
+  for (const b of document.querySelectorAll("#range button")) b.setAttribute("aria-pressed", String(+b.dataset.range === ri));
+  const showNow = f != null && f >= lo && f <= hi;
+  const axis = `<div class="rl axisrow" aria-hidden="true"><span class="axis track" style="background:none">${ticks.map(([m, t]) => `<span style="left:${X(m)}%">${t}</span>`).join("")}</span></div>`;
+  const rows = D.bands.rows.filter(r => r.segs.some(([a, b]) => a < hi && b > lo) || (r.more && hi === 36)).map((r, i) => {
     const last = r.segs.length - 1;
     const active = r.segs.some(s => inSeg(f, s)) || (r.more && f >= 36);
     if (active) on.push(r.name);
-    const bars = r.segs.map(([a, b, dashed], j) => {
-      const cls = ["bar", dashed && "soon", (inSeg(f, [a, b]) || (j === last && r.more && f >= 36)) && "on", j === last && r.more && "more"];
+    const bars = r.segs.filter(([a, b]) => a < hi && b > lo).map(([a, b, dashed]) => {
+      const j = r.segs.findIndex(s => s[0] === a && s[1] === b);
+      const cls = ["bar", dashed && "soon", (inSeg(f, [a, b]) || (j === last && r.more && f >= 36)) && "on", j === last && r.more && hi === 36 && "more"];
       return `<span class="${cls.filter(Boolean).join(" ")}" style="left:${X(a)}%;width:${X(b) - X(a)}%"></span>`;
     }).join("");
-    return `<div class="rl${active ? " on" : ""}"><span class="nm" id="rl${i}">${esc(r.name)}</span><span class="track" role="img" aria-labelledby="rl${i}">${bars}</span></div>`;
+    const start = r.segs[0][0];
+    const pill = f == null ? "" : active ? `<span class="pill on">Passer nu</span>`
+      : start > f ? `<span class="pill soon">Fra ca. ${mdr(Math.round(start))}</span>` : `<span class="pill">Vokset fra</span>`;
+    return `<div class="rl${active ? " on" : ""}"><span class="nm" id="rl${i}">${esc(r.name)}</span>
+      <span class="track" role="img" aria-labelledby="rl${i}">${bars}${showNow ? `<span class="nowl" style="left:${X(f)}%"></span>` : ""}</span>${pill}</div>`;
   }).join("");
-  const ticks = [[4, "4 mdr."], [5, "5", "m"], [6, "6"], [7, "7", "m"], [8, "8"], [9, "9", "m"], [10, "10"], [11, "11", "m"], [12, "1 år"], [24, "2 år"], [36, "3 år"]];
-  $("#axis").innerHTML = ticks.map(([m, t, c]) => `<span${c ? ` class="${c}"` : ""} style="left:${X(m)}%">${t}</span>`).join("");
+  $("#rows").innerHTML = axis + rows;
   $("#chart-src").innerHTML = D.bands.source.map(chip).join("");
 
   const sum = $("#rsum");
   if (f == null) sum.textContent = "Indtast barnets fødselsdato for at se, hvor barnet er på linealen.";
   else if (f < 4) sum.textContent = `Barnet er ${mdr(Math.floor(f))} – linealen starter ved 4 måneder.`;
   else sum.textContent = `Passer til barnets alder nu: ${on.join(", ")}.`;
-  placeMarker();
 }
+$("#range").addEventListener("click", e => {
+  const b = e.target.closest("button[data-range]");
+  if (!b) return;
+  range = +b.dataset.range;
+  renderRuler();
+});
 
-function placeMarker() {
-  const now = $("#now"), f = state.f, track = $("#rows .track");
-  if (f == null || f < 4 || !track) { now.hidden = true; return; }
-  const ruler = $("#ruler").getBoundingClientRect(), t = track.getBoundingClientRect();
-  const left = t.left - ruler.left + (t.width * X(f)) / 100;
-  now.hidden = false;
-  now.style.left = `${left}px`;
-  now.classList.toggle("right", X(f) > 70);
+/* ---------- section menu ---------- */
+
+const navLinks = [...document.querySelectorAll(".secnav a")];
+const navTargets = navLinks.map(a => document.querySelector(a.hash));
+let spyQueued = false;
+function spy() {
+  spyQueued = false;
+  let cur = -1;
+  navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= 90) cur = i; });
+  navLinks.forEach((a, i) => a.setAttribute("aria-current", String(i === cur)));
 }
-new ResizeObserver(() => D && placeMarker()).observe(document.documentElement);
+addEventListener("scroll", () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
 
 /* ---------- skills ---------- */
 
@@ -322,6 +342,7 @@ $("#dob").addEventListener("change", () => {
   store.set(KEY.dob, ageOf(v) ? v : null);
   const p = ageOf(v);
   if (p && !p.unborn) tab = phaseFor(p.f);
+  range = null;
   update();
 });
 $("#forget").addEventListener("click", () => {

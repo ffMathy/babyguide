@@ -36,7 +36,7 @@ Siden har ingen server-del, ingen cookies, ingen statistik og ingen sporing. Skr
 
 Fødselsdatoen og dine kryds gemmes kun i din egen browser (`localStorage`), og knappen **Ryd** sletter dem.
 
-**Smart søgning er valgfri.** Den bruger sprogmodellen EmbeddingGemma 2 via [transformers.js](https://github.com/huggingface/transformers.js). Den hentes først, når du slår den til, fra Hugging Face og jsDelivr: ca. 210 MB første gang, derefter fra browserens cache. Selve søgningen sker i browseren.
+**Smart søgning er valgfri.** Den bruger sprogmodellen EmbeddingGemma 2 via [transformers.js](https://github.com/huggingface/transformers.js). Den hentes først, når du slår den til, fra Hugging Face og jsDelivr: ca. 230 MB første gang, derefter fra browserens cache. Selve søgningen sker i browseren.
 
 ## Ret en fejl
 
@@ -99,5 +99,5 @@ Siden udgives på GitHub Pages med `.github/workflows/pages.yml` ved hvert push 
 - **Kildekoden** er under MIT-licens.
 - **Sammendragene** i `data/` er skrevet med egne ord og må genbruges under samme licens, så længe der henvises til kilderne.
 - **Hæfterne** tilhører deres udgivere. De ligger ikke i dette repo; siden linker kun til dem.
-- **Skrifttyperne** Nunito og Nunito Sans er under SIL Open Font License (`assets/fonts/`).
+- **Skrifttyperne** Fraunces og Figtree er under SIL Open Font License (`assets/fonts/`).
 - **Sprogmodellen** EmbeddingGemma 2 til smart søgning er under Apache 2.0 og hentes direkte fra Hugging Face.
