@@ -64,6 +64,7 @@
     <button class="lnk" id="typical" type="button">Sæt kryds ved det typiske for barnets alder</button>
     <button class="lnk" id="clear" type="button">Fjern alle kryds</button>
    </div>
+   <p class="hint" id="saved" aria-live="polite"></p>
   </section>
 
   <section id="proev" aria-labelledby="proev-h">
@@ -112,8 +113,8 @@
    <button class="btn" type="submit">Søg</button>
   </form>
   <div class="sem" id="sem">
-   <p><strong>Smart søgning (valgfri):</strong> forstår også spørgsmål med andre ord end guidens. Den henter sprogmodellen <span id="sem-model"></span> til din browser – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr, kun når du slår den til. Brug helst wifi. Din søgning bliver i browseren.</p>
-   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning til</button>
+   <p><strong>Smart søgning:</strong> forstår også spørgsmål med andre ord end guidens. Første gang du søger, henter browseren sprogmodellen <span id="sem-model"></span> – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr; derefter ligger den i browserens cache. Brug helst wifi. Indtil modellen er klar, viser søgningen almindelige resultater. Din søgning bliver i browseren.</p>
+   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning fra</button>
    <progress id="sem-prog" max="100" value="0" hidden></progress>
    <div class="hint" id="sem-status" aria-live="polite"></div>
   </div>
@@ -146,16 +147,5 @@
  </div>
 </footer>
 
-<dialog class="viewer" id="viewer" aria-labelledby="vt">
- <div class="vh">
-  <b id="vt"></b>
-  <div class="g">
-   <a class="btn small" id="vopen" href="#" target="_blank" rel="noopener">Åbn i ny fane ↗</a>
-   <button class="btn ghost small" id="vclose" type="button" aria-label="Luk">Luk</button>
-  </div>
- </div>
- <div class="vbody" id="vbody"></div>
- <div class="vfoot">Vises siden ikke? Nogle browsere og hjemmesider tillader ikke PDF'er i et vindue – brug "Åbn i ny fane".</div>
-</dialog>
 </body>
 </html>
