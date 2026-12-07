@@ -126,7 +126,16 @@ function renderSkills() {
       <span>${esc(s.text)}<small>Typisk ${esc(s.typText)}</small></span>
     </button>${chips(s.sources)}</div>`).join("");
 }
-function saveSkills() { store.set(KEY.skills, state.checked.size ? JSON.stringify([...state.checked]) : null); }
+function savedNote(restored = false) {
+  const n = state.checked.size;
+  $("#saved").textContent = !n ? "Ingen kryds gemt." : restored
+    ? `${n} kryds hentet fra sidste gang (gemt i denne browser).`
+    : `${n} kryds gemt i denne browser – de huskes til næste gang.`;
+}
+function saveSkills() {
+  store.set(KEY.skills, state.checked.size ? JSON.stringify([...state.checked]) : null);
+  savedNote();
+}
 
 $("#skills").addEventListener("click", e => {
   const b = e.target.closest(".sk");
@@ -337,19 +346,23 @@ $("#sem-on").addEventListener("click", () => { sem.failed = false; sem.loading =
 
 function update() { setAge(); renderRuler(); renderSuggestions(); renderTabs(); }
 
-$("#dob").addEventListener("change", () => {
+// "input" as well as "change": some phone date pickers only fire "change" when the field loses focus.
+const onDob = () => {
   const v = $("#dob").value;
   store.set(KEY.dob, ageOf(v) ? v : null);
   const p = ageOf(v);
   if (p && !p.unborn) tab = phaseFor(p.f);
   range = null;
   update();
-});
+};
+$("#dob").addEventListener("input", onDob);
+$("#dob").addEventListener("change", onDob);
 $("#forget").addEventListener("click", () => {
   for (const k of Object.values(KEY)) store.set(k, null);
   $("#dob").value = "";
   state.checked.clear();
   renderSkills();
+  savedNote();
   update();
   $("#dob").focus();
 });
@@ -382,6 +395,7 @@ async function start() {
 
   renderStatic();
   renderSkills();
+  savedNote(true);
   setAge();
   if (state.f != null) tab = phaseFor(state.f);
   update();

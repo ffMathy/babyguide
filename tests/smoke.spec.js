@@ -37,9 +37,11 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   const pincer = page.locator('.sk[data-id="pincer"]');
   await pincer.click();
   await expect(pincer).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#saved")).toContainText("gemt i denne browser");
   await page.reload();
   await expect(page.locator("#age")).toContainText("7 måneder");
   await expect(page.locator('.sk[data-id="pincer"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#saved")).toContainText("hentet fra sidste gang");
 
   // Source chips point at the right PDF page.
   const chew = page.locator(".skw", { has: page.locator('.sk[data-id="chew"]') });
