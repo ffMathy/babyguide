@@ -113,8 +113,8 @@
    <button class="btn" type="submit">Søg</button>
   </form>
   <div class="sem" id="sem">
-   <p><strong>Smart søgning (valgfri):</strong> forstår også spørgsmål med andre ord end guidens. Den henter sprogmodellen <span id="sem-model"></span> til din browser – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr, kun når du slår den til. Brug helst wifi. Din søgning bliver i browseren.</p>
-   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning til</button>
+   <p><strong>Smart søgning:</strong> forstår også spørgsmål med andre ord end guidens. Første gang du søger, henter browseren sprogmodellen <span id="sem-model"></span> – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr; derefter ligger den i browserens cache. Brug helst wifi. Indtil modellen er klar, viser søgningen almindelige resultater. Din søgning bliver i browseren.</p>
+   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning fra</button>
    <progress id="sem-prog" max="100" value="0" hidden></progress>
    <div class="hint" id="sem-status" aria-live="polite"></div>
   </div>

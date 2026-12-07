@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { SEMANTIC } from "../assets/core.js";
 
 const MTS = "https://www.sst.dk/media/vahjdbr4/mad-til-smaa-fra-maelk-til-familiens-mad.pdf";
 const MTB = "https://www.ernaeringsfokus.dk/media/dspptjlg/mad-til-boern_2024_web.pdf";
@@ -12,12 +13,22 @@ function dobMonthsAgo(months) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-01`;
 }
 
-test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
+test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ page }) => {
   const problems = [];
   page.on("console", m => { if (m.type() === "error") problems.push(m.text()); });
   page.on("pageerror", e => problems.push(String(e)));
   const external = [];
   await page.route(url => !/^http:\/\/localhost:4173\//.test(url.href) && !url.href.startsWith("data:"), r => { external.push(r.request().url()); r.abort(); });
+  // Stand-in for transformers.js, so smart search runs end to end without downloading the model.
+  const libRequests = [];
+  await page.route(SEMANTIC.lib, r => {
+    libRequests.push(r.request().url());
+    r.fulfill({ status: 200, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" },
+      body: `export const env = {};
+        export async function pipeline() {
+          return async text => { const v = new Float32Array(768); for (let i = 0; i < 768; i++) v[i] = Math.sin(i * (text.length % 7 + 1)); return { data: v }; };
+        }` });
+  });
 
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Fra mælk til familiens mad");
@@ -56,6 +67,14 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   await page.locator("#q").fill("gulerod");
   await expect(page.locator(".res").first()).toBeVisible();
   await expect(page.locator(".res mark").first()).toBeVisible();
+  // Smart search is on by default and merges in once the model has loaded.
+  await expect(page.locator("#sem-on")).toHaveText("Slå smart søgning fra");
+  await expect(page.locator("#shint")).toContainText("smart søgning");
+  expect(libRequests.length).toBe(1);
+  // It can be turned off, and that choice is remembered.
+  await page.locator("#sem-on").click();
+  await expect(page.locator("#sem-status")).toContainText("slået fra");
+  await expect(page.locator("#shint")).not.toContainText("smart søgning");
   await page.locator("#q").fill("choking");
   await expect(page.locator(".res").first()).toContainText("galt i halsen");
   await expect(page.locator(".res").first().locator(".src").first()).toHaveAttribute("href", /#page=\d+$/);
@@ -74,6 +93,6 @@ test("forsiden virker uden fejl og uden eksterne kald", async ({ page }) => {
   await expect(page.locator("#age")).toHaveText("Indtast fødselsdato");
   await expect(page.locator('.sk[aria-pressed="true"]')).toHaveCount(0);
 
-  expect(external, "ingen eksterne kald uden opt-in").toEqual([]);
+  expect(external, "ingen andre eksterne kald").toEqual([]);
   expect(problems).toEqual([]);
 });

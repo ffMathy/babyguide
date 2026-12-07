@@ -231,6 +231,8 @@ function renderStatic() {
 
 const docById = new Map();
 const sem = { vecs: null, embed: null, loading: null, failed: false };
+// Smart search is on by default; "off" is remembered only when the person turns it off.
+const semOn = () => store.get(KEY.sem) !== "off";
 
 function highlight(text, terms) {
   return esc(text).replace(/[a-zæøå0-9]+/gi, w => (terms.has(stem(w.toLowerCase())) ? `<mark>${w}</mark>` : w));
@@ -242,8 +244,8 @@ async function search() {
   if (!q) { $("#results").innerHTML = ""; $("#shint").textContent = ""; return; }
   const kw = bm25(index, q, D.synonyms);
   render(mergeScores(kw, null), q, false);
-  if (store.get(KEY.sem) && !sem.vecs && !sem.failed) loadSemantic(); // remembered opt-in: load on first search
-  if (sem.embed && sem.vecs && tokens(q).length) {
+  if (semOn() && !sem.vecs && !sem.failed) loadSemantic(); // the model is fetched on the first search
+  if (semOn() && sem.embed && sem.vecs && tokens(q).length) {
     try {
       const qv = await sem.embed(q);
       if (my !== seq) return;
@@ -258,7 +260,7 @@ function render(ranked, q, smart) {
   const top = ranked.slice(0, 8).map(([id]) => docById.get(id)).filter(Boolean);
   $("#shint").textContent = top.length
     ? `${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"} fundet${smart ? " (smart søgning)" : ""}${ranked.length > 8 ? " – viser de 8 bedste" : ""}.`
-    : `Ingen punkter fundet for "${q}". Prøv et andet ord${sem.vecs ? "" : " eller slå smart søgning til"}.`;
+    : `Ingen punkter fundet for "${q}". Prøv et andet ord${semOn() ? "" : " eller slå smart søgning til"}.`;
   $("#results").innerHTML = top.map(d => `<div class="res"><h3>${esc(d.title)}</h3><p>${highlight(d.text, terms)}</p>${chips(d.sources)}</div>`).join("");
 }
 
@@ -273,7 +275,6 @@ function semStatus(t) { $("#sem-status").textContent = t; }
 async function loadSemantic() {
   if (sem.loading) return sem.loading;
   const btn = $("#sem-on"), prog = $("#sem-prog");
-  btn.disabled = true;
   prog.hidden = false;
   semStatus("Henter sprogmodellen …");
   sem.loading = (async () => {
@@ -303,23 +304,32 @@ async function loadSemantic() {
       extract ||= await make("wasm");
       sem.embed = async q => (await extract(SEMANTIC.query(q), { pooling: "mean", normalize: true })).data;
       await sem.embed("test");
-      store.set(KEY.sem, "1");
       prog.hidden = true;
-      btn.textContent = "Smart søgning er slået til";
-      semStatus(`Klar. Modellen ligger nu i browserens cache. ${sem.vecs.size} af ${docs.length} punkter kan søges med smart søgning.`);
-      if ($("#q").value.trim()) search();
+      semStatus(`Smart søgning er klar. Modellen ligger nu i browserens cache. ${sem.vecs.size} af ${docs.length} punkter kan søges med smart søgning.`);
+      if (semOn() && $("#q").value.trim()) search();
     } catch (err) {
       console.warn("Smart søgning kunne ikke starte:", err);
-      sem.failed = true; sem.vecs = null; sem.embed = null;
-      store.set(KEY.sem, null);
+      sem.failed = true; sem.vecs = null; sem.embed = null; sem.loading = null;
       prog.hidden = true;
-      btn.disabled = false;
+      btn.textContent = "Prøv smart søgning igen";
       semStatus("Smart søgning kunne ikke starte i denne browser. Den almindelige søgning virker stadig.");
     }
   })();
   return sem.loading;
 }
-$("#sem-on").addEventListener("click", () => { sem.failed = false; sem.loading = null; loadSemantic(); });
+function semButton() {
+  $("#sem-on").textContent = semOn() ? "Slå smart søgning fra" : "Slå smart søgning til";
+  if (!semOn()) semStatus("Smart søgning er slået fra. Kun den almindelige søgning bruges.");
+  else if (!sem.embed && !sem.loading) semStatus("Smart søgning er slået til. Sprogmodellen hentes, første gang du søger.");
+}
+$("#sem-on").addEventListener("click", () => {
+  if (semOn() && !sem.failed) store.set(KEY.sem, "off");
+  else { store.set(KEY.sem, null); sem.failed = false; loadSemantic(); }
+  semButton();
+  if ($("#q").value.trim()) search();
+});
+// Start fetching as soon as the person goes to the search field, so results improve sooner.
+$("#q").addEventListener("focus", () => { if (semOn() && !sem.vecs && !sem.failed) loadSemantic(); });
 
 /* ---------- birth date, Ryd ---------- */
 
@@ -367,7 +377,7 @@ async function start() {
 
   $("#sem-model").textContent = "EmbeddingGemma 2 (Google, Apache 2.0)";
   $("#sem-size").textContent = "ca. 230 MB første gang";
-  if (store.get(KEY.sem)) semStatus("Smart søgning er slået til og starter ved din første søgning.");
+  semButton();
 
   renderStatic();
   renderSkills();

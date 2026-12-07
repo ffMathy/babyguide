@@ -36,7 +36,7 @@ Siden har ingen server-del, ingen cookies, ingen statistik og ingen sporing. Skr
 
 Fødselsdatoen og dine kryds gemmes kun i din egen browser (`localStorage`), og knappen **Ryd** sletter dem.
 
-**Smart søgning er valgfri.** Den bruger sprogmodellen EmbeddingGemma 2 via [transformers.js](https://github.com/huggingface/transformers.js). Den hentes først, når du slår den til, fra Hugging Face og jsDelivr: ca. 230 MB første gang, derefter fra browserens cache. Selve søgningen sker i browseren.
+**Smart søgning er slået til som standard.** Den bruger sprogmodellen EmbeddingGemma 2 via [transformers.js](https://github.com/huggingface/transformers.js). Modellen hentes først, når man går til søgefeltet eller søger, fra Hugging Face og jsDelivr: ca. 230 MB første gang, derefter fra browserens cache. Ingen søgning sendes ud af browseren. Indtil modellen er klar, og hvis den ikke kan starte, bruges den almindelige søgning. Man kan slå den fra, og det huskes i browseren. Ellers henter siden intet udefra.
 
 ## Ret en fejl
 
