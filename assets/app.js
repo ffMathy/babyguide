@@ -66,7 +66,8 @@ function renderRuler() {
     const pill = f == null ? "" : active ? `<span class="pill on">Passer nu</span>`
       : start > f ? `<span class="pill soon">Fra ca. ${mdr(Math.round(start))}</span>` : `<span class="pill">Vokset fra</span>`;
     return `<div class="rl${active ? " on" : ""}"><span class="nm" id="rl${i}">${esc(r.name)}</span>
-      <span class="track" role="img" aria-labelledby="rl${i}">${bars}${showNow ? `<span class="nowl" style="left:${X(f)}%"></span>` : ""}</span>${pill}</div>`;
+      <span class="track" role="img" aria-labelledby="rl${i}">${bars}${showNow ? `<span class="nowl" style="left:${X(f)}%"></span>` : ""}</span>${pill}
+      <div class="rsrc">${r.sources.map(chip).join("")}</div></div>`;
   }).join("");
   $("#rows").innerHTML = axis + rows;
   $("#chart-src").innerHTML = D.bands.source.map(chip).join("");

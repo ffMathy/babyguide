@@ -39,6 +39,11 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   await expect(page.locator("#age")).toContainText("7 måneder");
   await expect(page.locator(".nowl").first()).toBeVisible();
   await expect(page.locator(".rl.on .pill.on").first()).toHaveText("Passer nu");
+  // Every ruler row lists its sources, starting with the MtB 34–35 chart.
+  const rows = page.locator(".rl:not(.axisrow)");
+  expect(await rows.count()).toBeGreaterThan(10);
+  expect(await page.locator(".rl:not(.axisrow):not(:has(.rsrc .src))").count()).toBe(0);
+  await expect(rows.first().locator(".rsrc .src").first()).toHaveAttribute("href", `${MTB}#page=18`);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "ingen vandret rulning").toBe(true);
   await expect(page.locator(".rl.on").first()).toBeVisible();
   await expect(page.locator("#now-list .it").first()).toBeVisible();
