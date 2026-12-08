@@ -14,6 +14,24 @@
      6.2,
      1
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 11
+    },
+    {
+     "book": "mts",
+     "page": 13
+    },
+    {
+     "book": "mtb",
+     "page": "8–9"
+    }
    ]
   },
   {
@@ -29,6 +47,28 @@
      9,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 11
+    },
+    {
+     "book": "mts",
+     "page": 13
+    },
+    {
+     "book": "mts",
+     "page": 40
+    },
+    {
+     "book": "mtb",
+     "page": "10–11"
+    }
    ]
   },
   {
@@ -44,6 +84,24 @@
      9,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 11
+    },
+    {
+     "book": "mts",
+     "page": 42
+    },
+    {
+     "book": "mtb",
+     "page": "8–9"
+    }
    ]
   },
   {
@@ -54,6 +112,24 @@
      12,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 12
+    },
+    {
+     "book": "mts",
+     "page": 34
+    },
+    {
+     "book": "mtb",
+     "page": "8–9"
+    }
    ]
   },
   {
@@ -69,6 +145,20 @@
      9,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 13
+    },
+    {
+     "book": "mts",
+     "page": 21
+    }
    ]
   },
   {
@@ -84,6 +174,28 @@
      9,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 10
+    },
+    {
+     "book": "mts",
+     "page": 11
+    },
+    {
+     "book": "mts",
+     "page": 21
+    },
+    {
+     "book": "mtb",
+     "page": "8–9"
+    }
    ]
   },
   {
@@ -99,6 +211,20 @@
      12,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 18
+    },
+    {
+     "book": "mtb",
+     "page": "10–11"
+    }
    ]
   },
   {
@@ -110,7 +236,25 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 21
+    },
+    {
+     "book": "mtb",
+     "page": "10–11"
+    },
+    {
+     "book": "sb",
+     "page": 85
+    }
+   ]
   },
   {
    "name": "Ris, pasta og bulgur",
@@ -121,7 +265,25 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 22
+    },
+    {
+     "book": "mts",
+     "page": 107
+    },
+    {
+     "book": "mtb",
+     "page": "12–13"
+    }
+   ]
   },
   {
    "name": "Brød uden kerner",
@@ -136,6 +298,24 @@
      12,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 22
+    },
+    {
+     "book": "mtb",
+     "page": "10–11"
+    },
+    {
+     "book": "mtb",
+     "page": "12–13"
+    }
    ]
   },
   {
@@ -152,7 +332,21 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 22
+    },
+    {
+     "book": "mtb",
+     "page": "12–13"
+    }
+   ]
   },
   {
    "name": "Grøntsager, kogte eller rå",
@@ -168,7 +362,25 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 20
+    },
+    {
+     "book": "mts",
+     "page": 21
+    },
+    {
+     "book": "mts",
+     "page": 27
+    }
+   ]
   },
   {
    "name": "Æg, hårdkogte",
@@ -184,7 +396,21 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 22
+    },
+    {
+     "book": "mtb",
+     "page": "8–9"
+    }
+   ]
   },
   {
    "name": "Syrnede mælkeprodukter",
@@ -195,7 +421,21 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 25
+    },
+    {
+     "book": "mtb",
+     "page": "16–17"
+    }
+   ]
   },
   {
    "name": "Syrnede mælkeprod. med meget protein",
@@ -206,7 +446,21 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 29
+    },
+    {
+     "book": "mts",
+     "page": 89
+    }
+   ]
   },
   {
    "name": "Ost",
@@ -222,7 +476,21 @@
      0
     ]
    ],
-   "more": true
+   "more": true,
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 93
+    },
+    {
+     "book": "mtb",
+     "page": "12–13"
+    }
+   ]
   },
   {
    "name": "Fedtstof på brød under pålæg",
@@ -237,6 +505,20 @@
      12,
      0
     ]
+   ],
+   "sources": [
+    {
+     "book": "mtb",
+     "page": "34–35"
+    },
+    {
+     "book": "mts",
+     "page": 22
+    },
+    {
+     "book": "mtb",
+     "page": "10–11"
+    }
    ]
   }
  ]

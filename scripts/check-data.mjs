@@ -50,6 +50,7 @@ for (const d of D.disagreements) {
   if (d.official && !D.sources.external[d.official.ref]) errors.push(`dis ${d.id}: ukendt officiel kilde ${d.official.ref}`);
 }
 checkRefs("bands", D.bands.source);
+for (const r of D.bands.rows) checkRefs(`bands ${r.name}`, r.sources);
 
 // Gender-neutral wording.
 const all = JSON.stringify(D);
