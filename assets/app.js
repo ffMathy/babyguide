@@ -388,6 +388,14 @@ async function start() {
   update();
 }
 
+// Kilder og andre links ud af siden åbner altid i en ny fane, også links tilføjet senere.
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[href]");
+  if (!a || a.origin === location.origin) return;
+  a.target = "_blank";
+  a.rel = "noopener";
+}, true);
+
 start().catch(err => {
   console.error(err);
   $("#now-list").innerHTML = `<p class="muted">Siden kunne ikke hente sine data. Prøv at genindlæse siden.</p>`;

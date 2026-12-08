@@ -66,6 +66,8 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   // Sources always open directly in a new tab – never in an iframe.
   await expect(chew.locator(".src").first()).toHaveAttribute("target", "_blank");
   await expect(page.locator("iframe, dialog")).toHaveCount(0);
+  const sameTab = await page.$$eval('a[href^="http"]', as => as.filter(a => a.target !== "_blank").map(a => a.href));
+  expect(sameTab, "alle kilder åbner i ny fane").toEqual([]);
   await expect(page.locator('.src[data-book="sb"]').first()).toHaveAttribute("href", /sundeboern_tilgaengelig\.pdf#page=\d+$/);
 
   // Keyword search, also in English.
