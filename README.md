@@ -11,7 +11,7 @@ Du skriver barnets fødselsdato, og siden viser så:
 - **Hver dag:** mælk, måltider, fedtstof, D-vitamin og drikke.
 - **Fase for fase:** de enkelte perioder, med et forslag til en dag.
 - **Uenigheder:** hvor kilderne siger noget forskelligt.
-- **Søgning:** søg i alle sidens punkter.
+- **Søgning:** søg i alle sidens punkter og find de sider i Mad til små og Mad til børn, der handler om det.
 
 Hvert punkt har en kildeknap, fx `MtS 13`. Knappen åbner kildens PDF på den rigtige side.
 
@@ -52,10 +52,16 @@ Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter 
 
 Modellen kører i baggrunden, på grafikchippen hvis der er en, ellers på processoren. Browseren tester først modellen mod en kendt vektor, så en fejl i grafikdriveren ikke giver tilfældige resultater.
 
+**Hæfternes sider** (`data/pages.json`) søges på samme måde, men for sig, og vises under guidens egne svar: en beskrivelse med egne ord, højst ét kort citat pr. trykt side og et link til siden. Hæfternes egen tekst ligger hverken i repoet eller på siden. Sunde børn og Håndbogen er ikke med.
+
 Mål effekten af en ændring med:
 
 ```bash
 npm run eval-search
+```
+
+```bash
+npm run eval-pages
 ```
 
 ## Ret en fejl
@@ -76,6 +82,7 @@ Alt indhold ligger i `data/*.json`. Hvert punkt har mindst én kilde som `{"book
    | `synonyms.json` | Engelske søgeord |
    | `topics.json` | Emner til søgningen; hvert punkt skal stå under mindst ét |
    | `questions.json` | Spørgsmål, som punktet svarer på; hvert punkt skal have mindst ét |
+   | `pages.json` | Hæfternes sider: beskrivelse, spørgsmål og evt. et citat på højst 15 ord |
    | `offtopic.json` | Spørgsmål, som guiden ikke svarer på |
 
 2. Skriv med egne ord, og skriv "barnet" eller "dit barn", aldrig "hun" eller "han". Et direkte citat må højst være på 15 ord, og der må højst være ét citat pr. side i kilden. Skriv ingen medicindoser.

@@ -1,0 +1,797 @@
+[
+ {
+  "q": "hvornår må min baby få mad første gang",
+  "want": [
+   "mts:7",
+   "mts:8",
+   "mts:17",
+   "mts:98",
+   "mtb:4–5",
+   "mtb:6–7"
+  ]
+ },
+ {
+  "q": "tegn på at baby er klar til skemad",
+  "want": [
+   "mts:8",
+   "mtb:6–7"
+  ]
+ },
+ {
+  "q": "plastikske eller metalske til baby",
+  "want": [
+   "mts:9",
+   "mtb:8–9"
+  ]
+ },
+ {
+  "q": "må jeg slikke på babys sut",
+  "want": [
+   "mts:9"
+  ]
+ },
+ {
+  "q": "hvor mange d-dråber om dagen",
+  "want": [
+   "mts:9",
+   "mts:23",
+   "mts:98",
+   "mtb:8–9",
+   "mtb:12–13",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "Hvilket tidspunkt på dagen skal vi prøve med grød?",
+  "want": [
+   "mts:10",
+   "mtb:6–7"
+  ]
+ },
+ {
+  "q": "hvilke grøntsager er gode til den første mos",
+  "want": [
+   "mts:11",
+   "mts:42",
+   "mtb:8–9"
+  ]
+ },
+ {
+  "q": "smør i babygrød",
+  "want": [
+   "mts:12",
+   "mts:96",
+   "mts:99",
+   "mts:100",
+   "mtb:8–9",
+   "mtb:10–11"
+  ]
+ },
+ {
+  "q": "hvor tyk skal grøden være i starten",
+  "want": [
+   "mts:13",
+   "mtb:8–9"
+  ]
+ },
+ {
+  "q": "baby spytter maden ud",
+  "want": [
+   "mts:14",
+   "mtb:6–7"
+  ]
+ },
+ {
+  "q": "min datter får opkastfornemmelser når hun får grød",
+  "want": [
+   "mts:15"
+  ]
+ },
+ {
+  "q": "hård mave baby",
+  "want": [
+   "mts:15",
+   "mts:21",
+   "mts:26",
+   "mtb:8–9",
+   "mtb:12–13",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "6 måneder og har stadig ikke fået mad, er det for sent?",
+  "want": [
+   "mts:17",
+   "mtb:6–7"
+  ]
+ },
+ {
+  "q": "spiser dårligt om dagen men drikker mælk hele natten",
+  "want": [
+   "mts:17",
+   "mtb:10–11",
+   "mtb:14–15"
+  ]
+ },
+ {
+  "q": "pincetgreb",
+  "want": [
+   "mts:18",
+   "mtb:10–11",
+   "mtb:14–15"
+  ]
+ },
+ {
+  "q": "skal vandet koges til modermælkserstatning",
+  "want": [
+   "mts:19",
+   "mts:89"
+  ]
+ },
+ {
+  "q": "hvor længe kan blandet flaske stå i køleskabet",
+  "want": [
+   "mts:19"
+  ]
+ },
+ {
+  "q": "skal man skifte til trin 2 erstatning",
+  "want": [
+   "mts:19"
+  ]
+ },
+ {
+  "q": "hvornår må baby få kød",
+  "want": [
+   "mts:11",
+   "mts:21",
+   "mtb:10–11",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "laks til baby 7 måneder",
+  "want": [
+   "mts:21",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "må baby få blødkogt æg",
+  "want": [
+   "mts:22",
+   "mtb:8–9",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "pålæg til baby 8 mdr",
+  "want": [
+   "mts:22",
+   "mtb:10–11",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "hvad gør jeg hvis baby er ved at blive kvalt i mad",
+  "want": [
+   "mts:23"
+  ]
+ },
+ {
+  "q": "baby choking what to do",
+  "want": [
+   "mts:23"
+  ]
+ },
+ {
+  "q": "hvor mange måltider skal en baby på 7 måneder have",
+  "want": [
+   "mts:18",
+   "mts:24",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "yoghurt til baby hvornår",
+  "want": [
+   "mts:25",
+   "mts:27",
+   "mts:87",
+   "mts:89",
+   "mts:93",
+   "mts:106",
+   "mtb:16–17",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "baby kaster med maden og griser helt vildt",
+  "want": [
+   "mts:26"
+  ]
+ },
+ {
+  "q": "frokost ideer 10 måneder",
+  "want": [
+   "mts:28",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "hvornår må børn få tun på dåse",
+  "want": [
+   "mts:29",
+   "mts:94",
+   "mts:100",
+   "mtb:12–13",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "vindruer kvælning",
+  "want": [
+   "mts:29",
+   "mts:94",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "hvornår må man få popkorn",
+  "want": [
+   "mts:29",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "hvornår kan børn selv spise med ske og gaffel",
+  "want": [
+   "mts:30",
+   "mts:31",
+   "mtb:18–19"
+  ]
+ },
+ {
+  "q": "When can my baby drink cow's milk?",
+  "want": [
+   "mts:14",
+   "mts:31",
+   "mts:87",
+   "mts:88",
+   "mts:89",
+   "mts:103",
+   "mts:104",
+   "mtb:16–17",
+   "mtb:18–19",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "hvordan skal tallerkenen fordeles mellem kød og grønt",
+  "want": [
+   "mts:32",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "madpakke til vuggestuen",
+  "want": [
+   "mts:33",
+   "mts:85",
+   "mtb:22–23"
+  ]
+ },
+ {
+  "q": "sund snack efter vuggestue",
+  "want": [
+   "mts:33"
+  ]
+ },
+ {
+  "q": "må små børn få lommekiks",
+  "want": [
+   "mts:34",
+   "mts:97"
+  ]
+ },
+ {
+  "q": "glas og gaffel mærket",
+  "want": [
+   "mts:36",
+   "mts:100",
+   "mts:105"
+  ]
+ },
+ {
+  "q": "opvarme babymad i mikroovn",
+  "want": [
+   "mts:36",
+   "mts:105"
+  ]
+ },
+ {
+  "q": "opskrift på første grød med majsmel",
+  "want": [
+   "mts:37",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "porridge recipe for 5 month old",
+  "want": [
+   "mts:37",
+   "mts:38",
+   "mts:40",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "havregrød til baby opskrift",
+  "want": [
+   "mts:38"
+  ]
+ },
+ {
+  "q": "øllebrød af rugbrødsrester",
+  "want": [
+   "mts:39"
+  ]
+ },
+ {
+  "q": "grød med hirse og rugmel",
+  "want": [
+   "mts:40"
+  ]
+ },
+ {
+  "q": "min kartoffelmos bliver sej og klistret",
+  "want": [
+   "mts:41"
+  ]
+ },
+ {
+  "q": "pastinak og persillerod mos",
+  "want": [
+   "mts:42",
+   "mts:43",
+   "mts:78"
+  ]
+ },
+ {
+  "q": "æblemos til baby",
+  "want": [
+   "mts:44"
+  ]
+ },
+ {
+  "q": "kan man fryse frugtmos",
+  "want": [
+   "mts:45",
+   "mts:100"
+  ]
+ },
+ {
+  "q": "frugtsalat med kiwi og melon",
+  "want": [
+   "mts:46"
+  ]
+ },
+ {
+  "q": "tomatsuppe kikærter",
+  "want": [
+   "mts:48"
+  ]
+ },
+ {
+  "q": "suppe med kokosmælk og skinkekød",
+  "want": [
+   "mts:50"
+  ]
+ },
+ {
+  "q": "fiskefrikadeler opskrift",
+  "want": [
+   "mts:52"
+  ]
+ },
+ {
+  "q": "laks i ovn med ris og mango",
+  "want": [
+   "mts:54",
+   "mts:55"
+  ]
+ },
+ {
+  "q": "torsk bagt i papir",
+  "want": [
+   "mts:56"
+  ]
+ },
+ {
+  "q": "nem aftensmad med æg",
+  "want": [
+   "mts:59"
+  ]
+ },
+ {
+  "q": "pasta med kødsovs",
+  "want": [
+   "mts:62"
+  ]
+ },
+ {
+  "q": "boller i karry børnevenlig",
+  "want": [
+   "mts:64",
+   "mts:65"
+  ]
+ },
+ {
+  "q": "tortilla med hakket oksekød og salsa",
+  "want": [
+   "mts:66",
+   "mts:67"
+  ]
+ },
+ {
+  "q": "kyllingelår i ovn med kartofler",
+  "want": [
+   "mts:68"
+  ]
+ },
+ {
+  "q": "lasange hjemmelavet",
+  "want": [
+   "mts:76",
+   "mts:77"
+  ]
+ },
+ {
+  "q": "hvordan koger man majskolber",
+  "want": [
+   "mts:79"
+  ]
+ },
+ {
+  "q": "hjemmelavet humus",
+  "want": [
+   "mts:83"
+  ]
+ },
+ {
+  "q": "avocado smørepålæg",
+  "want": [
+   "mts:81"
+  ]
+ },
+ {
+  "q": "carrot bread rolls recipe",
+  "want": [
+   "mts:86"
+  ]
+ },
+ {
+  "q": "hvor meget mælk må en 1-årig drikke",
+  "want": [
+   "mts:25",
+   "mts:31",
+   "mts:87",
+   "mts:88",
+   "mtb:16–17",
+   "mtb:18–19",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "skyr til børn under 2 år",
+  "want": [
+   "mts:29",
+   "mts:87",
+   "mts:88",
+   "mts:89",
+   "mts:106",
+   "mtb:16–17",
+   "mtb:20–21",
+   "mtb:30–31"
+  ]
+ },
+ {
+  "q": "er plantemælk ok i stedet for komælk",
+  "want": [
+   "mts:90",
+   "mtb:28–29",
+   "mtb:30–31",
+   "mtb:32–33"
+  ]
+ },
+ {
+  "q": "juice i sutteflasken",
+  "want": [
+   "mts:90"
+  ]
+ },
+ {
+  "q": "er babymad på glas og klemmeposer sundt nok",
+  "want": [
+   "mts:91",
+   "mtb:10–11",
+   "mtb:12–13"
+  ]
+ },
+ {
+  "q": "hvor tit skal børn have fisk",
+  "want": [
+   "mts:27",
+   "mts:94",
+   "mts:100",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "how much salt can a baby have",
+  "want": [
+   "mts:14",
+   "mts:96",
+   "mtb:8–9"
+  ]
+ },
+ {
+  "q": "astma og høfeber i familien, får baby så også allergi?",
+  "want": [
+   "mts:98",
+   "mtb:28–29"
+  ]
+ },
+ {
+  "q": "er hindbær fra frost farlige",
+  "want": [
+   "mts:45",
+   "mts:100",
+   "mtb:8–9",
+   "mtb:12–13",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "ekstra jern til præmatur baby",
+  "want": [
+   "mts:9",
+   "mts:23",
+   "mts:100",
+   "mts:103",
+   "mts:104",
+   "mtb:8–9"
+  ]
+ },
+ {
+  "q": "persille og purløg på maden til små børn",
+  "want": [
+   "mts:48",
+   "mts:101",
+   "mts:102",
+   "mtb:12–13",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "why no honey for babies",
+  "want": [
+   "mts:102",
+   "mtb:8–9",
+   "mtb:12–13",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "giftige hyldebær",
+  "want": [
+   "mts:102"
+  ]
+ },
+ {
+  "q": "kanelsukker på risengrød farligt?",
+  "want": [
+   "mts:103",
+   "mtb:12–13",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "spinat nitrat baby",
+  "want": [
+   "mts:11",
+   "mts:29",
+   "mts:105",
+   "mtb:8–9",
+   "mtb:12–13",
+   "mtb:16–17"
+  ]
+ },
+ {
+  "q": "undgå bakterier i køkkenet når jeg laver babymad",
+  "want": [
+   "mts:105"
+  ]
+ },
+ {
+  "q": "gemme aftensmad til dagen efter og varme op igen",
+  "want": [
+   "mts:106",
+   "mts:107"
+  ]
+ },
+ {
+  "q": "arsen i ris",
+  "want": [
+   "mts:10",
+   "mts:29",
+   "mts:95",
+   "mts:107",
+   "mtb:16–17",
+   "mtb:20–21"
+  ]
+ },
+ {
+  "q": "kan min baby leve vegansk",
+  "want": [
+   "mts:108",
+   "mtb:32–33"
+  ]
+ },
+ {
+  "q": "vegetarbarn jern og protein",
+  "want": [
+   "mts:21",
+   "mts:93",
+   "mts:103",
+   "mts:108",
+   "mtb:32–33"
+  ]
+ },
+ {
+  "q": "ondt i brystet når jeg ammer",
+  "want": [
+   "mtb:4–5"
+  ]
+ },
+ {
+  "q": "how often should I breastfeed a newborn",
+  "want": [
+   "mtb:4–5"
+  ]
+ },
+ {
+  "q": "børn hjælpe med at lave mad",
+  "want": [
+   "mtb:18–19",
+   "mtb:22–23",
+   "mtb:26–27"
+  ]
+ },
+ {
+  "q": "kræsen 3-årig vil ikke smage noget nyt",
+  "want": [
+   "mts:32",
+   "mtb:24–25",
+   "mtb:26–27"
+  ]
+ },
+ {
+  "q": "lactose intolerance toddler symptoms",
+  "want": [
+   "mtb:28–29"
+  ]
+ },
+ {
+  "q": "cøliaki symptomer barn glutenfri mad",
+  "want": [
+   "mts:101",
+   "mtb:28–29"
+  ]
+ },
+ {
+  "q": "hvordan får jeg baby til at sove igennem",
+  "want": []
+ },
+ {
+  "q": "baby vil kun sove hos os i sengen",
+  "want": []
+ },
+ {
+  "q": "rød numse bleudslæt",
+  "want": []
+ },
+ {
+  "q": "stofbleer eller engangsbleer",
+  "want": []
+ },
+ {
+  "q": "gel til ømme gummer når tænderne bryder frem",
+  "want": []
+ },
+ {
+  "q": "hvornår kommer de første tænder",
+  "want": []
+ },
+ {
+  "q": "bedste barnevogn 2024",
+  "want": []
+ },
+ {
+  "q": "hvor meget panodil må en baby få",
+  "want": []
+ },
+ {
+  "q": "39 i feber hvornår skal jeg ringe til lægen",
+  "want": []
+ },
+ {
+  "q": "legetøj til 6 måneder gammel baby",
+  "want": []
+ },
+ {
+  "q": "indkøring i vuggestue",
+  "want": []
+ },
+ {
+  "q": "opskrivning til dagpleje frist",
+  "want": []
+ },
+ {
+  "q": "hvor tit skal baby i bad",
+  "want": []
+ },
+ {
+  "q": "bagudvendt autostol alder",
+  "want": []
+ },
+ {
+  "q": "vaccinationsprogram børn",
+  "want": []
+ },
+ {
+  "q": "baby kolik skriger hver aften",
+  "want": []
+ },
+ {
+  "q": "pottetræning",
+  "want": []
+ },
+ {
+  "q": "barselsdagpenge regler far",
+  "want": []
+ },
+ {
+  "q": "baby sleep regression 4 months",
+  "want": []
+ },
+ {
+  "q": "stop med sut tips",
+  "want": []
+ },
+ {
+  "q": "navlestump lugter",
+  "want": []
+ },
+ {
+  "q": "lus i håret børnehavebarn",
+  "want": []
+ },
+ {
+  "q": "jalousi storesøster ny baby",
+  "want": []
+ },
+ {
+  "q": "babysvømning hvornår",
+  "want": []
+ },
+ {
+  "q": "skærmtid for 2-årige",
+  "want": []
+ }
+]

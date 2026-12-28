@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { SEMANTIC, buildChunks, buildDocs, hash } from "../assets/core.js";
+import { PAGES, SEMANTIC, buildChunks, buildDocs, buildPageChunks, buildPageDocs, hash } from "../assets/core.js";
 import { loadData } from "../scripts/load-data.mjs";
 
 const MTS = "https://www.sst.dk/media/vahjdbr4/mad-til-smaa-fra-maelk-til-familiens-mad.pdf";
@@ -90,7 +90,7 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   await page.locator("#q").fill("how big should the pieces be?");
   await expect(page.locator("#shint")).toContainText("passer bedst");
   await expect(page.locator(".res")).not.toHaveCount(0);
-  expect(await page.locator(".res").count()).toBeLessThanOrEqual(8);
+  expect(await page.locator(".res:not(.pg)").count()).toBeLessThanOrEqual(8);
   await expect(page.locator("#results")).toContainText("på størrelse med ærter");
   for (const t of await page.locator(".res mark").allTextContents()) expect(t.trim().split(/\s+/).length, t).toBeGreaterThan(1);
   await expect(page.locator(".res").first().locator(".src").first()).toHaveAttribute("href", /#page=\d+$/);
@@ -195,6 +195,33 @@ test("siger det ærligt, når guiden ikke svarer på spørgsmålet", async ({ pa
     await page.locator("#q").fill(q);
     await expect(page.locator("#shint")).toContainText("passer bedst");
   }
+});
+
+test("søgningen viser også hæfternes sider, med et kort citat og kilde", async ({ page }) => {
+  const D = await loadData();
+  const list = JSON.parse(await readFile(new URL("../data/pages.json", import.meta.url), "utf8"));
+  const wanted = list.find(p => p.book === "mts" && p.quote);
+  const [doc] = buildPageDocs([wanted]);
+  await serveModel(page, { answer: buildPageChunks([doc], D.offtopic)[0].id });
+  await page.goto("/");
+  await page.locator("#q").fill(wanted.title);
+  await expect(page.locator("#shint")).toContainText(/passer bedst|det gør hæfterne/);
+  const hit = page.locator(".res.pg", { has: page.getByRole("heading", { name: wanted.title, exact: true }) }).first();
+  await expect(hit).toContainText(wanted.text);
+  await expect(hit.locator("blockquote")).toContainText(wanted.quote);
+  await expect(hit.locator("cite")).toHaveText(`Mad til små, s. ${wanted.page}`);
+  await expect(hit.locator(".src")).toHaveAttribute("href", `${MTS}#page=${wanted.page}`);
+  await expect(hit.locator(".src")).toHaveAttribute("target", "_blank");
+  expect(await page.locator(".res.pg").count()).toBeLessThanOrEqual(PAGES.shown);
+});
+
+test("søgningen virker stadig, når hæfternes sider ikke kan hentes", async ({ page }) => {
+  await serveModel(page);
+  await page.route("**/data/pages.json", r => r.abort());
+  await page.goto("/");
+  await page.locator("#q").fill("how big should the pieces be?");
+  await expect(page.locator("#shint")).toContainText("passer bedst");
+  await expect(page.locator(".res.pg")).toHaveCount(0);
 });
 
 test("rådene følger kilderne: intet skemad før 4 måneder, og mælk har et loft", async ({ page }) => {

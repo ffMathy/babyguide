@@ -1,10 +1,11 @@
 // Validate data/*.json: every item has at least one source, every reference points at a real book and page,
 // and data/embeddings.json matches the current texts. Run: npm run check-data
 import { readFile } from "node:fs/promises";
-import { buildChunks, buildDocs, hash, pdfPage, SEMANTIC } from "../assets/core.js";
+import { buildChunks, buildDocs, buildPageChunks, buildPageDocs, hash, pdfPage, SEMANTIC } from "../assets/core.js";
 import { loadData } from "./load-data.mjs";
 
 const D = await loadData();
+const pages = JSON.parse(await readFile(new URL("../data/pages.json", import.meta.url), "utf8"));
 const errors = [], warnings = [];
 // Page counts of the PDF files – a reference past the end is a typo.
 const LAST_PDF_PAGE = { mts: 113, mtb: 19, sb: 138, hb: 152 };
@@ -53,7 +54,7 @@ checkRefs("bands", D.bands.source);
 for (const r of D.bands.rows) checkRefs(`bands ${r.name}`, r.sources);
 
 // Gender-neutral wording.
-const all = JSON.stringify(D);
+const all = JSON.stringify([D, pages]);
 for (const w of [" hun ", " han ", " hende ", " ham ", " hendes ", " hans "]) if (all.toLowerCase().includes(w)) errors.push(`kønnet ord fundet: "${w.trim()}"`);
 
 // Search topics: every point belongs to at least one, and every reference exists.
@@ -70,13 +71,27 @@ for (const id of Object.keys(D.questions)) if (!docIds.has(id)) errors.push(`que
 for (const id of docIds) if (!D.questions[id]?.length) errors.push(`${id} mangler spørgsmål i questions.json`);
 for (const q of [...Object.values(D.questions).flat(), ...D.offtopic]) uniq("spørgsmål", q);
 
+// Booklet pages: own words, a real page, and quotes kept short: at most 15 words, and one per printed page.
+const pageDocs = buildPageDocs(pages), quotes = new Map();
+for (const [i, p] of pages.entries()) {
+  const where = `pages ${p.book} ${p.page} "${p.title}"`;
+  uniq("side", pageDocs[i].id);
+  checkRefs(where, pageDocs[i].sources);
+  if (!p.text || !p.questions?.length) errors.push(`${where}: mangler tekst eller spørgsmål`);
+  if (!p.quote) continue;
+  if (p.quote.trim().split(/\s+/).length > 15) errors.push(`${where}: citatet er længere end 15 ord`);
+  const at = `${p.book} ${p.page}`, max = D.sources.books[p.book]?.spreads ? 2 : 1; // a spread is two printed pages
+  quotes.set(at, (quotes.get(at) || 0) + 1);
+  if (quotes.get(at) > max) errors.push(`${where}: mere end ét citat pr. trykt side`);
+}
+
 // Embeddings in sync with the texts.
 const emb = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
 if (emb.model !== SEMANTIC.model || emb.dtype !== SEMANTIC.dtype) errors.push("embeddings.json er bygget med en anden model – kør npm run embeddings");
 const have = new Map(emb.items.map(i => [i.id, i.h]));
-const stale = (topicsOk ? buildChunks(docs, D) : []).filter(c => have.get(c.id) !== hash(SEMANTIC.doc(c))).map(c => c.id);
+const stale = [...(topicsOk ? buildChunks(docs, D) : []), ...buildPageChunks(pageDocs, D.offtopic)].filter(c => have.get(c.id) !== hash(SEMANTIC.doc(c))).map(c => c.id);
 if (stale.length) warnings.push(`${stale.length} søgetekster mangler eller har forældede embeddings (${stale.slice(0, 5).join(", ")}…) – kør npm run embeddings`);
 
 for (const w of warnings) console.warn(`ADVARSEL: ${w}`);
 if (errors.length) { for (const e of errors) console.error(`FEJL: ${e}`); process.exit(1); }
-console.log(`Data OK: ${D.skills.length} færdigheder, ${D.rules.length} trin, ${D.avoid.length} advarsler, ${D.phases.length} faser, ${D.disagreements.length} uenigheder.`);
+console.log(`Data OK: ${D.skills.length} færdigheder, ${D.rules.length} trin, ${D.avoid.length} advarsler, ${D.phases.length} faser, ${D.disagreements.length} uenigheder, ${pages.length} emner i hæfterne.`);
