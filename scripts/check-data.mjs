@@ -1,7 +1,7 @@
 // Validate data/*.json: every item has at least one source, every reference points at a real book and page,
 // and data/embeddings.json matches the current texts. Run: npm run check-data
 import { readFile } from "node:fs/promises";
-import { buildDocs, hash, pdfPage, SEMANTIC } from "../assets/core.js";
+import { buildChunks, buildDocs, hash, pdfPage, SEMANTIC } from "../assets/core.js";
 import { loadData } from "./load-data.mjs";
 
 const D = await loadData();
@@ -56,12 +56,21 @@ for (const r of D.bands.rows) checkRefs(`bands ${r.name}`, r.sources);
 const all = JSON.stringify(D);
 for (const w of [" hun ", " han ", " hende ", " ham ", " hendes ", " hans "]) if (all.toLowerCase().includes(w)) errors.push(`kønnet ord fundet: "${w.trim()}"`);
 
+// Search topics: every point belongs to at least one, and every reference exists.
+const docs = buildDocs(D), docIds = new Set(docs.map(d => d.id)), covered = new Set();
+let topicsOk = true;
+for (const t of D.topics) {
+  uniq("topic", t.id);
+  for (const id of t.items) if (docIds.has(id)) covered.add(id); else { topicsOk = false; errors.push(`topic ${t.id}: ukendt punkt ${id}`); }
+}
+for (const id of docIds) if (!covered.has(id)) errors.push(`${id} mangler et emne i topics.json`);
+
 // Embeddings in sync with the texts.
 const emb = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
 if (emb.model !== SEMANTIC.model || emb.dtype !== SEMANTIC.dtype) errors.push("embeddings.json er bygget med en anden model – kør npm run embeddings");
 const have = new Map(emb.items.map(i => [i.id, i.h]));
-const stale = buildDocs(D).filter(d => have.get(d.id) !== hash(SEMANTIC.doc(d))).map(d => d.id);
-if (stale.length) warnings.push(`${stale.length} punkter mangler eller har forældede embeddings (${stale.slice(0, 5).join(", ")}…) – kør npm run embeddings`);
+const stale = (topicsOk ? buildChunks(docs, D.topics) : []).filter(c => have.get(c.id) !== hash(SEMANTIC.doc(c))).map(c => c.id);
+if (stale.length) warnings.push(`${stale.length} søgetekster mangler eller har forældede embeddings (${stale.slice(0, 5).join(", ")}…) – kør npm run embeddings`);
 
 for (const w of warnings) console.warn(`ADVARSEL: ${w}`);
 if (errors.length) { for (const e of errors) console.error(`FEJL: ${e}`); process.exit(1); }

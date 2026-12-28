@@ -1,8 +1,32 @@
 import { test, expect } from "@playwright/test";
-import { SEMANTIC } from "../assets/core.js";
+import { readFile } from "node:fs/promises";
+import { SEMANTIC, buildChunks, buildDocs } from "../assets/core.js";
+import { loadData } from "../scripts/load-data.mjs";
 
 const MTS = "https://www.sst.dk/media/vahjdbr4/mad-til-smaa-fra-maelk-til-familiens-mad.pdf";
 const MTB = "https://www.ernaeringsfokus.dk/media/dspptjlg/mad-til-boern_2024_web.pdf";
+
+// Stand-in for transformers.js, so smart search runs end to end without downloading the model:
+// known texts get their stored vector, and every query gets the vector of the point about pea-sized pieces.
+async function fakeModel({ broken = false } = {}) {
+  const D = await loadData();
+  const { items } = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
+  const byId = new Map(items.map(i => [i.id, i]));
+  const known = Object.fromEntries(buildChunks(buildDocs(D), D.topics).slice(0, 1).map(c => [SEMANTIC.doc(c), byId.get(c.id)]));
+  return `const known = ${JSON.stringify(known)}, query = ${JSON.stringify(byId.get("rule:kod-aerter"))};
+    const unpack = ({ s, q }) => Float32Array.from(atob(q), c => ((c.charCodeAt(0) << 24) >> 24) * s);
+    export const env = {};
+    export async function pipeline() {
+      return async text => ({ data: ${broken} ? new Float32Array(768).fill(0.036) : unpack(known[text] || query) });
+    }`;
+}
+const serveModel = async (page, opts, seen = []) => {
+  const body = await fakeModel(opts);
+  await page.route(url => url.href.startsWith(SEMANTIC.lib), r => {
+    seen.push(r.request().url());
+    r.fulfill({ status: 200, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" }, body });
+  });
+};
 
 // Seven months and a bit before "today" in local time.
 function dobMonthsAgo(months) {
@@ -19,16 +43,8 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   page.on("pageerror", e => problems.push(String(e)));
   const external = [];
   await page.route(url => !/^http:\/\/localhost:4173\//.test(url.href) && !url.href.startsWith("data:"), r => { external.push(r.request().url()); r.abort(); });
-  // Stand-in for transformers.js, so smart search runs end to end without downloading the model.
   const libRequests = [];
-  await page.route(SEMANTIC.lib, r => {
-    libRequests.push(r.request().url());
-    r.fulfill({ status: 200, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" },
-      body: `export const env = {};
-        export async function pipeline() {
-          return async text => { const v = new Float32Array(768); for (let i = 0; i < 768; i++) v[i] = Math.sin(i * (text.length % 7 + 1)); return { data: v }; };
-        }` });
-  });
+  await serveModel(page, {}, libRequests);
 
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Fra mælk til familiens mad");
@@ -53,7 +69,7 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   const pincer = page.locator('.sk[data-id="pincer"]');
   await pincer.click();
   await expect(pincer).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#saved")).toContainText("gemt i denne browser");
+  await expect(page.locator("#saved")).toContainText("gemt på denne enhed");
   await page.reload();
   await expect(page.locator("#age")).toContainText("7 måneder");
   await expect(page.locator('.sk[data-id="pincer"]')).toHaveAttribute("aria-pressed", "true");
@@ -70,21 +86,15 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
   expect(sameTab, "alle kilder åbner i ny fane").toEqual([]);
   await expect(page.locator('.src[data-book="sb"]').first()).toHaveAttribute("href", /sundeboern_tilgaengelig\.pdf#page=\d+$/);
 
-  // Keyword search, also in English.
-  await page.locator("#q").fill("gulerod");
-  await expect(page.locator(".res").first()).toBeVisible();
-  await expect(page.locator(".res mark").first()).toBeVisible();
-  // Smart search is on by default and merges in once the model has loaded.
-  await expect(page.locator("#sem-on")).toHaveText("Slå smart søgning fra");
-  await expect(page.locator("#shint")).toContainText("smart søgning");
-  expect(libRequests.length).toBe(1);
-  // It can be turned off, and that choice is remembered.
-  await page.locator("#sem-on").click();
-  await expect(page.locator("#sem-status")).toContainText("slået fra");
-  await expect(page.locator("#shint")).not.toContainText("smart søgning");
-  await page.locator("#q").fill("choking");
-  await expect(page.locator(".res").first()).toContainText("galt i halsen");
+  // Smart search runs by itself: a question gives whole answers, not marked words.
+  await page.locator("#q").fill("how big should the pieces be?");
+  await expect(page.locator("#shint")).toContainText("passer bedst");
+  await expect(page.locator(".res")).not.toHaveCount(0);
+  expect(await page.locator(".res").count()).toBeLessThanOrEqual(8);
+  await expect(page.locator("#results")).toContainText("på størrelse med ærter");
+  for (const t of await page.locator(".res mark").allTextContents()) expect(t.trim().split(/\s+/).length, t).toBeGreaterThan(1);
   await expect(page.locator(".res").first().locator(".src").first()).toHaveAttribute("href", /#page=\d+$/);
+  expect(libRequests.length).toBe(1);
 
   // Phase tabs work with the keyboard.
   await page.locator('.tab[aria-selected="true"]').focus();
@@ -102,4 +112,70 @@ test("forsiden virker uden fejl; kun smart søgning henter udefra", async ({ pag
 
   expect(external, "ingen andre eksterne kald").toEqual([]);
   expect(problems).toEqual([]);
+});
+
+test("almindelig søgning, når browseren ikke kan køre smart søgning", async ({ page }) => {
+  await serveModel(page, { broken: true });
+  await page.goto("/");
+  await page.locator("#q").fill("choking");
+  await expect(page.locator(".res").first()).toContainText("galt i halsen");
+  await expect(page.locator(".res mark").first()).toBeVisible();
+  await expect(page.locator("#shint")).toHaveText(/fundet( – viser de 8 bedste)?\.$/);
+  // One shared word ("store rovfisk") must not beat a point that matches the whole question.
+  await page.locator("#q").fill("hvor store skal stykkerne være");
+  await expect(page.locator(".res").first()).toContainText("stykke");
+  await expect(page.locator(".res").first()).not.toContainText("rovfisk");
+  // Filler words are not search terms: "hvor … være" must not decide the ranking.
+  await page.locator("#q").fill("hvor være");
+  await expect(page.locator("#shint")).toContainText("Ingen punkter");
+});
+
+test("ingen download, når browseren skal spare på data", async ({ page }) => {
+  const seen = [];
+  await serveModel(page, {}, seen);
+  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+  await page.goto("/");
+  await page.locator("#q").fill("gulerod");
+  await expect(page.locator(".res mark").first()).toBeVisible();
+  expect(seen).toEqual([]);
+});
+
+test("ingen teknisk snak på siden, og ingen knap til smart søgning", async ({ page }) => {
+  await serveModel(page);
+  await page.goto("/");
+  await expect(page.locator(".it").first()).toBeVisible();
+  await page.locator("#q").fill("gulerod");
+  await expect(page.locator("#shint")).toContainText("passer bedst");
+  expect(await page.locator("body").innerText()).not.toMatch(/embedding|gemma|sprogmodel|hugging|jsdelivr|cache|localstorage|licens|kildekode|\bMB\b|smart søgning/i);
+  await expect(page.locator("#soeg button")).toHaveCount(1);
+});
+
+test("smart søgning virker, selv om grafikchippen ikke gør", async ({ page }) => {
+  // Like the real library: once webgpu has failed, that copy of the module cannot start wasm either.
+  const body = "Object.defineProperty(navigator, 'gpu', { value: {} });" + (await fakeModel()).replace("export async function pipeline() {", `let dead = false;
+    export async function pipeline(task, model, { device }) {
+      if (device === "webgpu") dead = true;
+      if (dead) throw new Error("no available backend found");`);
+  await page.route(url => url.href.startsWith(SEMANTIC.lib), r =>
+    r.fulfill({ status: 200, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" }, body }));
+  await page.goto("/");
+  await page.locator("#q").fill("how big should the pieces be?");
+  await expect(page.locator("#shint")).toContainText("passer bedst");
+});
+
+test("smart søgning prøver igen efter et netværksudfald", async ({ page }) => {
+  await page.clock.install();
+  let down = true;
+  const body = await fakeModel();
+  await page.route(url => url.href.startsWith(SEMANTIC.lib), r => (down ? r.abort()
+    : r.fulfill({ status: 200, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" }, body })));
+  await page.goto("/");
+  await page.locator("#q").fill("gulerod");
+  await page.clock.runFor(500);
+  await expect(page.locator("#shint")).toHaveText(/fundet[^…]*$/);
+  down = false;
+  await page.clock.runFor(6000);
+  await page.locator("#q").fill("gulerødder");
+  await page.clock.runFor(200);
+  await expect(page.locator("#shint")).toContainText("passer bedst");
 });
