@@ -2,6 +2,7 @@
 import {
   DATA_FILES, pdfUrl, refLabel, mdr, ageOf, ageText, classify, rangeFor, buildDocs,
   buildChunks, SEMANTIC, unpackVec, hash, stem, buildIndex, queryTerms, bm25, rankScores, relevant, smartRank,
+  PAGES, buildPageDocs, buildPageChunks, pageKeywords,
 } from "./core.js";
 
 const $ = s => document.querySelector(s);
@@ -232,6 +233,7 @@ function renderStatic() {
 
 const SHOWN = 8;
 const docById = new Map();
+const pages = { docs: null, byId: new Map(), chunks: null, index: null, loading: null };
 const smart = { vecs: null, ask: null, loading: null, failures: 0, retryAt: 0 };
 
 // Smart search runs by itself wherever the browser can handle it, and stays out of the way elsewhere.
@@ -239,6 +241,14 @@ const smart = { vecs: null, ask: null, loading: null, failures: 0, retryAt: 0 };
 const smartSupported = () => typeof WebAssembly === "object" && typeof Worker === "function" && !navigator.connection?.saveData
   && smart.failures < 3 && Date.now() >= smart.retryAt;
 // A lost connection should not switch it off for good, so a later search tries again, a few times at most.
+// The booklet pages are only needed for searching, so they are fetched then. Without them the guide still answers.
+const loadPages = () => pages.loading ||= fetch("data/pages.json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(list => {
+  const found = buildPageDocs(list);
+  for (const d of found) pages.byId.set(d.id, d);
+  pages.chunks = buildPageChunks(found, D.offtopic);
+  pages.index = buildIndex(found);
+  pages.docs = found;
+}).catch(err => { console.warn("Hæfternes sider kunne ikke hentes:", err); pages.loading = null; });
 const smartFailed = () => { smart.ask = null; smart.failures++; smart.retryAt = Date.now() + 5000; };
 
 const highlightWords = (text, terms) =>
@@ -248,8 +258,10 @@ let seq = 0;
 async function search() {
   const q = $("#q").value.trim(), my = ++seq;
   if (!q) { $("#results").innerHTML = ""; $("#shint").textContent = ""; return; }
+  if (!pages.docs) await loadPages();
+  if (my !== seq) return;
   if (smartSupported() && !smart.ask) loadSmart();
-  const keywords = more => renderKeywords(rankScores(bm25(index, q, D.synonyms)), q, more);
+  const keywords = more => renderKeywords(rankScores(bm25(index, q, D.synonyms)), pages.docs ? pageKeywords(pages.index, q, D.synonyms) : [], q, more);
   if (!smart.ask) { keywords(smart.loading); return; }
   // Without a graphics chip an answer takes a second or two; show the ordinary results until then.
   const slow = setTimeout(() => { if (my === seq) keywords(true); }, 250);
@@ -257,7 +269,8 @@ async function search() {
     const qv = await smart.ask(q, () => my === seq);
     if (!qv || my !== seq) return;
     const best = relevant(smartRank(q, qv, { chunks, vecs: smart.vecs, index, synonyms: D.synonyms }));
-    if (best.length) renderSmart(best); else renderNone();
+    const inBooks = pages.docs ? relevant(smartRank(q, qv, { chunks: pages.chunks, vecs: smart.vecs, index: pages.index, synonyms: D.synonyms, strict: PAGES.strict }), PAGES.relevant) : [];
+    if (best.length) renderSmart(best, inBooks); else renderNone(inBooks);
   } catch (err) {
     console.warn("Smart søgning fejlede:", err);
     smartFailed();
@@ -267,34 +280,44 @@ async function search() {
 
 const result = (d, html) => `<div class="res"><h3>${esc(d.title)}</h3><p>${html}</p>${chips(d.sources)}</div>`;
 
+/** Booklet pages about the same thing, below the guide's own answers. */
+function pageResults(ranked) {
+  if (!ranked.length) return "";
+  return `<h3 class="pgh">Læs mere i hæfterne</h3>${ranked.slice(0, PAGES.shown).map(([id]) => {
+    const d = pages.byId.get(id), [ref] = d.sources;
+    return `<div class="res pg"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>${d.quote
+      ? `<blockquote>“${esc(d.quote)}” <cite>${esc(D.sources.books[ref.book].title.split(" – ")[0])}, s. ${esc(ref.page)}</cite></blockquote>` : ""}${chips(d.sources)}</div>`;
+  }).join("")}`;
+}
+
 /** Whole answers: a longer point has its best-matching statement marked, never single words. */
-function renderSmart(ranked) {
+function renderSmart(ranked, inBooks) {
   $("#shint").textContent = "Her er det, der passer bedst til din søgning:";
   $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id, , part]) => {
     const d = docById.get(id);
     return result(d, d.parts.map((t, i) => (i === part ? `<mark>${esc(t)}</mark>` : esc(t))).join(" "));
-  }).join("");
+  }).join("") + pageResults(inBooks);
 }
 
-function renderNone() {
-  $("#shint").textContent = "Det ser ikke ud til, at guiden svarer på det. Den handler om mad og drikke til de mindste. Prøv med andre ord, eller spørg jeres sundhedsplejerske eller læge.";
-  $("#results").innerHTML = "";
+function renderNone(inBooks) {
+  $("#shint").textContent = inBooks.length ? "Guiden svarer ikke selv på det, men det gør hæfterne:" : "Det ser ikke ud til, at guiden svarer på det. Den handler om mad og drikke til de mindste. Prøv med andre ord, eller spørg jeres sundhedsplejerske eller læge.";
+  $("#results").innerHTML = pageResults(inBooks);
 }
 
-function renderKeywords(ranked, q, more) {
+function renderKeywords(ranked, inBooks, q, more) {
   const terms = new Set(queryTerms(q, D.synonyms).keys());
   const found = ranked.length
     ? `${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"} fundet${ranked.length > SHOWN ? ` – viser de ${SHOWN} bedste` : ""}.`
-    : `Ingen punkter fundet for "${q}". Prøv et andet ord.`;
+    : inBooks.length ? "Guiden svarer ikke selv på det, men det gør hæfterne." : `Ingen punkter fundet for "${q}". Prøv et andet ord.`;
   $("#shint").textContent = more ? `${found} Flere og bedre svar er på vej …` : found;
-  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id]) => result(docById.get(id), highlightWords(docById.get(id).text, terms))).join("");
+  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id]) => result(docById.get(id), highlightWords(docById.get(id).text, terms))).join("") + pageResults(inBooks);
 }
 
 let timer;
 $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
 $("#sform").addEventListener("submit", e => { e.preventDefault(); clearTimeout(timer); search(); });
 // Start fetching as soon as the person goes to the search field, so results improve sooner.
-$("#q").addEventListener("focus", () => { if (chunks && smartSupported() && !smart.ask) loadSmart(); });
+$("#q").addEventListener("focus", () => { if (chunks) loadPages(); if (chunks && smartSupported() && !smart.ask) loadSmart(); });
 
 /** Start the model on one device. Resolves to ask(query, stillWanted) → vector, or null if no longer wanted. */
 async function startWorker(device, text, vec) {
@@ -318,10 +341,10 @@ async function startWorker(device, text, vec) {
 function loadSmart() {
   return smart.loading ||= (async () => {
     try {
-      const file = await fetch("data/embeddings.json").then(r => r.json());
+      const [file] = await Promise.all([fetch("data/embeddings.json").then(r => r.json()), loadPages()]);
       if (file.model !== SEMANTIC.model) throw new Error("embeddings.json passer ikke til modellen");
       // Skip vectors whose text has changed since embeddings.json was built.
-      const text = new Map(chunks.map(c => [c.id, SEMANTIC.doc(c)]));
+      const text = new Map([...chunks, ...(pages.chunks || [])].map(c => [c.id, SEMANTIC.doc(c)]));
       smart.vecs = new Map(file.items.filter(it => text.has(it.id) && hash(text.get(it.id)) === it.h).map(it => [it.id, unpackVec(it)]));
       const [id, vec] = [...smart.vecs][0];
       smart.ask = await startWorker("webgpu", text.get(id), vec).catch(err => {

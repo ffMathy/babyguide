@@ -3,11 +3,13 @@
 // The browser then only has to embed the query.
 import { readFile, writeFile } from "node:fs/promises";
 import { pipeline } from "@huggingface/transformers";
-import { buildChunks, buildDocs, hash, packVec, SEMANTIC } from "../assets/core.js";
+import { buildChunks, buildDocs, buildPageChunks, buildPageDocs, hash, packVec, SEMANTIC } from "../assets/core.js";
 import { loadData } from "./load-data.mjs";
 
 const D = await loadData();
-const chunks = buildChunks(buildDocs(D), D);
+const pages = JSON.parse(await readFile(new URL("../data/pages.json", import.meta.url), "utf8"));
+// The same question can lead to both a point and a page; it needs only one vector.
+const chunks = [...new Map([...buildChunks(buildDocs(D), D), ...buildPageChunks(buildPageDocs(pages), D.offtopic)].map(c => [c.id, c])).values()];
 const extract = await pipeline("feature-extraction", SEMANTIC.model, { dtype: SEMANTIC.dtype, model_file_name: SEMANTIC.file });
 
 // Texts that have not changed keep their vector, so a small correction takes seconds.

@@ -10,7 +10,8 @@
     "embeddings": "node scripts/build-embeddings.mjs",
     "eval-search": "node scripts/eval-search.mjs",
     "check-data": "node scripts/check-data.mjs",
-    "test": "node scripts/check-data.mjs && playwright test --trace off"
+    "test": "node scripts/check-data.mjs && playwright test --trace off",
+    "eval-pages": "node scripts/eval-pages.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/figtree": "5.3.1",

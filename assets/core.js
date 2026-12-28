@@ -135,6 +135,25 @@ export function buildChunks(docs, { topics, offtopic }) {
   return chunks;
 }
 
+/* ---------- page finder ---------- */
+
+/**
+ * What the booklets themselves say, from data/pages.json: a description in our own words, a link to the page, and at
+ * most one short quote per printed page. The booklets' own text is not on the site.
+ */
+export function buildPageDocs(pages) {
+  return pages.map(p => ({ id: `page:${p.book}:${p.page}:${hash(p.title)}`, title: p.title, parts: [p.text], text: p.text,
+    quote: p.quote || "", questions: p.questions, sources: [{ book: p.book, page: p.page }] }));
+}
+export function buildPageChunks(pageDocs, offtopic) {
+  const question = (size, docs, text) => ({ id: `${size}:${hash(text)}`, size, docs, text });
+  return [
+    ...pageDocs.map(d => ({ id: d.id, size: "point", docs: [d.id], title: d.title, text: `${d.text} ${d.quote}`.trim() })),
+    ...pageDocs.flatMap(d => d.questions.map(t => question("question", [d.id], t))),
+    ...offtopic.filter(t => !/brystet/i.test(t)).map(t => question("offtopic", [], t)), // the booklets do cover sore breasts
+  ];
+}
+
 /**
  * Semantic search model, chosen with scripts/eval-search.mjs. It must also run without a graphics chip:
  * the "no_gather" build avoids an operation (GatherBlockQuantized) that the browser's wasm runtime lacks.
@@ -188,7 +207,7 @@ export function buildIndex(docs) {
   const df = new Map();
   let total = 0;
   const entries = docs.map(d => {
-    const words = tokens(`${d.title} ${d.text} ${d.questions.join(" ")}`).map(stem);
+    const words = tokens(`${d.title} ${d.text} ${d.quote || ""} ${d.questions.join(" ")}`).map(stem);
     const tf = new Map();
     for (const w of words) tf.set(w, (tf.get(w) || 0) + 1);
     for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
@@ -278,7 +297,7 @@ function namesTopic(q, { chunks, index, synonyms }) {
  * part of a longer point. Returns nothing when the query is closer to a question the guide does not answer.
  */
 export function smartRank(q, qv, { chunks, vecs, index, synonyms, ...weights }) {
-  const { topicWeight, questionWeight, keywordWeight } = { ...SEMANTIC, ...weights };
+  const { topicWeight, questionWeight, keywordWeight, strict } = { ...SEMANTIC, ...weights };
   const own = new Map(), part = new Map(), topic = new Map(), asked = new Map();
   let on = -1, off = -1;
   for (const c of chunks) {
@@ -293,7 +312,9 @@ export function smartRank(q, qv, { chunks, vecs, index, synonyms, ...weights }) 
   }
   const kw = bm25(index, q, synonyms), full = fullMatch(index, q);
   // Turning away a real question is worse than showing a loose match, so naming something from the guide is enough.
-  if (off > on && !namesTopic(q, { chunks, index, synonyms })) return [];
+  // Booklet pages are only an extra, so they are held back when it is close (`strict`), unless a food is named.
+  const named = namesTopic(q, { chunks, index, synonyms });
+  if (strict != null ? off > on - (named ? 0 : strict) : off > on && !named) return [];
   return [...own].map(([id, x]) => {
     const text = (1 - topicWeight) * x + topicWeight * (topic.get(id) ?? x);
     return [
@@ -303,6 +324,13 @@ export function smartRank(q, qv, { chunks, vecs, index, synonyms, ...weights }) 
     ];
   }).sort((a, b) => b[1] - a[1]);
 }
+
+/** Keyword hits good enough to show as booklet pages: a page matching one word out of many is noise next to the guide. */
+export function pageKeywords(index, q, synonyms) {
+  const full = fullMatch(index, q);
+  return rankScores(bm25(index, q, synonyms)).filter(r => r[1] / full >= PAGES.minKeyword);
+}
+export const PAGES = { shown: 3, minKeyword: 0.2, strict: 0.02, relevant: { maxGap: 0.05, minScore: 0.5 } };
 
 /**
  * The results worth showing: close to the best few, or none when even the best is not about the query. Measuring from
