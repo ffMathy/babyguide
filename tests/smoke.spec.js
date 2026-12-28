@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { SEMANTIC, buildChunks, buildDocs } from "../assets/core.js";
+import { SEMANTIC, buildChunks, buildDocs, hash } from "../assets/core.js";
 import { loadData } from "../scripts/load-data.mjs";
 
 const MTS = "https://www.sst.dk/media/vahjdbr4/mad-til-smaa-fra-maelk-til-familiens-mad.pdf";
@@ -8,12 +8,12 @@ const MTB = "https://www.ernaeringsfokus.dk/media/dspptjlg/mad-til-boern_2024_we
 
 // Stand-in for transformers.js, so smart search runs end to end without downloading the model:
 // known texts get their stored vector, and every query gets the vector of the point about pea-sized pieces.
-async function fakeModel({ broken = false } = {}) {
+async function fakeModel({ broken = false, answer = "rule:kod-aerter" } = {}) {
   const D = await loadData();
   const { items } = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
   const byId = new Map(items.map(i => [i.id, i]));
-  const known = Object.fromEntries(buildChunks(buildDocs(D), D.topics).slice(0, 1).map(c => [SEMANTIC.doc(c), byId.get(c.id)]));
-  return `const known = ${JSON.stringify(known)}, query = ${JSON.stringify(byId.get("rule:kod-aerter"))};
+  const known = Object.fromEntries(buildChunks(buildDocs(D), D).slice(0, 1).map(c => [SEMANTIC.doc(c), byId.get(c.id)]));
+  return `const known = ${JSON.stringify(known)}, query = ${JSON.stringify(byId.get(answer))};
     const unpack = ({ s, q }) => Float32Array.from(atob(q), c => ((c.charCodeAt(0) << 24) >> 24) * s);
     export const env = {};
     export async function pipeline() {
@@ -123,7 +123,7 @@ test("almindelig søgning, når browseren ikke kan køre smart søgning", async 
   await expect(page.locator("#shint")).toHaveText(/fundet( – viser de 8 bedste)?\.$/);
   // One shared word ("store rovfisk") must not beat a point that matches the whole question.
   await page.locator("#q").fill("hvor store skal stykkerne være");
-  await expect(page.locator(".res").first()).toContainText("stykke");
+  await expect(page.locator(".res").first()).toContainText(/stykke|bidder/);
   await expect(page.locator(".res").first()).not.toContainText("rovfisk");
   // Filler words are not search terms: "hvor … være" must not decide the ranking.
   await page.locator("#q").fill("hvor være");
@@ -178,4 +178,21 @@ test("smart søgning prøver igen efter et netværksudfald", async ({ page }) =>
   await page.locator("#q").fill("gulerødder");
   await page.clock.runFor(200);
   await expect(page.locator("#shint")).toContainText("passer bedst");
+});
+
+test("siger det ærligt, når guiden ikke svarer på spørgsmålet", async ({ page }) => {
+  const { offtopic } = await loadData();
+  await serveModel(page, { answer: `offtopic:${hash(offtopic[0])}` });
+  await page.goto("/");
+  await page.locator("#q").fill("min baby sover dårligt om natten");
+  await expect(page.locator("#shint")).toContainText("Det ser ikke ud til, at guiden svarer på det");
+  await expect(page.locator(".res")).toHaveCount(0);
+  // A real food is never turned away, even when the rest of the question looks off topic.
+  // Neither is one asked in English, or with a typo.
+  for (const q of ["min baby har spist honning", "how big should the pieces be?", "vindruger"]) {
+    await page.locator("#q").fill("");
+    await expect(page.locator("#shint")).toBeEmpty();
+    await page.locator("#q").fill(q);
+    await expect(page.locator("#shint")).toContainText("passer bedst");
+  }
 });

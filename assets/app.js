@@ -257,7 +257,7 @@ async function search() {
     const qv = await smart.ask(q, () => my === seq);
     if (!qv || my !== seq) return;
     const best = relevant(smartRank(q, qv, { chunks, vecs: smart.vecs, index, synonyms: D.synonyms }));
-    if (best.length) renderSmart(best); else keywords();
+    if (best.length) renderSmart(best); else renderNone();
   } catch (err) {
     console.warn("Smart søgning fejlede:", err);
     smartFailed();
@@ -274,6 +274,11 @@ function renderSmart(ranked) {
     const d = docById.get(id);
     return result(d, d.parts.map((t, i) => (i === part ? `<mark>${esc(t)}</mark>` : esc(t))).join(" "));
   }).join("");
+}
+
+function renderNone() {
+  $("#shint").textContent = "Det ser ikke ud til, at guiden svarer på det. Den handler om mad og drikke til de mindste. Prøv med andre ord, eller spørg jeres sundhedsplejerske eller læge.";
+  $("#results").innerHTML = "";
 }
 
 function renderKeywords(ranked, q, more) {
@@ -368,7 +373,7 @@ async function start() {
   D = Object.fromEntries(DATA_FILES.map((f, i) => [f, parts[i]]));
   docs = buildDocs(D);
   for (const d of docs) docById.set(d.id, d);
-  chunks = buildChunks(docs, D.topics);
+  chunks = buildChunks(docs, D);
   index = buildIndex(docs);
 
   const today = new Date(), pad = n => String(n).padStart(2, "0");

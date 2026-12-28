@@ -40,13 +40,15 @@ Fødselsdatoen og dine kryds gemmes kun i din egen browser (`localStorage`), og 
 
 ## Sådan virker søgningen
 
-Punkterne er korte, så ét punkt for sig siger for lidt om, hvad det handler om. Derfor laves der søgevektorer i tre størrelser:
+Punkterne er korte, så ét punkt for sig siger for lidt om, hvad det handler om. Derfor laves der søgevektorer af flere slags:
 
 - **Udsagn:** hver enkelt del af et langt punkt, fx ét måltid i en dagsplan.
 - **Punkt:** hele punktet.
 - **Emneafsnit:** alle punkter om samme emne, samlet i ét afsnit (`data/topics.json`).
+- **Forældrespørgsmål:** det, forældre spørger om, når punktet er svaret (`data/questions.json`). De giver den største forbedring, fordi spørgsmål ligner andre spørgsmål mere, end de ligner svaret.
+- **Uden for guiden:** spørgsmål, som guiden ikke svarer på, fx om søvn og bleer (`data/offtopic.json`), så siden kan sige det ærligt.
 
-Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter sit bedste udsagn eller hele punktet, justeret lidt efter emnet og efter ord, der passer direkte. Kun punkter tæt på det bedste vises.
+Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter sit bedste udsagn eller hele punktet, efter det forældrespørgsmål, der ligner mest, og justeret lidt efter emnet og efter ord, der passer direkte. Ord med andre endelser, sammensatte ord og små slåfejl tæller også. Kun punkter tæt på det bedste vises.
 
 Modellen kører i baggrunden, på grafikchippen hvis der er en, ellers på processoren. Browseren tester først modellen mod en kendt vektor, så en fejl i grafikdriveren ikke giver tilfældige resultater.
 
@@ -73,6 +75,8 @@ Alt indhold ligger i `data/*.json`. Hvert punkt har mindst én kilde som `{"book
    | `bands.json` | Linealen |
    | `synonyms.json` | Engelske søgeord |
    | `topics.json` | Emner til søgningen; hvert punkt skal stå under mindst ét |
+   | `questions.json` | Spørgsmål, som punktet svarer på; hvert punkt skal have mindst ét |
+   | `offtopic.json` | Spørgsmål, som guiden ikke svarer på |
 
 2. Skriv med egne ord, og skriv "barnet" eller "dit barn", aldrig "hun" eller "han". Et direkte citat må højst være på 15 ord, og der må højst være ét citat pr. side i kilden. Skriv ingen medicindoser.
 3. Tjek dataene:

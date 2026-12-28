@@ -1,7 +1,7 @@
 // Shared, side-effect-free logic used by the browser (app.js) and by scripts/ (Node).
 // Data comes in as plain objects loaded from data/*.json.
 
-export const DATA_FILES = ["sources", "skills", "rules", "avoid", "daily", "phases", "disagreements", "bands", "synonyms", "topics"];
+export const DATA_FILES = ["sources", "skills", "rules", "avoid", "daily", "phases", "disagreements", "bands", "synonyms", "topics", "questions", "offtopic"];
 
 /* ---------- sources ---------- */
 
@@ -80,8 +80,9 @@ export function buildDocs(D) {
   const docs = [];
   const add = (id, title, parts, sources) => {
     parts = [].concat(parts).filter(Boolean);
-    docs.push({ id, title, parts, text: parts.join(" "), sources: sources.filter(s => s.book) });
+    docs.push({ id, title, parts, text: parts.join(" "), questions: ask(id), sources: sources.filter(s => s.book) });
   };
+  const ask = id => D.questions?.[id] || [];
   const sentences = xs => xs.map((x, i) => (i < xs.length - 1 ? `${x}.` : x));
   for (const s of D.skills) add(`skill:${s.id}`, "Hvad kan dit barn", `${s.text}. Typisk ${s.typText}`, s.sources);
   for (const r of D.rules) add(`rule:${r.id}`, `Prøv fra ca. ${mdr(r.min)}`, [r.text, r.flag], r.sources);
@@ -110,10 +111,13 @@ export function buildDocs(D) {
  *  - part:  one statement of a longer point (precise)
  *  - point: the whole point
  *  - topic: all points on one subject from data/topics.json, as a paragraph (context)
+ *  - question: what parents ask when this point is the answer, from data/questions.json. Questions resemble other
+ *    questions far more than they resemble the statement that answers them.
+ *  - offtopic: questions the guide does not answer, from data/offtopic.json, so they can be recognised as such
  * Points are short and their headings generic ("Prøv fra ca. 8 mdr."), so parts and points also carry the
  * title of their first topic. scripts/eval-search.mjs measures what each of these adds.
  */
-export function buildChunks(docs, topics) {
+export function buildChunks(docs, { topics, offtopic }) {
   const byId = new Map(docs.map(d => [d.id, d]));
   const chunks = [];
   for (const d of docs) {
@@ -123,6 +127,9 @@ export function buildChunks(docs, topics) {
     if (d.parts.length > 1)
       d.parts.forEach((t, i) => chunks.push({ id: `${d.id}#${i}`, size: "part", part: i, docs: [d.id], title, text: t }));
   }
+  const question = (size, docs, text) => chunks.push({ id: `${size}:${hash(text)}`, size, docs, text });
+  for (const d of docs) for (const text of d.questions) question("question", [d.id], text);
+  for (const text of offtopic) question("offtopic", [], text);
   for (const t of topics)
     chunks.push({ id: `topic:${t.id}`, size: "topic", docs: t.items, title: t.title, text: t.items.map(id => byId.get(id).text.replace(/\.?$/, ".")).join(" ") });
   return chunks;
@@ -139,13 +146,14 @@ export const SEMANTIC = {
   dtype: "q4",
   lib: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js",
   query: q => `task: search result | query: ${q}`,
-  doc: d => `title: ${d.title} | text: ${d.text}`,
+  doc: d => (d.title ? `title: ${d.title} | text: ${d.text}` : SEMANTIC.query(d.text)), // questions are embedded like queries
   topicWeight: 0.2, // how much a point inherits from the best topic it belongs to
-  keywordWeight: 0.1, // a nudge for literal matches, on top of the similarity
-  // Measured on the eval queries: 0.05 keeps every answered query answered while dropping the padding, and the best
-  // hit scores 0.53 or more for real questions but at most 0.50 for ones the guide has nothing on.
+  questionWeight: 0.5, // the best matching parent question against the point's own text
+  keywordWeight: 0.2, // a nudge for literal matches, on top of the similarity
+  // Measured with scripts/eval-search.mjs: 0.05 shows about three answers and loses almost none; off-topic questions are
+  // caught by data/offtopic.json, so the floor only stops queries that resemble nothing at all.
   maxGap: 0.05,
-  minScore: 0.51,
+  minScore: 0.5,
 };
 
 /** Pack a unit vector as base64 int8 with a per-vector scale (small JSON, ample precision for ranking). */
@@ -172,7 +180,7 @@ export function hash(s) {
 
 /* ---------- keyword search (BM25) ---------- */
 
-const STOP = new Set(("og i at er en et det de der til på med for som af kan du har ikke skal den man barnet barn dit eller om så når fra hvor hvilken hvilket hvilke være bliver blive vil kunne skulle få får gør vores jeres os sin sit sine hun han hende ham min mit mine hvad hvordan hvornår må vi jeg the a an of to and is in it be for on can how what when should my does do i my your baby we he she his her him if are need needs have has get got would could there they them which who").split(" "));
+const STOP = new Set(("og i at er en et det de der til på med for som af kan du har ikke skal den man barnet barn dit eller om så når fra hvor hvilken hvilket hvilke være bliver blive vil kunne skulle få får gør vores jeres os sin sit sine hun han hende ham min mit mine hvad hvordan hvornår må vi jeg the a an of to and is in it be for on can how what when should my does do i my your baby we he she his her him if are need needs have has get got would could there they them which who børn børnene babyer babyen babys måned måneder mdr gammel gamle months month old year years").split(" "));
 export const stem = w => w.replace(/(ernes|erne|ene|ende|ede|ens|ets|er|en|et|e|s)$/, "").slice(0, 12) || w;
 export const tokens = s => (s.toLowerCase().normalize("NFC").match(/[a-zæøå0-9]+/g) || []).filter(w => w.length > 1 && !STOP.has(w));
 
@@ -180,7 +188,7 @@ export function buildIndex(docs) {
   const df = new Map();
   let total = 0;
   const entries = docs.map(d => {
-    const words = tokens(`${d.title} ${d.text}`).map(stem);
+    const words = tokens(`${d.title} ${d.text} ${d.questions.join(" ")}`).map(stem);
     const tf = new Map();
     for (const w of words) tf.set(w, (tf.get(w) || 0) + 1);
     for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
@@ -188,6 +196,25 @@ export function buildIndex(docs) {
     return { doc: d, tf, len: words.length };
   });
   return { entries, df, avg: total / Math.max(1, docs.length), N: docs.length };
+}
+
+/** True when a and b differ by at most one typed letter (added, missing, wrong). */
+function oneOff(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.length === b.length ? a.slice(i + 1) === b.slice(i + 1) : a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+/**
+ * The indexed words a query word stands for. A word the guide does not use itself falls back to another ending
+ * (rødbeder → rødbede), the first part of a compound (torskefilet → torsk), or a typo of one letter.
+ */
+function indexed(index, term) {
+  if (index.df.has(term) || term.length < 4) return [term];
+  const near = [...index.df.keys()].filter(t => t.length >= 4
+    && ((t.startsWith(term) && t.length - term.length <= 3) || (term.startsWith(t) && (t.length >= 5 || term.length - t.length <= 3))
+      || (term.length >= 5 && oneOff(term, t))));
+  return near.length ? near : [term];
 }
 
 /** Query terms with weights: the word itself 1, synonyms 0.8. English plurals fall back to the singular. */
@@ -207,8 +234,10 @@ export function queryTerms(q, synonyms) {
  * covers (directly or by a synonym), so one shared word does not beat a point that matches the whole question.
  */
 export function bm25(index, q, synonyms) {
-  const terms = queryTerms(q, synonyms);
-  const words = [...new Set(tokens(q))].map(w => [...queryTerms(w, synonyms).keys()]);
+  const terms = new Map();
+  for (const [t, wt] of queryTerms(q, synonyms))
+    for (const n of indexed(index, t)) terms.set(n, Math.max(terms.get(n) || 0, wt));
+  const words = [...new Set(tokens(q))].map(w => [...queryTerms(w, synonyms).keys()].flatMap(t => indexed(index, t)));
   const out = new Map();
   for (const e of index.entries) {
     let s = 0;
@@ -235,31 +264,53 @@ function fullMatch(index, q) {
   return s || 1;
 }
 
+/** Does the query name something the guide covers (honning, vindrue)? Words from the off-topic questions do not count. */
+function namesTopic(q, { chunks, index, synonyms }) {
+  const off = new Set(chunks.filter(c => c.size === "offtopic").flatMap(c => tokens(c.text).map(stem)));
+  return tokens(q).some(w => !off.has(stem(w))
+    && [...queryTerms(w, synonyms).keys()].flatMap(t => indexed(index, t)).some(t => index.df.has(t) && !off.has(t)));
+}
+
 /**
  * Smart ranking. `vecs` maps chunk id → vector, `qv` is the query vector.
- * A point scores by its best chunk (whole point or a single part), blended with its best topic, plus a small
- * keyword nudge. Returns [id, score, part] with the best first; `part` is the best-matching part of a longer point.
+ * A point scores by its best chunk (whole point or a single part) blended with its best topic, by the best matching
+ * parent question, and by a keyword nudge. Returns [id, score, part] with the best first; `part` is the best-matching
+ * part of a longer point. Returns nothing when the query is closer to a question the guide does not answer.
  */
-export function smartRank(q, qv, { chunks, vecs, index, synonyms, topicWeight = SEMANTIC.topicWeight, keywordWeight = SEMANTIC.keywordWeight }) {
-  const own = new Map(), part = new Map(), topic = new Map();
+export function smartRank(q, qv, { chunks, vecs, index, synonyms, ...weights }) {
+  const { topicWeight, questionWeight, keywordWeight } = { ...SEMANTIC, ...weights };
+  const own = new Map(), part = new Map(), topic = new Map(), asked = new Map();
+  let on = -1, off = -1;
   for (const c of chunks) {
     const v = vecs.get(c.id);
     if (!v) continue;
     const x = dot(qv, v);
+    if (c.size === "offtopic") { off = Math.max(off, x); continue; }
+    if (c.size === "question") on = Math.max(on, x);
     if (c.size === "part" && x > (part.get(c.docs[0])?.x ?? -1)) part.set(c.docs[0], { x, i: c.part });
-    const into = c.size === "topic" ? topic : own;
+    const into = { topic, question: asked }[c.size] || own;
     for (const id of c.docs) into.set(id, Math.max(into.get(id) ?? -1, x));
   }
   const kw = bm25(index, q, synonyms), full = fullMatch(index, q);
-  return [...own].map(([id, x]) => [
-    id,
-    (1 - topicWeight) * x + topicWeight * (topic.get(id) ?? x) + keywordWeight * Math.min(1, (kw.get(id) || 0) / full),
-    part.get(id)?.i ?? null,
-  ]).sort((a, b) => b[1] - a[1]);
+  // Turning away a real question is worse than showing a loose match, so naming something from the guide is enough.
+  if (off > on && !namesTopic(q, { chunks, index, synonyms })) return [];
+  return [...own].map(([id, x]) => {
+    const text = (1 - topicWeight) * x + topicWeight * (topic.get(id) ?? x);
+    return [
+      id,
+      (1 - questionWeight) * text + questionWeight * (asked.get(id) ?? text) + keywordWeight * Math.min(1, (kw.get(id) || 0) / full),
+      part.get(id)?.i ?? null,
+    ];
+  }).sort((a, b) => b[1] - a[1]);
 }
 
-/** The results worth showing: close to the best one, or none when even the best is not about the query. */
+/**
+ * The results worth showing: close to the best few, or none when even the best is not about the query. Measuring from
+ * the best few keeps one near-perfect match from hiding the other good answers.
+ */
 export function relevant(ranked, { maxGap, minScore } = SEMANTIC) {
-  const best = ranked[0]?.[1] ?? 0;
-  return best < minScore ? [] : ranked.filter(r => r[1] >= best - maxGap);
+  if (!ranked.length || ranked[0][1] < minScore) return [];
+  const best = ranked.slice(0, 3);
+  const level = best.reduce((sum, r) => sum + r[1], 0) / best.length;
+  return ranked.filter(r => r[1] >= level - maxGap);
 }
