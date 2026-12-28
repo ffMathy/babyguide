@@ -65,11 +65,16 @@ for (const t of D.topics) {
 }
 for (const id of docIds) if (!covered.has(id)) errors.push(`${id} mangler et emne i topics.json`);
 
+// Parent questions: every point has some, and no question points two ways.
+for (const id of Object.keys(D.questions)) if (!docIds.has(id)) errors.push(`questions.json: ukendt punkt ${id}`);
+for (const id of docIds) if (!D.questions[id]?.length) errors.push(`${id} mangler spørgsmål i questions.json`);
+for (const q of [...Object.values(D.questions).flat(), ...D.offtopic]) uniq("spørgsmål", q);
+
 // Embeddings in sync with the texts.
 const emb = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
 if (emb.model !== SEMANTIC.model || emb.dtype !== SEMANTIC.dtype) errors.push("embeddings.json er bygget med en anden model – kør npm run embeddings");
 const have = new Map(emb.items.map(i => [i.id, i.h]));
-const stale = (topicsOk ? buildChunks(docs, D.topics) : []).filter(c => have.get(c.id) !== hash(SEMANTIC.doc(c))).map(c => c.id);
+const stale = (topicsOk ? buildChunks(docs, D) : []).filter(c => have.get(c.id) !== hash(SEMANTIC.doc(c))).map(c => c.id);
 if (stale.length) warnings.push(`${stale.length} søgetekster mangler eller har forældede embeddings (${stale.slice(0, 5).join(", ")}…) – kør npm run embeddings`);
 
 for (const w of warnings) console.warn(`ADVARSEL: ${w}`);

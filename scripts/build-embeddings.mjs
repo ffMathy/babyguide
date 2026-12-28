@@ -7,7 +7,7 @@ import { buildChunks, buildDocs, hash, packVec, SEMANTIC } from "../assets/core.
 import { loadData } from "./load-data.mjs";
 
 const D = await loadData();
-const chunks = buildChunks(buildDocs(D), D.topics);
+const chunks = buildChunks(buildDocs(D), D);
 const extract = await pipeline("feature-extraction", SEMANTIC.model, { dtype: SEMANTIC.dtype, model_file_name: SEMANTIC.file });
 
 const items = [];

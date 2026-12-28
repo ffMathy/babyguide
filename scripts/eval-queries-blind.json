@@ -1,0 +1,784 @@
+[
+ {
+  "q": "hvordan ved jeg om hun er parat til at spise rigtig mad",
+  "want": [
+   "phase:p4:can1",
+   "phase:p4:can0",
+   "skill:spoon",
+   "skill:support"
+  ]
+ },
+ {
+  "q": "hvornår er baby mæt",
+  "want": [
+   "phase:p4:can2"
+  ]
+ },
+ {
+  "q": "min datter vender ansigtet væk når jeg mader hende",
+  "want": [
+   "phase:p4:can2"
+  ]
+ },
+ {
+  "q": "hvor tyk skal den første grød være",
+  "want": [
+   "rule:tynd-grod"
+  ]
+ },
+ {
+  "q": "4 mdr hvad skal vi begynde med",
+  "want": [
+   "rule:tynd-grod",
+   "rule:smagsprover",
+   "rule:mos",
+   "rule:frugtmos",
+   "daily:Måltider:0",
+   "phase:p4:day"
+  ]
+ },
+ {
+  "q": "skal jeg stadig amme når vi starter på skemad",
+  "want": [
+   "rule:smagsprover",
+   "daily:Mælk:0",
+   "daily:Måltider:0",
+   "daily:Måltider:1",
+   "daily:Mælk:1",
+   "phase:p4:day"
+  ]
+ },
+ {
+  "q": "hvilket mel kan man lave grød af til en baby",
+  "want": [
+   "rule:tynd-grod"
+  ]
+ },
+ {
+  "q": "må hun få æblemos i stedet for aftensmad",
+  "want": [
+   "rule:frugtmos"
+  ]
+ },
+ {
+  "q": "han spytter broccoli ud hver gang, skal jeg give op",
+  "want": [
+   "rule:igen"
+  ]
+ },
+ {
+  "q": "kræsen baby vil ikke smage nye ting",
+  "want": [
+   "rule:igen"
+  ]
+ },
+ {
+  "q": "hvor mange gange skal man prøve før de kan li det",
+  "want": [
+   "rule:igen"
+  ]
+ },
+ {
+  "q": "smør eller olie i babymad hvor meget",
+  "want": [
+   "daily:Fedtstof:0",
+   "daily:Fedtstof:1",
+   "rule:mos"
+  ]
+ },
+ {
+  "q": "hvornår kan vi droppe det ekstra smør i maden",
+  "want": [
+   "rule:intet-ekstra-fedt",
+   "daily:Fedtstof:2"
+  ]
+ },
+ {
+  "q": "skal der olie i købegrød på glas",
+  "want": [
+   "daily:Fedtstof:0"
+  ]
+ },
+ {
+  "q": "må en baby på 5 mdr få vand",
+  "want": [
+   "rule:vand-kop",
+   "daily:Drikke:0",
+   "daily:Drikke:1"
+  ]
+ },
+ {
+  "q": "skal vandet koges eller er det ok fra vandhanen",
+  "want": [
+   "rule:vand-kop",
+   "daily:Drikke:1"
+  ]
+ },
+ {
+  "q": "tørstig i varmen 3 måneder gammel",
+  "want": [
+   "daily:Drikke:0",
+   "daily:Mælk:0"
+  ]
+ },
+ {
+  "q": "hvad skal han drikke til maden",
+  "want": [
+   "daily:Drikke:1",
+   "rule:vand-kop",
+   "daily:Drikke:0"
+  ]
+ },
+ {
+  "q": "hvornår lærer de at drikke af et glas",
+  "want": [
+   "skill:cup",
+   "rule:vand-kop",
+   "rule:kop-selv",
+   "phase:p7:can2",
+   "phase:p9:can2"
+  ]
+ },
+ {
+  "q": "hvornår skal vi stoppe med sutteflasken",
+  "want": [
+   "rule:flaske-ned"
+  ]
+ },
+ {
+  "q": "min pige på 13 mdr vil kun have flaske",
+  "want": [
+   "rule:flaske-ned",
+   "rule:letmaelk"
+  ]
+ },
+ {
+  "q": "hvor meget modermælkserstatning til 7 mdr gammel",
+  "want": [
+   "daily:Mælk:1"
+  ]
+ },
+ {
+  "q": "hvor meget mælk må en på halvandet år drikke",
+  "want": [
+   "daily:Mælk:3",
+   "rule:letmaelk"
+  ]
+ },
+ {
+  "q": "kan man give almindelig mælk fra køleskabet til en på 8 mdr",
+  "want": [
+   "avoid:komaelk",
+   "rule:komaelk-mad"
+  ]
+ },
+ {
+  "q": "hvilken slags mælk til toårig",
+  "want": [
+   "rule:skummet",
+   "daily:Mælk:4"
+  ]
+ },
+ {
+  "q": "hvor meget mælk skal hun have når hun er 10 mdr",
+  "want": [
+   "daily:Mælk:2",
+   "rule:flaske-ned"
+  ]
+ },
+ {
+  "q": "skal mælken gives før eller efter grøden",
+  "want": [
+   "daily:Mælk:1"
+  ]
+ },
+ {
+  "q": "hvornaar maa baby faa yoghurt",
+  "want": [
+   "rule:yoghurt"
+  ]
+ },
+ {
+  "q": "må min søn på 10 mdr spise skyr",
+  "want": [
+   "avoid:protein-maelk",
+   "rule:hoj-protein"
+  ]
+ },
+ {
+  "q": "pastinak og gulerødder til baby hvordan serverer man det",
+  "want": [
+   "rule:rodfrugter",
+   "rule:grontsager-stykker",
+   "rule:bidder",
+   "rule:mos"
+  ]
+ },
+ {
+  "q": "hytteost ok til 1 årig?",
+  "want": [
+   "avoid:protein-maelk"
+  ]
+ },
+ {
+  "q": "hvor mange gange om dagen skal en på 6 mdr spise",
+  "want": [
+   "daily:Måltider:1",
+   "phase:p6:day"
+  ]
+ },
+ {
+  "q": "hvor tit skal en 1 årig have mad",
+  "want": [
+   "daily:Måltider:4",
+   "daily:Måltider:3"
+  ]
+ },
+ {
+  "q": "forslag til dagsplan 7 måneder",
+  "want": [
+   "phase:p7:day"
+  ]
+ },
+ {
+  "q": "hvad spiser jeres på 10 mdr i løbet af en dag",
+  "want": [
+   "phase:p9:day",
+   "daily:Måltider:3",
+   "rule:familiens-mad"
+  ]
+ },
+ {
+  "q": "ideer til mad til en på 2 år hele dagen",
+  "want": [
+   "phase:p12:day"
+  ]
+ },
+ {
+  "q": "madplan 8 mdr",
+  "want": [
+   "phase:p8:day",
+   "daily:Måltider:2"
+  ]
+ },
+ {
+  "q": "morgenmad til 11 mdr gammel",
+  "want": [
+   "phase:p9:day",
+   "rule:yoghurt"
+  ]
+ },
+ {
+  "q": "hvad kan man smøre på brødet til en lille en",
+  "want": [
+   "phase:p8:day",
+   "phase:p7:day",
+   "rule:brod",
+   "rule:ost"
+  ]
+ },
+ {
+  "q": "hvornår må de få rugbrød",
+  "want": [
+   "rule:brod",
+   "skill:bite",
+   "phase:p8:can0",
+   "phase:p8:day",
+   "phase:p7:day"
+  ]
+ },
+ {
+  "q": "brød med solsikkekerner",
+  "want": [
+   "avoid:kerner",
+   "rule:brod"
+  ]
+ },
+ {
+  "q": "må jeg blende maden stadig når han er 9 mdr",
+  "want": [
+   "rule:familiens-mad"
+  ]
+ },
+ {
+  "q": "hvornår skal jeg stoppe med at purere det hele",
+  "want": [
+   "rule:grovere-mos",
+   "phase:p6:can0",
+   "rule:familiens-mad"
+  ]
+ },
+ {
+  "q": "klumper i maden hvornår",
+  "want": [
+   "rule:grovere-mos",
+   "phase:p6:can0"
+  ]
+ },
+ {
+  "q": "hvornår kan hun spise det samme som os andre",
+  "want": [
+   "rule:familiens-mad",
+   "phase:p9:can0",
+   "phase:p12:can0",
+   "daily:Måltider:2"
+  ]
+ },
+ {
+  "q": "hvor små skal kødstykkerne være",
+  "want": [
+   "rule:kod-aerter"
+  ]
+ },
+ {
+  "q": "hvor meget kød skal baby have på 6 mdr",
+  "want": [
+   "rule:kod-fisk"
+  ]
+ },
+ {
+  "q": "bekymret for om hun får nok jern",
+  "want": [
+   "rule:kod-fisk",
+   "dis:jern-vegetar"
+  ]
+ },
+ {
+  "q": "vi spiser ikke kød, mangler baby så jern",
+  "want": [
+   "dis:jern-vegetar"
+  ]
+ },
+ {
+  "q": "opdrage barn som veganer",
+  "want": [
+   "dis:vegansk"
+  ]
+ },
+ {
+  "q": "plantebaseret kost til 1 årig farligt?",
+  "want": [
+   "dis:vegansk"
+  ]
+ },
+ {
+  "q": "frikadeller fra panden til 7 mdr",
+  "want": [
+   "avoid:stegt",
+   "rule:kanter"
+  ]
+ },
+ {
+  "q": "hvornår må de få stegt laks",
+  "want": [
+   "rule:stegt-fisk",
+   "avoid:stegt"
+  ]
+ },
+ {
+  "q": "sprød skorpe på kyllingen, må han spise den",
+  "want": [
+   "rule:kanter",
+   "avoid:stegt"
+  ]
+ },
+ {
+  "q": "tun på dåse til børn",
+  "want": [
+   "avoid:daasetun",
+   "dis:rovfisk"
+  ]
+ },
+ {
+  "q": "hvilke fisk er der kviksølv i",
+  "want": [
+   "avoid:rovfisk",
+   "dis:rovfisk"
+  ]
+ },
+ {
+  "q": "må min 2 årige få tunsandwich",
+  "want": [
+   "avoid:daasetun",
+   "dis:rovfisk"
+  ]
+ },
+ {
+  "q": "æg til baby hvornår",
+  "want": [
+   "rule:aeg",
+   "dis:aeg"
+  ]
+ },
+ {
+  "q": "må han få blødkogt æg",
+  "want": [
+   "avoid:raa-aeg",
+   "rule:aeg"
+  ]
+ },
+ {
+  "q": "hjemmelavet mayonnaise eller kagedej med æg i",
+  "want": [
+   "avoid:raa-aeg"
+  ]
+ },
+ {
+  "q": "forebygge æggeallergi",
+  "want": [
+   "dis:aeg",
+   "rule:aeg"
+  ]
+ },
+ {
+  "q": "far har allergi hvilken mme skal vi bruge",
+  "want": [
+   "dis:allergi-mme"
+  ]
+ },
+ {
+  "q": "hydrolyseret erstatning hvor længe",
+  "want": [
+   "dis:allergi-mme"
+  ]
+ },
+ {
+  "q": "hvorfor må babyer ikke få honing",
+  "want": [
+   "avoid:honning"
+  ]
+ },
+ {
+  "q": "kom til at give 8 mdr gammel honningkage er det farligt",
+  "want": [
+   "avoid:honning"
+  ]
+ },
+ {
+  "q": "må man salte kartoflerne når baby spiser med",
+  "want": [
+   "avoid:salt"
+  ]
+ },
+ {
+  "q": "er spinat farligt for babyer",
+  "want": [
+   "rule:nitrat",
+   "avoid:nitrat"
+  ]
+ },
+ {
+  "q": "vil ikke have at maden rører hinanden",
+  "want": [
+   "rule:ikke-blande"
+  ]
+ },
+ {
+  "q": "hvordan skærer man druer til et lille barn",
+  "want": [
+   "avoid:vindruer"
+  ]
+ },
+ {
+  "q": "popkorn til 2 årig",
+  "want": [
+   "avoid:haarde",
+   "rule:haarde"
+  ]
+ },
+ {
+  "q": "hvornår må børn få nødder",
+  "want": [
+   "avoid:haarde",
+   "rule:haarde"
+  ]
+ },
+ {
+  "q": "gulerod at gnaske i, hvornår er det sikkert",
+  "want": [
+   "rule:haarde",
+   "avoid:haarde",
+   "rule:raa-grontsager"
+  ]
+ },
+ {
+  "q": "rå grønt til 10 mdr hvordan skal det skæres",
+  "want": [
+   "rule:raa-grontsager",
+   "rule:blode-raa",
+   "avoid:haarde"
+  ]
+ },
+ {
+  "q": "kan hun få agurk nu hun er 6 mdr",
+  "want": [
+   "rule:blode-raa"
+  ]
+ },
+ {
+  "q": "kan man give en hel kogt kartoffel i hånden",
+  "want": [
+   "rule:hele-kartofler",
+   "dis:hele-groentsager"
+  ]
+ },
+ {
+  "q": "baby led weaning hvornår kan man begynde",
+  "want": [
+   "rule:fingre",
+   "skill:palm",
+   "phase:p6:can2",
+   "rule:grontsager-stykker"
+  ]
+ },
+ {
+  "q": "han vil hele tiden tage skeen fra mig",
+  "want": [
+   "phase:p6:can2",
+   "rule:fingre",
+   "skill:spoonself"
+  ]
+ },
+ {
+  "q": "samler krummer op med to fingre er det tidligt",
+  "want": [
+   "skill:pincer",
+   "phase:p7:can1",
+   "phase:p8:can1"
+  ]
+ },
+ {
+  "q": "kan ikke sidde selv endnu må han så komme i stol",
+  "want": [
+   "skill:support",
+   "skill:sit",
+   "phase:p6:can1",
+   "phase:p7:can0",
+   "phase:p4:can0"
+  ]
+ },
+ {
+  "q": "hvornår kan de spise selv med bestik",
+  "want": [
+   "rule:ske-gaffel",
+   "phase:p12:can1",
+   "skill:spoonself",
+   "phase:p9:can1"
+  ]
+ },
+ {
+  "q": "min på 15 mdr sviner helt vildt med skeen, hvornår bliver det bedre",
+  "want": [
+   "phase:p12:can1",
+   "rule:ske-gaffel"
+  ]
+ },
+ {
+  "q": "tumling spiser næsten ingenting nogle dage",
+  "want": [
+   "phase:p12:can2"
+  ]
+ },
+ {
+  "q": "skal jeg tvinge ham til at spise op",
+  "want": [
+   "phase:p12:can2",
+   "phase:p4:can2"
+  ]
+ },
+ {
+  "q": "er risgrød giftigt",
+  "want": [
+   "avoid:ris"
+  ]
+ },
+ {
+  "q": "ris hver dag til 9 mdr",
+  "want": [
+   "rule:ris-pasta",
+   "avoid:ris"
+  ]
+ },
+ {
+  "q": "må baby på 5 mdr få kylling eller ost",
+  "want": [
+   "avoid:protein-tidligt",
+   "rule:kod-fisk",
+   "rule:ost"
+  ]
+ },
+ {
+  "q": "spagetti til baby",
+  "want": [
+   "rule:ris-pasta"
+  ]
+ },
+ {
+  "q": "hindbær fra fryseren i grøden",
+  "want": [
+   "avoid:frosne-baer",
+   "dis:frosne-baer"
+  ]
+ },
+ {
+  "q": "hvornår kan de tygge ordentligt uden tænder",
+  "want": [
+   "skill:chew",
+   "skill:chewwell",
+   "phase:p8:can0",
+   "phase:p8:can2",
+   "phase:p6:can0",
+   "phase:p9:can0"
+  ]
+ },
+ {
+  "q": "jordbær og banan må de få det rå",
+  "want": [
+   "rule:baer-frugt",
+   "rule:al-frugt",
+   "rule:bidder"
+  ]
+ },
+ {
+  "q": "kanel på grøden til 1 årig",
+  "want": [
+   "avoid:kanel",
+   "dis:kanel"
+  ]
+ },
+ {
+  "q": "smoothieposer fra supermarkedet er de sunde",
+  "want": [
+   "avoid:sodt"
+  ]
+ },
+ {
+  "q": "bedstemor giver is og kage til hende på 10 mdr",
+  "want": [
+   "avoid:sodt"
+  ]
+ },
+ {
+  "q": "hvor mange rosiner er for mange",
+  "want": [
+   "avoid:rosiner"
+  ]
+ },
+ {
+  "q": "kamillete mod ondt i maven",
+  "want": [
+   "avoid:te"
+  ]
+ },
+ {
+  "q": "persille på maden",
+  "want": [
+   "avoid:gront-drys"
+  ]
+ },
+ {
+  "q": "hvor længe skal man give d dråber",
+  "want": [
+   "daily:D-vitamin:0",
+   "dis:d-vitamin"
+  ]
+ },
+ {
+  "q": "hjælp hun har fået noget galt i halsen",
+  "want": [
+   "aid:choking"
+  ]
+ },
+ {
+  "q": "gylper op og laver bræklyde når han får klumper, er det farligt",
+  "want": [
+   "aid:choking"
+  ]
+ },
+ {
+  "q": "kan jeg gå ud og lave kaffe mens hun spiser i stolen",
+  "want": [
+   "avoid:alene"
+  ]
+ },
+ {
+  "q": "hvor meget skal en på 5 mdr sove",
+  "want": []
+ },
+ {
+  "q": "sover dårligt om natten og vågner hver time",
+  "want": []
+ },
+ {
+  "q": "hvornår skal de skifte til størrelse 4 bleer",
+  "want": []
+ },
+ {
+  "q": "rød numse hvad gør jeg",
+  "want": []
+ },
+ {
+  "q": "ondt i gummerne tænder på vej",
+  "want": []
+ },
+ {
+  "q": "feber 39 hvornår skal man ringe til lægen",
+  "want": []
+ },
+ {
+  "q": "hvornår skal vi have mfr vaccinen",
+  "want": []
+ },
+ {
+  "q": "bedste klapvogn til bybrug",
+  "want": []
+ },
+ {
+  "q": "hvornår begynder babyer at kravle",
+  "want": []
+ },
+ {
+  "q": "min søn siger ikke nogen ord endnu 18 mdr",
+  "want": []
+ },
+ {
+  "q": "sut eller ej",
+  "want": []
+ },
+ {
+  "q": "hvordan stopper man med natamning",
+  "want": []
+ },
+ {
+  "q": "kolik gråd hele aftenen",
+  "want": []
+ },
+ {
+  "q": "autostol bagudvendt hvor længe",
+  "want": []
+ },
+ {
+  "q": "indkøring i vuggestue tips",
+  "want": []
+ },
+ {
+  "q": "hvor tit skal baby i bad",
+  "want": []
+ },
+ {
+  "q": "hård mave ingen afføring i 4 dage",
+  "want": []
+ },
+ {
+  "q": "skoldkopper kløe",
+  "want": []
+ },
+ {
+  "q": "barselsdagpenge hvor mange uger til far",
+  "want": []
+ },
+ {
+  "q": "pottetræning hvornår",
+  "want": []
+ }
+]
