@@ -1,11 +1,11 @@
 // Fra mælk til familiens mad – browser app. No backend, no tracking: state lives in localStorage only.
 import {
   DATA_FILES, pdfUrl, refLabel, mdr, ageOf, ageText, classify, rangeFor, buildDocs,
-  SEMANTIC, unpackVec, dot, hash, stem, tokens, buildIndex, queryTerms, bm25, mergeScores,
+  buildChunks, SEMANTIC, unpackVec, hash, stem, buildIndex, queryTerms, bm25, rankScores, relevant, smartRank,
 } from "./core.js";
 
 const $ = s => document.querySelector(s);
-const KEY = { dob: "fmtfm.dob", skills: "fmtfm.skills", sem: "fmtfm.semantic" };
+const KEY = { dob: "fmtfm.dob", skills: "fmtfm.skills" };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const store = {
@@ -13,7 +13,7 @@ const store = {
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-let D, docs, index;
+let D, docs, chunks, index;
 const state = { f: null, checked: new Set() };
 
 /* ---------- source chips ---------- */
@@ -109,8 +109,8 @@ function renderSkills() {
 function savedNote(restored = false) {
   const n = state.checked.size;
   $("#saved").textContent = !n ? "Ingen kryds gemt." : restored
-    ? `${n} kryds hentet fra sidste gang (gemt i denne browser).`
-    : `${n} kryds gemt i denne browser – de huskes til næste gang.`;
+    ? `${n} kryds hentet fra sidste gang (gemt på denne enhed).`
+    : `${n} kryds gemt på denne enhed – de huskes til næste gang.`;
 }
 function saveSkills() {
   store.set(KEY.skills, state.checked.size ? JSON.stringify([...state.checked]) : null);
@@ -230,107 +230,107 @@ function renderStatic() {
 
 /* ---------- search ---------- */
 
+const SHOWN = 8;
 const docById = new Map();
-const sem = { vecs: null, embed: null, loading: null, failed: false };
-// Smart search is on by default; "off" is remembered only when the person turns it off.
-const semOn = () => store.get(KEY.sem) !== "off";
+const smart = { vecs: null, ask: null, loading: null, failures: 0, retryAt: 0 };
 
-function highlight(text, terms) {
-  return esc(text).replace(/[a-zæøå0-9]+/gi, w => (terms.has(stem(w.toLowerCase())) ? `<mark>${w}</mark>` : w));
-}
+// Smart search runs by itself wherever the browser can handle it, and stays out of the way elsewhere.
+// People who asked their browser to save data are not made to download the model.
+const smartSupported = () => typeof WebAssembly === "object" && typeof Worker === "function" && !navigator.connection?.saveData
+  && smart.failures < 3 && Date.now() >= smart.retryAt;
+// A lost connection should not switch it off for good, so a later search tries again, a few times at most.
+const smartFailed = () => { smart.ask = null; smart.failures++; smart.retryAt = Date.now() + 5000; };
+
+const highlightWords = (text, terms) =>
+  text.replace(/[a-zæøå0-9]+|[^a-zæøå0-9]+/gi, w => (terms.has(stem(w.toLowerCase())) ? `<mark>${esc(w)}</mark>` : esc(w)));
 
 let seq = 0;
 async function search() {
   const q = $("#q").value.trim(), my = ++seq;
   if (!q) { $("#results").innerHTML = ""; $("#shint").textContent = ""; return; }
-  const kw = bm25(index, q, D.synonyms);
-  render(mergeScores(kw, null), q, false);
-  if (semOn() && !sem.vecs && !sem.failed) loadSemantic(); // the model is fetched on the first search
-  if (semOn() && sem.embed && sem.vecs && tokens(q).length) {
-    try {
-      const qv = await sem.embed(q);
-      if (my !== seq) return;
-      const s = new Map([...sem.vecs].map(([id, v]) => [id, dot(qv, v)]));
-      render(mergeScores(kw, s, SEMANTIC.merge), q, true);
-    } catch { /* keep keyword results */ }
-  }
+  if (smartSupported() && !smart.ask) loadSmart();
+  const keywords = more => renderKeywords(rankScores(bm25(index, q, D.synonyms)), q, more);
+  if (!smart.ask) { keywords(smart.loading); return; }
+  // Without a graphics chip an answer takes a second or two; show the ordinary results until then.
+  const slow = setTimeout(() => { if (my === seq) keywords(true); }, 250);
+  try {
+    const qv = await smart.ask(q, () => my === seq);
+    if (!qv || my !== seq) return;
+    const best = relevant(smartRank(q, qv, { chunks, vecs: smart.vecs, index, synonyms: D.synonyms }));
+    if (best.length) renderSmart(best); else keywords();
+  } catch (err) {
+    console.warn("Smart søgning fejlede:", err);
+    smartFailed();
+    if (my === seq) keywords();
+  } finally { clearTimeout(slow); }
 }
 
-function render(ranked, q, smart) {
+const result = (d, html) => `<div class="res"><h3>${esc(d.title)}</h3><p>${html}</p>${chips(d.sources)}</div>`;
+
+/** Whole answers: a longer point has its best-matching statement marked, never single words. */
+function renderSmart(ranked) {
+  $("#shint").textContent = "Her er det, der passer bedst til din søgning:";
+  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id, , part]) => {
+    const d = docById.get(id);
+    return result(d, d.parts.map((t, i) => (i === part ? `<mark>${esc(t)}</mark>` : esc(t))).join(" "));
+  }).join("");
+}
+
+function renderKeywords(ranked, q, more) {
   const terms = new Set(queryTerms(q, D.synonyms).keys());
-  const top = ranked.slice(0, 8).map(([id]) => docById.get(id)).filter(Boolean);
-  $("#shint").textContent = top.length
-    ? `${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"} fundet${smart ? " (smart søgning)" : ""}${ranked.length > 8 ? " – viser de 8 bedste" : ""}.`
-    : `Ingen punkter fundet for "${q}". Prøv et andet ord${semOn() ? "" : " eller slå smart søgning til"}.`;
-  $("#results").innerHTML = top.map(d => `<div class="res"><h3>${esc(d.title)}</h3><p>${highlight(d.text, terms)}</p>${chips(d.sources)}</div>`).join("");
+  const found = ranked.length
+    ? `${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"} fundet${ranked.length > SHOWN ? ` – viser de ${SHOWN} bedste` : ""}.`
+    : `Ingen punkter fundet for "${q}". Prøv et andet ord.`;
+  $("#shint").textContent = more ? `${found} Flere og bedre svar er på vej …` : found;
+  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id]) => result(docById.get(id), highlightWords(docById.get(id).text, terms))).join("");
 }
 
 let timer;
 $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
 $("#sform").addEventListener("submit", e => { e.preventDefault(); clearTimeout(timer); search(); });
+// Start fetching as soon as the person goes to the search field, so results improve sooner.
+$("#q").addEventListener("focus", () => { if (chunks && smartSupported() && !smart.ask) loadSmart(); });
 
-/* ---------- opt-in semantic search ---------- */
+/** Start the model on one device. Resolves to ask(query, stillWanted) → vector, or null if no longer wanted. */
+async function startWorker(device, text, vec) {
+  const worker = new Worker(new URL("./smart-worker.js", import.meta.url), { type: "module" });
+  const send = msg => new Promise((resolve, reject) => {
+    worker.onmessage = ({ data }) => (data.error ? reject(new Error(data.error)) : resolve(data));
+    worker.onerror = e => reject(new Error(e.message || "worker"));
+    worker.postMessage(msg);
+  });
+  try { await send({ start: { device, text, vec } }); }
+  catch (err) { worker.terminate(); throw err; }
+  // One question at a time; questions typed past while waiting are skipped.
+  let busy = Promise.resolve();
+  return (query, stillWanted) => {
+    const answer = busy.then(async () => (stillWanted() ? (await send({ query })).vec : null));
+    busy = answer.catch(() => {});
+    return answer;
+  };
+}
 
-function semStatus(t) { $("#sem-status").textContent = t; }
-
-async function loadSemantic() {
-  if (sem.loading) return sem.loading;
-  const btn = $("#sem-on"), prog = $("#sem-prog");
-  prog.hidden = false;
-  semStatus("Henter sprogmodellen …");
-  sem.loading = (async () => {
+function loadSmart() {
+  return smart.loading ||= (async () => {
     try {
-      const [{ pipeline, env }, file] = await Promise.all([
-        import(/* @vite-ignore */ SEMANTIC.lib),
-        fetch("data/embeddings.json").then(r => r.json()),
-      ]);
+      const file = await fetch("data/embeddings.json").then(r => r.json());
       if (file.model !== SEMANTIC.model) throw new Error("embeddings.json passer ikke til modellen");
-      const text = new Map(docs.map(d => [d.id, SEMANTIC.doc(d)]));
       // Skip vectors whose text has changed since embeddings.json was built.
-      sem.vecs = new Map(file.items.filter(it => text.get(it.id) && hash(text.get(it.id)) === it.h).map(it => [it.id, unpackVec(it)]));
-
-      env.allowLocalModels = false;
-      const files = new Map();
-      const progress_callback = p => {
-        if (p.status !== "progress" || !p.total) return;
-        files.set(p.file, [p.loaded, p.total]);
-        let a = 0, b = 0;
-        for (const [l, t] of files.values()) { a += l; b += t; }
-        prog.value = (a / b) * 100;
-        semStatus(`Henter sprogmodellen … ${Math.round(a / 1e6)} af ${Math.round(b / 1e6)} MB`);
-      };
-      const make = device => pipeline("feature-extraction", SEMANTIC.model, { dtype: SEMANTIC.dtype, device, progress_callback });
-      let extract;
-      if (navigator.gpu) { try { extract = await make("webgpu"); } catch { extract = null; } }
-      extract ||= await make("wasm");
-      sem.embed = async q => (await extract(SEMANTIC.query(q), { pooling: "mean", normalize: true })).data;
-      await sem.embed("test");
-      prog.hidden = true;
-      semStatus(`Smart søgning er klar. Modellen ligger nu i browserens cache. ${sem.vecs.size} af ${docs.length} punkter kan søges med smart søgning.`);
-      if (semOn() && $("#q").value.trim()) search();
+      const text = new Map(chunks.map(c => [c.id, SEMANTIC.doc(c)]));
+      smart.vecs = new Map(file.items.filter(it => text.has(it.id) && hash(text.get(it.id)) === it.h).map(it => [it.id, unpackVec(it)]));
+      const [id, vec] = [...smart.vecs][0];
+      smart.ask = await startWorker("webgpu", text.get(id), vec).catch(err => {
+        console.info("Smart søgning bruger ikke grafikchippen:", err.message);
+        return startWorker("wasm", text.get(id), vec);
+      });
     } catch (err) {
       console.warn("Smart søgning kunne ikke starte:", err);
-      sem.failed = true; sem.vecs = null; sem.embed = null; sem.loading = null;
-      prog.hidden = true;
-      btn.textContent = "Prøv smart søgning igen";
-      semStatus("Smart søgning kunne ikke starte i denne browser. Den almindelige søgning virker stadig.");
+      smartFailed();
     }
+    smart.loading = null;
+    if ($("#q").value.trim()) search();
   })();
-  return sem.loading;
 }
-function semButton() {
-  $("#sem-on").textContent = semOn() ? "Slå smart søgning fra" : "Slå smart søgning til";
-  if (!semOn()) semStatus("Smart søgning er slået fra. Kun den almindelige søgning bruges.");
-  else if (!sem.embed && !sem.loading) semStatus("Smart søgning er slået til. Sprogmodellen hentes, første gang du søger.");
-}
-$("#sem-on").addEventListener("click", () => {
-  if (semOn() && !sem.failed) store.set(KEY.sem, "off");
-  else { store.set(KEY.sem, null); sem.failed = false; loadSemantic(); }
-  semButton();
-  if ($("#q").value.trim()) search();
-});
-// Start fetching as soon as the person goes to the search field, so results improve sooner.
-$("#q").addEventListener("focus", () => { if (semOn() && !sem.vecs && !sem.failed) loadSemantic(); });
 
 /* ---------- birth date, Ryd ---------- */
 
@@ -368,6 +368,7 @@ async function start() {
   D = Object.fromEntries(DATA_FILES.map((f, i) => [f, parts[i]]));
   docs = buildDocs(D);
   for (const d of docs) docById.set(d.id, d);
+  chunks = buildChunks(docs, D.topics);
   index = buildIndex(docs);
 
   const today = new Date(), pad = n => String(n).padStart(2, "0");
@@ -375,10 +376,6 @@ async function start() {
   const dob = store.get(KEY.dob);
   if (dob && ageOf(dob)) $("#dob").value = dob;
   try { for (const id of JSON.parse(store.get(KEY.skills) || "[]")) if (D.skills.some(s => s.id === id)) state.checked.add(id); } catch { /* ignore */ }
-
-  $("#sem-model").textContent = "EmbeddingGemma 2 (Google, Apache 2.0)";
-  $("#sem-size").textContent = "ca. 230 MB første gang";
-  semButton();
 
   renderStatic();
   renderSkills();

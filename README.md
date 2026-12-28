@@ -36,7 +36,25 @@ Siden har ingen server-del, ingen cookies, ingen statistik og ingen sporing. Skr
 
 Fødselsdatoen og dine kryds gemmes kun i din egen browser (`localStorage`), og knappen **Ryd** sletter dem.
 
-**Smart søgning er slået til som standard.** Den bruger sprogmodellen EmbeddingGemma 2 via [transformers.js](https://github.com/huggingface/transformers.js). Modellen hentes først, når man går til søgefeltet eller søger, fra Hugging Face og jsDelivr: ca. 230 MB første gang, derefter fra browserens cache. Ingen søgning sendes ud af browseren. Indtil modellen er klar, og hvis den ikke kan starte, bruges den almindelige søgning. Man kan slå den fra, og det huskes i browseren. Ellers henter siden intet udefra.
+**Smart søgning** kører af sig selv, hvor browseren kan klare det; ellers bruges den almindelige søgning. Der er ingen indstilling. Den bruger sprogmodellen EmbeddingGemma 300M via [transformers.js](https://github.com/huggingface/transformers.js). Modellen hentes først, når man går til søgefeltet eller søger, fra Hugging Face og jsDelivr: ca. 220 MB første gang, derefter fra browserens cache. Den hentes ikke, hvis browseren er sat til at spare på data. Ingen søgning sendes ud af browseren. Ellers henter siden intet udefra.
+
+## Sådan virker søgningen
+
+Punkterne er korte, så ét punkt for sig siger for lidt om, hvad det handler om. Derfor laves der søgevektorer i tre størrelser:
+
+- **Udsagn:** hver enkelt del af et langt punkt, fx ét måltid i en dagsplan.
+- **Punkt:** hele punktet.
+- **Emneafsnit:** alle punkter om samme emne, samlet i ét afsnit (`data/topics.json`).
+
+Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter sit bedste udsagn eller hele punktet, justeret lidt efter emnet og efter ord, der passer direkte. Kun punkter tæt på det bedste vises.
+
+Modellen kører i baggrunden, på grafikchippen hvis der er en, ellers på processoren. Browseren tester først modellen mod en kendt vektor, så en fejl i grafikdriveren ikke giver tilfældige resultater.
+
+Mål effekten af en ændring med:
+
+```bash
+npm run eval-search
+```
 
 ## Ret en fejl
 
@@ -54,6 +72,7 @@ Alt indhold ligger i `data/*.json`. Hvert punkt har mindst én kilde som `{"book
    | `disagreements.json` | Uenigheder |
    | `bands.json` | Linealen |
    | `synonyms.json` | Engelske søgeord |
+   | `topics.json` | Emner til søgningen; hvert punkt skal stå under mindst ét |
 
 2. Skriv med egne ord, og skriv "barnet" eller "dit barn", aldrig "hun" eller "han". Et direkte citat må højst være på 15 ord, og der må højst være ét citat pr. side i kilden. Skriv ingen medicindoser.
 3. Tjek dataene:
@@ -100,4 +119,4 @@ Siden udgives på GitHub Pages med `.github/workflows/pages.yml` ved hvert push 
 - **Sammendragene** i `data/` er skrevet med egne ord og må genbruges under samme licens, så længe der henvises til kilderne.
 - **Hæfterne** tilhører deres udgivere. De ligger ikke i dette repo; siden linker kun til dem.
 - **Skrifttyperne** Fraunces og Figtree er under SIL Open Font License (`assets/fonts/`).
-- **Sprogmodellen** EmbeddingGemma 2 til smart søgning er under Apache 2.0 og hentes direkte fra Hugging Face.
+- **Sprogmodellen** EmbeddingGemma 300M til smart søgning er under [Gemma Terms of Use](https://ai.google.dev/gemma/terms) og hentes direkte fra Hugging Face.

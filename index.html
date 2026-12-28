@@ -29,7 +29,7 @@
     <button class="btn ghost small" id="forget" type="button">Ryd</button>
    </div>
    <div class="age" id="age" aria-live="polite">Indtast fødselsdato</div>
-   <div class="store-note">Datoen og dine kryds gemmes kun i denne browser (localStorage), så de huskes til næste gang. "Ryd" sletter dem.</div>
+   <div class="store-note">Datoen og dine kryds gemmes kun på denne enhed, så de huskes til næste gang. "Ryd" sletter dem.</div>
   </div>
  </div>
 </header>
@@ -107,17 +107,11 @@
 <section class="band tint" id="soeg" aria-labelledby="soeg-h">
  <div class="wrap">
   <h2 id="soeg-h">Søg i guiden</h2>
-  <p class="muted lead">Skriv på dansk eller engelsk, fx "hvor store skal stykkerne være", "gulerod", "choking" eller "D-vitamin". Søgningen finder guidens punkter med sidehenvisninger.</p>
+  <p class="muted lead">Skriv på dansk eller engelsk, fx "hvor store skal stykkerne være", "gulerod", "choking" eller "D-vitamin". Søgningen finder guidens punkter med sidehenvisninger. Det, du søger på, bliver på din egen enhed.</p>
   <form class="sbox" id="sform" role="search">
    <input id="q" type="search" placeholder="Hvad vil du vide?" autocomplete="off" aria-label="Søg i guiden">
    <button class="btn" type="submit">Søg</button>
   </form>
-  <div class="sem" id="sem">
-   <p><strong>Smart søgning:</strong> forstår også spørgsmål med andre ord end guidens. Første gang du søger, henter browseren sprogmodellen <span id="sem-model"></span> – <strong id="sem-size"></strong> – fra Hugging Face og jsDelivr; derefter ligger den i browserens cache. Brug helst wifi. Indtil modellen er klar, viser søgningen almindelige resultater. Din søgning bliver i browseren.</p>
-   <button class="btn ghost small" id="sem-on" type="button">Slå smart søgning fra</button>
-   <progress id="sem-prog" max="100" value="0" hidden></progress>
-   <div class="hint" id="sem-status" aria-live="polite"></div>
-  </div>
   <div class="hint" id="shint"></div>
   <div id="results" aria-live="polite"></div>
  </div>
@@ -143,7 +137,7 @@
 <footer class="band">
  <div class="wrap">
   <p><strong>Uofficielt sammendrag.</strong> Siden er ikke lavet af eller godkendt af Sundhedsstyrelsen, Fødevarestyrelsen, Komiteen for Sundhedsoplysning, Mejeriforeningen eller Landbrug &amp; Fødevarer. Den er et kort sammendrag med egne ord og sidehenvisninger, og den erstatter hverken kilderne eller jeres sundhedsplejerske eller læge, som kan se barnet spise.</p>
-  <p>Ingen cookies, ingen statistik og ingen sporing. Fødselsdato og kryds gemmes kun i din egen browser. Kildekode under MIT-licens; hæfterne tilhører deres udgivere.</p>
+  <p>Ingen cookies, ingen statistik og ingen sporing. Fødselsdato og kryds gemmes kun på din egen enhed. Hæfterne tilhører deres udgivere.</p>
  </div>
 </footer>
 
