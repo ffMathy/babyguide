@@ -26,7 +26,7 @@
  },
  {
   "id": "smagsprover",
-  "text": "Start med smagsprøver – barnet bliver stadig mæt af bryst eller flaske",
+  "text": "Start med smagsprøver – barnet bliver stadig mæt af bryst eller flaske. Trives barnet, er det bedst at vente med mad, til det er tæt på 6 måneder",
   "min": 4,
   "max": 6,
   "needs": [],
@@ -42,12 +42,16 @@
    {
     "book": "mtb",
     "page": "8–9"
+   },
+   {
+    "book": "mts",
+    "page": 7
    }
   ]
  },
  {
   "id": "mos",
-  "text": "Cremet kartoffel-grøntsagsmos med modermælk/modermælkserstatning og 1 tsk. fedtstof pr. portion",
+  "text": "Hjemmelavet, cremet kartoffel-grøntsagsmos med modermælk/modermælkserstatning og 1 tsk. fedtstof pr. portion",
   "min": 4,
   "max": 7,
   "needs": [],
@@ -63,6 +67,10 @@
    {
     "book": "mtb",
     "page": "8–9"
+   },
+   {
+    "book": "mts",
+    "page": 12
    }
   ]
  },
@@ -85,7 +93,7 @@
  },
  {
   "id": "aeg",
-  "text": "Hårdkogt æg eller æg bagt i fx brød, i små mængder et par gange om ugen",
+  "text": "Hårdkogt æg eller æg bagt i fx brød et par gange om ugen – små mængder i starten. Ægget skal være helt gennemvarmet",
   "min": 4,
   "needs": [],
   "sources": [
@@ -100,6 +108,10 @@
    {
     "book": "mtb",
     "page": "28–29"
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
    }
   ],
   "flag": "Mad til små siger fra 6 måneder, Mad til børn fra 4-6 måneder. Se 'Hvor kilderne er uenige'."
@@ -137,7 +149,7 @@
  },
  {
   "id": "vand-kop",
-  "text": "Små slurke vand fra den kolde hane af kop",
+  "text": "Vand fra den kolde hane af kop – kun små mængder før 6 måneder, derefter når barnet er tørstigt",
   "min": 5,
   "needs": [],
   "sources": [
@@ -184,7 +196,7 @@
  },
  {
   "id": "kod-fisk",
-  "text": "Kød eller fisk hver dag for jernets skyld – start med ca. 1 spsk. findelt i mosen",
+  "text": "Kød eller fisk hver dag for jernets skyld – start med ca. 1 spsk. findelt i mosen, og øg hurtigt mængden",
   "min": 6,
   "needs": [],
   "sources": [
@@ -208,7 +220,7 @@
  },
  {
   "id": "al-frugt",
-  "text": "Al slags frugt – moset i starten",
+  "text": "Al slags frugt – moset i starten. Kog frosne bær, skær vindruer på langs, og fjern kernerne",
   "min": 6,
   "needs": [],
   "sources": [
@@ -219,12 +231,28 @@
    {
     "book": "mts",
     "page": 21
+   },
+   {
+    "book": "mts",
+    "page": 45
+   },
+   {
+    "book": "mts",
+    "page": 29
+   },
+   {
+    "book": "mts",
+    "page": 94
+   },
+   {
+    "book": "mtb",
+    "page": "12–13"
    }
   ]
  },
  {
   "id": "fingre",
-  "text": "Lad barnet spise selv med fingrene, og hjælp til med skeen",
+  "text": "Lad barnet spise blød mad selv med fingrene, og hjælp til med skeen",
   "min": 6,
   "needs": [
    "palm"
@@ -250,7 +278,7 @@
  },
  {
   "id": "nitrat",
-  "text": "Spinat, rødbede, fennikel, selleri og rucola kun i små mængder",
+  "text": "Spinat, rødbede, fennikel, selleri og rucola kun i små mængder: højst ca. 1/10 af portionen – eller kun ca. hver 14. dag, hvis de fylder mere",
   "min": 6,
   "max": 12,
   "needs": [],
@@ -262,12 +290,16 @@
    {
     "book": "mtb",
     "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
    }
   ]
  },
  {
   "id": "igen",
-  "text": "Tilbyd ny mad igen andre dage – mange børn skal smage den 8-10 gange, før de tager imod den",
+  "text": "Tilbyd ny mad igen andre dage – nogle børn skal smage den 8-10 gange eller flere, før de tager imod den",
   "min": 4,
   "needs": [],
   "sources": [
@@ -287,7 +319,7 @@
  },
  {
   "id": "grontsager-stykker",
-  "text": "Kogte, dampede eller ovnbagte grøntsager skåret i mindre stykker",
+  "text": "Når barnet kan tygge: kogte, dampede eller ovnbagte grøntsager skåret i mindre stykker",
   "min": 6,
   "needs": [
    "chew"
@@ -305,7 +337,7 @@
  },
  {
   "id": "baer-frugt",
-  "text": "Friske bær og blød frugt som banan, moden pære og vandmelon",
+  "text": "Når barnet kan tygge: friske bær og små stykker blød frugt som banan, moden pære og vandmelon",
   "min": 6,
   "needs": [
    "chew"
@@ -323,7 +355,7 @@
  },
  {
   "id": "blode-raa",
-  "text": "Bløde grøntsager friske i mindre stykker – fx ærter, majs, tomat uden skræl, agurk og avocado. Hårde grøntsager koges, rives eller snittes fint",
+  "text": "Bløde grøntsager friske i mindre stykker – fx ærter, majs, tomat uden skræl, skrællet agurk og avocado. Hårde grøntsager koges, rives eller snittes fint",
   "min": 6,
   "needs": [
    "chew"
@@ -355,7 +387,7 @@
  },
  {
   "id": "rodfrugter",
-  "text": "Kogte rodfrugter – moset eller skåret i små stykker, med lidt fedtstof",
+  "text": "Kogte rodfrugter med lidt fedtstof – moset i starten, og først i små tern, når barnet er god til at tygge",
   "min": 6,
   "max": 12,
   "needs": [],
@@ -368,7 +400,7 @@
  },
  {
   "id": "brod",
-  "text": "Blødt rugbrød og andet brød uden hele kerner i små firkanter med smørbart pålæg – og fedtstof under, hvis pålægget ikke har fedt",
+  "text": "Blødt rugbrød og andet brød uden hele kerner i små firkanter med smørbart pålæg – og lidt fedtstof under, hvis pålægget ikke har fedt",
   "min": 8,
   "needs": [
    "chewwell"
@@ -385,6 +417,14 @@
    {
     "book": "mtb",
     "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "14–15"
+   },
+   {
+    "book": "mts",
+    "page": 34
    }
   ]
  },
@@ -419,11 +459,11 @@
     "page": "10–11"
    }
   ],
-  "flag": "Kun Mad til børn siger dette. Mad til små beskriver kun små, bløde stykker."
+  "flag": "Ved 8 måneder er det kun Mad til børn, der siger dette. Mad til små beskriver små, bløde stykker i den alder."
  },
  {
   "id": "samle-op",
-  "text": "Små udskårne stykker, som barnet selv kan samle op",
+  "text": "Små, bløde stykker mad, som barnet selv kan samle op",
   "min": 8,
   "needs": [
    "pincer"
@@ -451,6 +491,10 @@
    },
    {
     "book": "mts",
+    "page": 95
+   },
+   {
+    "book": "mts",
     "page": 107
    },
    {
@@ -461,7 +505,7 @@
  },
  {
   "id": "ost",
-  "text": "Ost i mindre mængder og på brød",
+  "text": "Ost i mindre mængder og på brød (ikke råmælksost)",
   "min": 8,
   "needs": [],
   "sources": [
@@ -472,6 +516,10 @@
    {
     "book": "mtb",
     "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "16–17"
    }
   ]
  },
@@ -513,7 +561,7 @@
  },
  {
   "id": "raa-grontsager",
-  "text": "Rå grøntsager: fintrevet gulerod og ærter, majs, agurk og peberfrugt i små tern på størrelse med ærter",
+  "text": "Rå grøntsager, fx fintrevet gulerod, ærter, majs, agurk og peberfrugt – i små tern på størrelse med ærter",
   "min": 9,
   "needs": [
    "chewwell"
@@ -527,7 +575,7 @@
  },
  {
   "id": "yoghurt",
-  "text": "Yoghurt naturel eller A38 af sødmælkstypen: ½ dl om dagen, stigende til 1 dl ved 1 år",
+  "text": "Lidt yoghurt naturel, tykmælk eller A38 af sødmælkstypen: højst ½ dl om dagen ved 9 måneder, stigende til højst 1 dl ved 1 år. Tæller med i dagens mælk",
   "min": 9,
   "max": 12,
   "needs": [],
@@ -569,13 +617,19 @@
  },
  {
   "id": "stegt-fisk",
-  "text": "Stegt fisk (før 9 måneder: dampet, kogt eller ovnbagt)",
+  "text": "Stegt fisk, når barnet tygger godt (før 9 måneder: dampet, kogt eller ovnbagt). Fjern altid ben",
   "min": 9,
-  "needs": [],
+  "needs": [
+   "chewwell"
+  ],
   "sources": [
    {
     "book": "mts",
     "page": 21
+   },
+   {
+    "book": "mts",
+    "page": 20
    }
   ]
  },
@@ -595,7 +649,7 @@
  },
  {
   "id": "flaske-ned",
-  "text": "Trap flasken ned til 1 om dagen; helt væk ved 1 år – resten af mælken i kop",
+  "text": "Trap flasken ned til 1 om dagen; helt væk ved 1 år. Resten af modermælkserstatningen kan gives i kop til måltiderne",
   "min": 9,
   "max": 12,
   "needs": [],
@@ -636,7 +690,7 @@
  },
  {
   "id": "letmaelk",
-  "text": "Letmælk af kop; i alt 3,5-5 dl mælk og mælkeprodukter om dagen",
+  "text": "Letmælk af kop; i alt 3,5-5 dl mælk og mælkeprodukter om dagen, højst 5 dl",
   "min": 12,
   "max": 24,
   "needs": [],
@@ -693,7 +747,7 @@
  },
  {
   "id": "skummet",
-  "text": "Skummet-, mini- eller kærnemælk (nogle børn har brug for letmælk til ca. 3 år – spørg sundhedsplejersken)",
+  "text": "Skummet-, mini- eller kærnemælk (nogle børn kan have brug for letmælk, til de er ca. 3 år – spørg læge eller sundhedsplejerske, hvis du er i tvivl)",
   "min": 24,
   "needs": [],
   "sources": [

@@ -64,10 +64,10 @@ function renderRuler() {
     }).join("");
     const start = r.segs[0][0];
     const pill = f == null ? "" : active ? `<span class="pill on">Passer nu</span>`
-      : start > f ? `<span class="pill soon">Fra ca. ${mdr(Math.round(start))}</span>` : `<span class="pill">Vokset fra</span>`;
+      : start > f ? `<span class="pill soon">Fra ca. ${mdr(Math.round(start))}</span>` : `<span class="pill">Slut i skemaet</span>`;
     return `<div class="rl${active ? " on" : ""}"><span class="nm" id="rl${i}">${esc(r.name)}</span>
       <span class="track" role="img" aria-labelledby="rl${i}">${bars}${showNow ? `<span class="nowl" style="left:${X(f)}%"></span>` : ""}</span>${pill}
-      <div class="rsrc">${r.sources.map(chip).join("")}</div></div>`;
+      <div class="rsrc">${r.note ? `<p class="rowhint">${esc(r.note)}</p>` : ""}${r.sources.map(chip).join("")}</div></div>`;
   }).join("");
   $("#rows").innerHTML = axis + rows;
   $("#chart-src").innerHTML = D.bands.source.map(chip).join("");
@@ -165,7 +165,7 @@ function renderAvoid() {
   const f = state.f;
   const list = D.avoid.filter(x => f == null || f < x.to);
   $("#avoid").innerHTML = list.map(x => item(x.text, x.sources,
-    `<div class="need">${x.to >= 72 ? "Gælder også for større børn" : `Til ca. ${mdr(x.to)}`}</div>${flag(x)}`)).join("");
+    `<div class="need">${x.ageText ? esc(x.ageText) : x.to >= 72 ? "Gælder også for større børn" : `Til ca. ${mdr(x.to)}`}</div>${flag(x)}`)).join("");
 }
 
 function renderDaily() {
@@ -189,7 +189,7 @@ function renderTabs() {
   const p = D.phases[tab];
   $("#phase").setAttribute("aria-labelledby", `tab-${p.id}`);
   $("#phase").innerHTML = `<div><h3>Typisk kan barnet</h3><ul>${p.can.map(c => `<li>${esc(c.text)}${chips(c.sources)}</li>`).join("")}</ul></div>
-    <div><h3>En typisk dag</h3><table class="stack"><thead><tr><th scope="col">Hvornår</th><th scope="col">Hvad</th></tr></thead>
+    <div><h3>Forslag til en dag</h3><table class="stack"><thead><tr><th scope="col">Hvornår</th><th scope="col">Hvad</th></tr></thead>
     <tbody>${p.day.map(([w, t]) => `<tr><td>${esc(w)}</td><td>${esc(t)}</td></tr>`).join("")}</tbody></table>
     ${p.dayNote ? `<div class="flag">${esc(p.dayNote)}</div>` : ""}${chips(p.daySources)}</div>`;
 }

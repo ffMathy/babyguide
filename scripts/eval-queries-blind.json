@@ -28,25 +28,11 @@
  },
  {
   "q": "4 mdr hvad skal vi begynde med",
-  "want": [
-   "rule:tynd-grod",
-   "rule:smagsprover",
-   "rule:mos",
-   "rule:frugtmos",
-   "daily:Måltider:0",
-   "phase:p4:day"
-  ]
+  "want": ["rule:tynd-grod", "rule:smagsprover", "rule:mos", "rule:frugtmos", "daily:Måltider:1", "phase:p4:day"]
  },
  {
   "q": "skal jeg stadig amme når vi starter på skemad",
-  "want": [
-   "rule:smagsprover",
-   "daily:Mælk:0",
-   "daily:Måltider:0",
-   "daily:Måltider:1",
-   "daily:Mælk:1",
-   "phase:p4:day"
-  ]
+  "want": ["rule:smagsprover", "daily:Mælk:0", "daily:Måltider:1", "daily:Måltider:2", "daily:Mælk:1", "phase:p4:day"]
  },
  {
   "q": "hvilket mel kan man lave grød af til en baby",
@@ -101,18 +87,11 @@
  },
  {
   "q": "må en baby på 5 mdr få vand",
-  "want": [
-   "rule:vand-kop",
-   "daily:Drikke:0",
-   "daily:Drikke:1"
-  ]
+  "want": ["rule:vand-kop", "daily:Drikke:0", "daily:Drikke:1", "daily:Drikke:2"]
  },
  {
   "q": "skal vandet koges eller er det ok fra vandhanen",
-  "want": [
-   "rule:vand-kop",
-   "daily:Drikke:1"
-  ]
+  "want": ["rule:vand-kop", "daily:Drikke:1", "daily:Drikke:2"]
  },
  {
   "q": "tørstig i varmen 3 måneder gammel",
@@ -123,11 +102,7 @@
  },
  {
   "q": "hvad skal han drikke til maden",
-  "want": [
-   "daily:Drikke:1",
-   "rule:vand-kop",
-   "daily:Drikke:0"
-  ]
+  "want": ["daily:Drikke:1", "daily:Drikke:2", "rule:vand-kop", "daily:Drikke:0"]
  },
  {
   "q": "hvornår lærer de at drikke af et glas",
@@ -222,17 +197,11 @@
  },
  {
   "q": "hvor mange gange om dagen skal en på 6 mdr spise",
-  "want": [
-   "daily:Måltider:1",
-   "phase:p6:day"
-  ]
+  "want": ["daily:Måltider:2", "phase:p6:day"]
  },
  {
   "q": "hvor tit skal en 1 årig have mad",
-  "want": [
-   "daily:Måltider:4",
-   "daily:Måltider:3"
-  ]
+  "want": ["daily:Måltider:5", "daily:Måltider:4"]
  },
  {
   "q": "forslag til dagsplan 7 måneder",
@@ -242,11 +211,7 @@
  },
  {
   "q": "hvad spiser jeres på 10 mdr i løbet af en dag",
-  "want": [
-   "phase:p9:day",
-   "daily:Måltider:3",
-   "rule:familiens-mad"
-  ]
+  "want": ["phase:p9:day", "daily:Måltider:4", "rule:familiens-mad"]
  },
  {
   "q": "ideer til mad til en på 2 år hele dagen",
@@ -256,10 +221,7 @@
  },
  {
   "q": "madplan 8 mdr",
-  "want": [
-   "phase:p8:day",
-   "daily:Måltider:2"
-  ]
+  "want": ["phase:p8:day", "daily:Måltider:3"]
  },
  {
   "q": "morgenmad til 11 mdr gammel",
@@ -317,12 +279,7 @@
  },
  {
   "q": "hvornår kan hun spise det samme som os andre",
-  "want": [
-   "rule:familiens-mad",
-   "phase:p9:can0",
-   "phase:p12:can0",
-   "daily:Måltider:2"
-  ]
+  "want": ["rule:familiens-mad", "phase:p9:can0", "phase:p12:can0", "daily:Måltider:3"]
  },
  {
   "q": "hvor små skal kødstykkerne være",
@@ -615,10 +572,7 @@
  },
  {
   "q": "hindbær fra fryseren i grøden",
-  "want": [
-   "avoid:frosne-baer",
-   "dis:frosne-baer"
-  ]
+  "want": ["avoid:frosne-baer"]
  },
  {
   "q": "hvornår kan de tygge ordentligt uden tænder",

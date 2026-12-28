@@ -9,7 +9,7 @@ Du skriver barnets fødselsdato, og siden viser så:
 - **Forslag:** hvad barnet er klar til at prøve nu, hvad næste skridt er, og hvad hvert skridt venter på.
 - **Undgå eller begræns:** hvad der er godt at vente med eller spare på i barnets alder.
 - **Hver dag:** mælk, måltider, fedtstof, D-vitamin og drikke.
-- **Fase for fase:** de enkelte perioder, med en typisk dag.
+- **Fase for fase:** de enkelte perioder, med et forslag til en dag.
 - **Uenigheder:** hvor kilderne siger noget forskelligt.
 - **Søgning:** søg i alle sidens punkter.
 

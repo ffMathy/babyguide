@@ -20,7 +20,7 @@
    {
     "from": 6,
     "to": 9,
-    "text": "Ca. ¾ liter modermælk eller modermælkserstatning om dagen – efter måltidet, så der er appetit til maden",
+    "text": "Modermælk eller modermælkserstatning efter måltidet, så der er appetit til maden. Mængden afhænger af, hvor meget mad barnet spiser – Mad til børn siger ca. ¾ liter om dagen. Når barnet er 9 måneder, højst ¾ liter i alt, også når surmælksprodukter tælles med",
     "sources": [
      {
       "book": "mts",
@@ -29,17 +29,29 @@
      {
       "book": "mtb",
       "page": "12–13"
+     },
+     {
+      "book": "mtb",
+      "page": "16–17"
+     },
+     {
+      "book": "mtb",
+      "page": "30–31"
      }
     ]
    },
    {
     "from": 9,
     "to": 12,
-    "text": "5-7,5 dl mælk og mælkeprodukter i alt ved 9 måneder, trappes ned til 3,5-5 dl ved 1 år",
+    "text": "Modermælk eller modermælkserstatning, ikke komælk som drikkemælk. Ved 9 måneder mellem ca. 5 og 7,5 dl om dagen i alt (højst 7,5 dl), afhængigt af hvor meget mad barnet spiser. Trappes ned til ca. 3,5-5 dl ved 1 år. Surmælksprodukter tæller med",
     "sources": [
      {
       "book": "mts",
       "page": 25
+     },
+     {
+      "book": "mts",
+      "page": 87
      },
      {
       "book": "mtb",
@@ -54,7 +66,7 @@
    {
     "from": 12,
     "to": 24,
-    "text": "3,5-5 dl letmælk og mælkeprodukter om dagen",
+    "text": "3,5-5 dl letmælk og mælkeprodukter om dagen i alt – højst 5 dl, så der er plads til maden",
     "sources": [
      {
       "book": "mts",
@@ -67,13 +79,17 @@
      {
       "book": "mtb",
       "page": "18–19"
+     },
+     {
+      "book": "mtb",
+      "page": "30–31"
      }
     ]
    },
    {
     "from": 24,
     "to": 999,
-    "text": "Skummet-, mini- eller kærnemælk; Mad til børn: ca. 2,5 dl mælk og ½ skive ost – eller 3 dl mælk uden ost",
+    "text": "Skummet-, mini- eller kærnemælk. Mad til børn (2-5 år): 2,5 dl mælk eller mælkeprodukt og ½ skive ost (10 g) om dagen – eller 3 dl uden ost. Nogle børn kan have brug for letmælk, til de er 3 år; spørg læge eller sundhedsplejerske, hvis du er i tvivl",
     "sources": [
      {
       "book": "mts",
@@ -100,12 +116,35 @@
   "ranges": [
    {
     "from": 0,
-    "to": 6,
-    "text": "Smagsprøver i starten, siden 2 (måske 3) måltider med skemad; bryst eller flaske resten",
+    "to": 4,
+    "text": "Kun bryst eller flaske – ingen skemad, før barnet er over 4 måneder",
     "sources": [
      {
       "book": "mts",
+      "page": 7
+     },
+     {
+      "book": "mtb",
+      "page": "6–7"
+     }
+    ]
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "text": "Bryst eller flaske. Trives barnet, er det bedst at vente med mad, til det er tæt på 6 måneder. Er I begyndt: først smagsprøver, siden 2 (måske 3) måltider med skemad om dagen",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 7
+     },
+     {
+      "book": "mts",
       "page": 14
+     },
+     {
+      "book": "mtb",
+      "page": "6–7"
      },
      {
       "book": "mtb",
@@ -175,7 +214,7 @@
   "key": "Fedtstof",
   "ranges": [
    {
-    "from": 0,
+    "from": 4,
     "to": 8,
     "text": "1 tsk. fedtstof pr. portion i hjemmelavet grød og mos (ikke i færdigkøbt)",
     "sources": [
@@ -196,8 +235,12 @@
    {
     "from": 8,
     "to": 12,
-    "text": "1 tsk. fedtstof til hjemmelavet grød, mos og hovedmåltider; fedtstof på brødet under magert pålæg",
+    "text": "1 tsk. fedtstof pr. portion i hjemmelavet grød og mos (ikke i færdigkøbt), fra 9 måneder også til hovedmåltiderne. Lidt fedtstof på brødet, hvis pålægget ikke indeholder fedt",
     "sources": [
+     {
+      "book": "mts",
+      "page": 12
+     },
      {
       "book": "mts",
       "page": 22
@@ -219,7 +262,7 @@
    {
     "from": 12,
     "to": 999,
-    "text": "Ikke længere ekstra fedtstof",
+    "text": "Ekstra fedtstof i maden er ikke længere nødvendigt. Brug stadig lidt på brødet under magert pålæg",
     "sources": [
      {
       "book": "mts",
@@ -237,9 +280,9 @@
   "key": "D-vitamin",
   "ranges": [
    {
-    "from": 0,
+    "from": 0.5,
     "to": 48,
-    "text": "10 mikrogram D-dråber hver dag. Mad til små siger de første 2 år; Mad til børn, Sunde børn og de nuværende officielle råd siger indtil 4 år. Spørg sundhedsplejersken, hvis barnet drikker meget modermælkserstatning.",
+    "text": "10 mikrogram D-dråber hver dag, fra barnet er 2 uger. Mad til små siger de første 2 år; Mad til børn, Sunde børn og de nuværende officielle råd siger indtil 4 år. Får barnet hver dag mindst 800 ml modermælkserstatning med mindst 1,3 mikrogram D-vitamin pr. 100 ml, skal det ikke have dråber – tal med sundhedsplejersken. Børn med mørk hud, eller som oftest har dækket arme og ben, skal fortsætte hele barndommen. Bland ikke dråberne i flasken, og vent med tabletter til 1½ år",
     "sources": [
      {
       "book": "mts",
@@ -258,8 +301,31 @@
       "page": "34–35"
      },
      {
+      "book": "mtb",
+      "page": "20–21"
+     },
+     {
       "book": "sb",
       "page": 40
+     },
+     {
+      "label": "sundhed.dk ↗",
+      "url": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/oevrige-sygdomme/d-vitamin-mangel/"
+     }
+    ]
+   },
+   {
+    "from": 48,
+    "to": 999,
+    "text": "5-10 mikrogram om dagen fra oktober til april. Børn med mørk hud, eller som har dækket arme og ben om sommeren: 10 mikrogram hver dag hele året",
+    "sources": [
+     {
+      "book": "mtb",
+      "page": "20–21"
+     },
+     {
+      "book": "mtb",
+      "page": "34–35"
      },
      {
       "label": "sundhed.dk ↗",
@@ -275,7 +341,26 @@
    {
     "from": 0,
     "to": 5,
-    "text": "Mælken slukker tørsten; fra ca. 5 måneder små slurke vand af kop",
+    "text": "Kun modermælk eller modermælkserstatning, til barnet er 4 måneder. Fra ca. 5 måneder kan det øve sig med små slurke vand af kop",
+    "sources": [
+     {
+      "book": "mts",
+      "page": 7
+     },
+     {
+      "book": "mts",
+      "page": 87
+     },
+     {
+      "book": "mts",
+      "page": 89
+     }
+    ]
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "text": "Små mængder vand fra den kolde hane, så barnet lærer at drikke af kop",
     "sources": [
      {
       "book": "mts",
@@ -286,15 +371,15 @@
       "page": 89
      },
      {
-      "book": "sb",
-      "page": 85
+      "book": "mtb",
+      "page": "8–9"
      }
     ]
    },
    {
-    "from": 5,
+    "from": 6,
     "to": 999,
-    "text": "Vand fra den kolde hane af kop",
+    "text": "Vand fra den kolde hane af kop, når barnet er tørstigt, og evt. lidt til maden",
     "sources": [
      {
       "book": "mts",
