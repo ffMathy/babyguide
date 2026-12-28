@@ -110,6 +110,7 @@ button{cursor:pointer}
   .rl{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm pill" "track track" "src src";row-gap:7px;padding:10px 0}
   .rl.axisrow{grid-template-areas:"track track";padding:0 0 2px}
 }
+.rowhint{font-size:13px;color:var(--soft);margin:0 0 4px}
 .rnote{font-size:13.5px;color:var(--soft);margin:10px 0 0}
 .rsum{font-size:14px;margin:8px 0 0}
 

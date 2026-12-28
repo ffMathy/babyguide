@@ -93,14 +93,14 @@ export function buildDocs(D) {
   });
   for (const p of D.phases) {
     p.can.forEach((c, i) => add(`phase:${p.id}:can${i}`, `${p.name}: typisk kan barnet`, c.text, c.sources));
-    add(`phase:${p.id}:day`, `${p.name}: en typisk dag`, sentences(p.day.map(([w, t]) => `${w}: ${t}`)), p.daySources);
+    add(`phase:${p.id}:day`, `${p.name}: forslag til en dag`, sentences([...p.day.map(([w, t]) => `${w}: ${t}`), p.dayNote?.replace(/\.$/, "")].filter(Boolean)), p.daySources);
   }
   for (const d of D.disagreements)
-    add(`dis:${d.id}`, `Uenighed: ${d.title}`, sentences(d.positions.map(p => `${p.who}: ${p.text}`)), d.positions.flatMap(p => p.sources));
+    add(`dis:${d.id}`, `Uenighed: ${d.title}`, [...sentences(d.positions.map(p => `${p.who}: ${p.text}`)), d.note], d.positions.flatMap(p => p.sources));
   add("aid:choking", "Hvis maden kommer i den gale hals", [
     "Opkastningslyde i starten er normale.",
-    "Kan barnet ikke hoste maden op: 5 klask mellem skulderbladene, derefter 5 tryk på nederste tredjedel af brystbenet; skift, indtil maden kommer op.",
-    "Ring 112.",
+    "Kan barnet ikke hoste maden op: læg barnet på maven langs din underarm med hovedet lavest, og giv 5 klask med flad hånd mellem skulderbladene. Hjælper det ikke, så vend barnet om på ryggen, og giv 5 tryk på den nederste tredjedel af brystbenet. Skift mellem 5 klask og 5 tryk, til maden kommer op.",
+    "Trækker barnet ikke vejret: ring 112.",
     "Fejlsynkning, kvælning, galt i halsen."],
     [{ book: "mts", page: 15 }, { book: "mts", page: 23 }, { book: "sb", page: 84 }]);
   return docs;

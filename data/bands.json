@@ -130,7 +130,8 @@
      "book": "mtb",
      "page": "8–9"
     }
-   ]
+   ],
+   "note": "Kun i hjemmelavet, ikke i færdigkøbt"
   },
   {
    "name": "Findelte grøntsager",
@@ -253,8 +254,13 @@
     {
      "book": "sb",
      "page": 85
+    },
+    {
+     "book": "mts",
+     "page": 29
     }
-   ]
+   ],
+   "note": "Dåsetun først fra 3 år. Store rovfisk, fx tunbøffer, først fra 14 år"
   },
   {
    "name": "Ris, pasta og bulgur",
@@ -315,8 +321,17 @@
     {
      "book": "mtb",
      "page": "12–13"
+    },
+    {
+     "book": "mtb",
+     "page": "16–17"
+    },
+    {
+     "book": "mtb",
+     "page": "20–21"
     }
-   ]
+   ],
+   "note": "Også efter 1 år skal brød være uden hele kerner"
   },
   {
    "name": "Pålæg",
@@ -379,8 +394,17 @@
     {
      "book": "mts",
      "page": 27
+    },
+    {
+     "book": "mts",
+     "page": 29
+    },
+    {
+     "book": "mts",
+     "page": 105
     }
-   ]
+   ],
+   "note": "Hårde grøntsager: kogt, revet eller fintsnittet. Spinat, rødbede, fennikel, rucola og selleri: ikke før 6 måneder og kun lidt indtil 1 år"
   },
   {
    "name": "Æg, hårdkogte",
@@ -410,7 +434,8 @@
      "book": "mtb",
      "page": "8–9"
     }
-   ]
+   ],
+   "note": "Før 6 måneder kun små mængder et par gange om ugen"
   },
   {
    "name": "Syrnede mælkeprodukter",
@@ -434,8 +459,17 @@
     {
      "book": "mtb",
      "page": "16–17"
+    },
+    {
+     "book": "mts",
+     "page": 87
+    },
+    {
+     "book": "mts",
+     "page": 89
     }
-   ]
+   ],
+   "note": "Før 1 år højst ½-1 dl om dagen, af sødmælkstypen"
   },
   {
    "name": "Syrnede mælkeprod. med meget protein",
@@ -490,7 +524,8 @@
      "book": "mtb",
      "page": "12–13"
     }
-   ]
+   ],
+   "note": "I mindre mængder"
   },
   {
    "name": "Fedtstof på brød under pålæg",

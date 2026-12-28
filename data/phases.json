@@ -47,6 +47,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Modermælk eller modermælkserstatning efter behov. Fra ca. 5 måneder evt. små slurke vand fra den kolde hane, så barnet lærer at drikke af kop"
+   ],
+   [
     "Morgen",
     "Bryst eller flaske"
    ],
@@ -83,8 +87,25 @@
    {
     "book": "mtb",
     "page": "8–9"
+   },
+   {
+    "book": "mtb",
+    "page": "6–7"
+   },
+   {
+    "book": "mts",
+    "page": 7
+   },
+   {
+    "book": "mts",
+    "page": 87
+   },
+   {
+    "book": "mts",
+    "page": 89
    }
-  ]
+  ],
+  "dayNote": "Planen er til børn, der er over 4 måneder og klar til mad, når I er godt i gang. Start med smagsprøver, ikke hele måltider. Trives barnet, er det bedst at vente med mad, til det er tæt på 6 måneder."
  },
  {
   "id": "p6",
@@ -130,6 +151,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Modermælk eller modermælkserstatning – først efter maden, når barnet spiser skemad"
+   ],
+   [
     "Morgen",
     "Bryst eller flaske"
    ],
@@ -152,6 +177,10 @@
    [
     "Sen aften",
     "Bryst eller flaske"
+   ],
+   [
+    "Nat",
+    "Evt. bryst eller flaske"
    ]
   ],
   "daySources": [
@@ -201,6 +230,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Modermælk eller modermælkserstatning – først efter maden, når barnet spiser skemad"
+   ],
+   [
     "Morgen",
     "Bryst eller flaske eller evt. grød"
    ],
@@ -229,9 +262,17 @@
    {
     "book": "mtb",
     "page": "12–13"
+   },
+   {
+    "book": "mtb",
+    "page": "34–35"
+   },
+   {
+    "book": "mts",
+    "page": 22
    }
   ],
-  "dayNote": "Denne plan har brød og ost før 8 måneder. Skemaet 'Måned for måned' viser dem som gradvis start fra 6-7 måneder, mens teksterne i begge hæfter siger brød fra ca. 8 måneder."
+  "dayNote": "Denne plan har brød og ost før 8 måneder. Skemaet 'Måned for måned' viser en gradvis start med ost fra 6 måneder og brød fra 7 måneder. Men teksterne i begge hæfter siger brød fra ca. 8 måneder, og Mad til børn siger også ost på brød fra 8 måneder. Brød skal være uden hele kerner, og hårde grøntsager skal koges, rives eller snittes fint."
  },
  {
   "id": "p8",
@@ -240,7 +281,7 @@
   "to": 9,
   "can": [
    {
-    "text": "Tygger godt og klarer små, bløde stykker rugbrød, kogte grøntsager og blød frugt",
+    "text": "Tygger godt og klarer små, bløde stykker rugbrød uden hele kerner, kogte grøntsager og blød frugt",
     "sources": [
      {
       "book": "mts",
@@ -273,6 +314,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Modermælk eller modermælkserstatning – først efter maden, når barnet spiser skemad. Vil barnet drikke mere end ¾ liter om dagen ved 9 måneder, så giv vand"
+   ],
+   [
     "Morgen",
     "Bryst eller flaske eller evt. grød"
    ],
@@ -302,7 +347,8 @@
     "book": "mtb",
     "page": "12–13"
    }
-  ]
+  ],
+  "dayNote": "Brød skal være uden hele kerner."
  },
  {
   "id": "p9",
@@ -311,7 +357,7 @@
   "to": 12,
   "can": [
    {
-    "text": "Spiser stort set det samme som familien; bider af rugbrød og tygger godt",
+    "text": "Spiser stort set det samme som familien, når maden er blød og skåret i små stykker. Bider af rugbrød og tygger godt",
     "sources": [
      {
       "book": "mts",
@@ -352,6 +398,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Modermælk eller modermælkserstatning og vand fra den kolde hane. Højst ¾ liter mælk om dagen, også når syrnede mælkeprodukter tælles med; trappes ned til 3,5-5 dl mod 1 år"
+   ],
+   [
     "Morgen",
     "Fuldkornsbrød med smør og lidt yoghurt naturel eller tykmælk med havregryn og bær"
    ],
@@ -381,7 +431,8 @@
     "book": "mtb",
     "page": "16–17"
    }
-  ]
+  ],
+  "dayNote": "Et af tre forslag i Mad til børn. Brød skal være uden hele kerner."
  },
  {
   "id": "p12",
@@ -390,15 +441,23 @@
   "to": 36,
   "can": [
    {
-    "text": "Spiser det samme som familien – der skal ikke tages særlige hensyn",
+    "text": "Spiser det samme som familien. Men undgå stadig hele vindruer, nødder, popcorn og stykker af rå, hårde grøntsager, til barnet er ca. 3 år. Giv ikke store rovfisk eller dåsetun, og vent med skyr og lignende til 2 år",
     "sources": [
      {
       "book": "mts",
       "page": 31
      },
      {
+      "book": "mts",
+      "page": 29
+     },
+     {
       "book": "mtb",
       "page": "18–19"
+     },
+     {
+      "book": "mtb",
+      "page": "20–21"
      }
     ]
    },
@@ -431,6 +490,10 @@
   ],
   "day": [
    [
+    "Drikke",
+    "Letmælk til 2 år, derefter skummet-, mini- eller kærnemælk. 1-2 år: 3,5-5 dl mælk og mælkeprodukter om dagen i alt. Vand fra den kolde hane"
+   ],
+   [
     "Morgen",
     "Havregrød med æble og rosiner"
    ],
@@ -459,7 +522,12 @@
    {
     "book": "mtb",
     "page": "20–21"
+   },
+   {
+    "book": "mtb",
+    "page": "18–19"
    }
-  ]
+  ],
+  "dayNote": "Et af fire forslag i Mad til børn. Giv ikke stykker af rå, hårde grøntsager, før barnet er ca. 3 år, og højst 50 g rosiner om ugen."
  }
 ]

@@ -196,3 +196,20 @@ test("siger det ærligt, når guiden ikke svarer på spørgsmålet", async ({ pa
     await expect(page.locator("#shint")).toContainText("passer bedst");
   }
 });
+
+test("rådene følger kilderne: intet skemad før 4 måneder, og mælk har et loft", async ({ page }) => {
+  await page.goto("/");
+  const daily = page.locator("#daily");
+  // Under 4 months: only milk (Mad til små s. 7).
+  await page.locator("#dob").fill(dobMonthsAgo(2));
+  await expect(daily).toContainText("ingen skemad, før barnet er over 4 måneder");
+  await expect(daily).not.toContainText("fedtstof");
+  await expect(daily).not.toContainText("smagsprøver");
+  // ¾ litre is a maximum at 9 months, not a target (Mad til små s. 87).
+  await page.locator("#dob").fill(dobMonthsAgo(7));
+  await expect(daily).toContainText("højst ¾ liter i alt");
+  await page.locator("#dob").fill(dobMonthsAgo(10));
+  await expect(daily).toContainText("højst 7,5 dl");
+  await expect(daily).toContainText("ikke komælk som drikkemælk");
+  await expect(page.locator("#now-list")).toContainText("højst ½ dl om dagen");
+});
