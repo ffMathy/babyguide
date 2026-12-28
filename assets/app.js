@@ -280,23 +280,30 @@ async function search() {
 
 const result = (d, html) => `<div class="res"><h3>${esc(d.title)}</h3><p>${html}</p>${chips(d.sources)}</div>`;
 
-/** Booklet pages about the same thing, below the guide's own answers. */
+/** Booklet pages come first: they are the source itself. */
 function pageResults(ranked) {
   if (!ranked.length) return "";
-  return `<h3 class="pgh">Læs mere i hæfterne</h3>${ranked.slice(0, PAGES.shown).map(([id]) => {
+  return `<h3 class="pgh">Fra hæfterne</h3>${ranked.slice(0, PAGES.shown).map(([id]) => {
     const d = pages.byId.get(id), [ref] = d.sources;
     return `<div class="res pg"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>${d.quote
       ? `<blockquote>“${esc(d.quote)}” <cite>${esc(D.sources.books[ref.book].title.split(" – ")[0])}, s. ${esc(ref.page)}</cite></blockquote>` : ""}${chips(d.sources)}</div>`;
   }).join("")}`;
 }
 
+/** Someone searching in an emergency must not have to scroll: the call for help stands above every result. */
+const urgent = ranked => (ranked[0]?.[0] === "aid:choking"
+  ? '<p class="urgent"><strong>Trækker barnet ikke vejret: ring 112.</strong> <a href="#aid">Se, hvad du skal gøre</a></p>' : "");
+
+/** The booklets' pages, then the guide's own points under a heading of their own. */
+const together = (inBooks, own) => (inBooks.length && own ? `${pageResults(inBooks)}<h3 class="pgh">Fra guiden</h3>${own}` : pageResults(inBooks) + own);
+
 /** Whole answers: a longer point has its best-matching statement marked, never single words. */
 function renderSmart(ranked, inBooks) {
   $("#shint").textContent = "Her er det, der passer bedst til din søgning:";
-  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id, , part]) => {
+  $("#results").innerHTML = urgent(ranked) + together(inBooks, ranked.slice(0, SHOWN).map(([id, , part]) => {
     const d = docById.get(id);
     return result(d, d.parts.map((t, i) => (i === part ? `<mark>${esc(t)}</mark>` : esc(t))).join(" "));
-  }).join("") + pageResults(inBooks);
+  }).join(""));
 }
 
 function renderNone(inBooks) {
@@ -306,11 +313,12 @@ function renderNone(inBooks) {
 
 function renderKeywords(ranked, inBooks, q, more) {
   const terms = new Set(queryTerms(q, D.synonyms).keys());
+  const n = Math.min(inBooks.length, PAGES.shown), pagesFound = n ? `${n} ${n === 1 ? "emne" : "emner"} i hæfterne og ` : "";
   const found = ranked.length
-    ? `${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"} fundet${ranked.length > SHOWN ? ` – viser de ${SHOWN} bedste` : ""}.`
+    ? `${pagesFound}${ranked.length} ${ranked.length === 1 ? "punkt" : "punkter"}${pagesFound && " i guiden"} fundet${ranked.length > SHOWN ? ` – viser de ${SHOWN} bedste` : ""}.`
     : inBooks.length ? "Guiden svarer ikke selv på det, men det gør hæfterne." : `Ingen punkter fundet for "${q}". Prøv et andet ord.`;
   $("#shint").textContent = more ? `${found} Flere og bedre svar er på vej …` : found;
-  $("#results").innerHTML = ranked.slice(0, SHOWN).map(([id]) => result(docById.get(id), highlightWords(docById.get(id).text, terms))).join("") + pageResults(inBooks);
+  $("#results").innerHTML = urgent(ranked) + together(inBooks, ranked.slice(0, SHOWN).map(([id]) => result(docById.get(id), highlightWords(docById.get(id).text, terms))).join(""));
 }
 
 let timer;

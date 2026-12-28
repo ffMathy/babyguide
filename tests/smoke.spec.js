@@ -118,13 +118,13 @@ test("almindelig søgning, når browseren ikke kan køre smart søgning", async 
   await serveModel(page, { broken: true });
   await page.goto("/");
   await page.locator("#q").fill("choking");
-  await expect(page.locator(".res").first()).toContainText("galt i halsen");
+  await expect(page.locator(".res:not(.pg)").first()).toContainText("galt i halsen");
   await expect(page.locator(".res mark").first()).toBeVisible();
   await expect(page.locator("#shint")).toHaveText(/fundet( – viser de 8 bedste)?\.$/);
   // One shared word ("store rovfisk") must not beat a point that matches the whole question.
   await page.locator("#q").fill("hvor store skal stykkerne være");
-  await expect(page.locator(".res").first()).toContainText(/stykke|bidder/);
-  await expect(page.locator(".res").first()).not.toContainText("rovfisk");
+  await expect(page.locator(".res:not(.pg)").first()).toContainText(/stykke|bidder/);
+  await expect(page.locator(".res:not(.pg)").first()).not.toContainText("rovfisk");
   // Filler words are not search terms: "hvor … være" must not decide the ranking.
   await page.locator("#q").fill("hvor være");
   await expect(page.locator("#shint")).toContainText("Ingen punkter");
@@ -213,6 +213,28 @@ test("søgningen viser også hæfternes sider, med et kort citat og kilde", asyn
   await expect(hit.locator(".src")).toHaveAttribute("href", `${MTS}#page=${wanted.page}`);
   await expect(hit.locator(".src")).toHaveAttribute("target", "_blank");
   expect(await page.locator(".res.pg").count()).toBeLessThanOrEqual(PAGES.shown);
+  // The source itself comes first, the guide's own points after it.
+  const kinds = await page.locator(".res").evaluateAll(els => els.map(e => e.classList.contains("pg")));
+  expect(kinds[0]).toBe(true);
+  expect(kinds.lastIndexOf(true), "hæfternes sider står samlet øverst").toBe(kinds.filter(Boolean).length - 1);
+});
+
+test("ved kvælning står 112 og vejen til førstehjælp over alle resultater", async ({ page }) => {
+  for (const opts of [{ broken: true }, { answer: "aid:choking" }]) {
+    await page.unrouteAll();
+    await serveModel(page, opts);
+    await page.goto("/");
+    for (const q of ["choking", "baby kan ikke få vejret"]) {
+      await page.locator("#q").fill(q);
+      await expect(page.locator("#shint")).toHaveText(opts.broken ? /fundet[^…]*$/ : /passer bedst/);
+      await expect(page.locator("#results > :first-child")).toContainText("ring 112");
+      await expect(page.locator(".urgent a")).toHaveAttribute("href", "#aid");
+    }
+    await page.locator(".urgent a").click();
+    await expect(page.locator("#aid")).toBeInViewport();
+    await page.locator("#q").fill("gulerod");
+    if (opts.broken) await expect(page.locator(".urgent")).toHaveCount(0);
+  }
 });
 
 test("søgningen virker stadig, når hæfternes sider ikke kan hentes", async ({ page }) => {

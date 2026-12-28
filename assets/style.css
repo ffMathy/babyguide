@@ -177,6 +177,7 @@ th{font-size:13px;color:var(--soft)}
 .res h3{font-size:15px;color:var(--soft);font-weight:800}
 .res p{margin:4px 0 0}
 .pgh{margin-top:18px}
+.urgent{margin:12px 0 0;padding:12px 14px;border:2px solid currentColor;border-radius:12px;background:var(--card)}
 .res blockquote{margin:6px 0 4px;padding-left:10px;border-left:3px solid var(--line);font-style:italic}
 .res cite{font-style:normal;font-size:13px;color:var(--soft)}
 mark{background:var(--carrot-soft);color:inherit;border-radius:3px;padding:0 2px}

@@ -52,7 +52,7 @@ Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter 
 
 Modellen kører i baggrunden, på grafikchippen hvis der er en, ellers på processoren. Browseren tester først modellen mod en kendt vektor, så en fejl i grafikdriveren ikke giver tilfældige resultater.
 
-**Hæfternes sider** (`data/pages.json`) søges på samme måde, men for sig, og vises under guidens egne svar: en beskrivelse med egne ord, højst ét kort citat pr. trykt side og et link til siden. Hæfternes egen tekst ligger hverken i repoet eller på siden. Sunde børn og Håndbogen er ikke med.
+**Hæfternes sider** (`data/pages.json`) søges på samme måde, men for sig, og vises først, over guidens egne svar: en beskrivelse med egne ord, højst ét kort citat pr. trykt side og et link til siden. Hæfternes egen tekst ligger hverken i repoet eller på siden. Sunde børn og Håndbogen er ikke med.
 
 Mål effekten af en ændring med:
 
