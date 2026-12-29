@@ -11,7 +11,9 @@
     "eval-search": "node scripts/eval-search.mjs",
     "check-data": "node scripts/check-data.mjs",
     "test": "node scripts/check-data.mjs && playwright test --trace off",
-    "eval-pages": "node scripts/eval-pages.mjs"
+    "eval-pages": "node scripts/eval-pages.mjs",
+    "eval-misspelled": "node scripts/eval-misspelled.mjs",
+    "words": "node scripts/build-words.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/figtree": "5.3.1",
