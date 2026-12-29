@@ -85,6 +85,10 @@ for (const [i, p] of pages.entries()) {
   if (quotes.get(at) > max) errors.push(`${where}: mere end ét citat pr. trykt side`);
 }
 
+// Spelling help: the protected words, and the plain rule that the guide's own words are never "corrected".
+const words = JSON.parse(await readFile(new URL("../data/words.json", import.meta.url), "utf8"));
+if (words.length < 1000 || words.some(w => !/^[a-zæøåé]{4,}$/.test(w))) errors.push("words.json ser forkert ud – kør npm run words");
+
 // Embeddings in sync with the texts.
 const emb = JSON.parse(await readFile(new URL("../data/embeddings.json", import.meta.url), "utf8"));
 if (emb.model !== SEMANTIC.model || emb.dtype !== SEMANTIC.dtype) errors.push("embeddings.json er bygget med en anden model – kør npm run embeddings");

@@ -237,6 +237,27 @@ test("ved kvælning står 112 og vejen til førstehjælp over alle resultater", 
   }
 });
 
+test("stavefejl bliver rettet, og rigtigt stavede ord bliver ladt i fred", async ({ page }) => {
+  await serveModel(page, { broken: true });
+  await page.goto("/");
+  const fix = page.locator("#sfix");
+  await page.locator("#q").fill("lasange");
+  await expect(page.locator(".res.pg").first()).toContainText(/lasagne/i);
+  await expect(fix).toHaveText('Vi søgte efter "lasagne".');
+  for (const [typed, meant] of [["vindruger", "vindruer"], ["havregrod", "havregrød"], ["pop corn", "popcorn"]]) {
+    await page.locator("#q").fill(typed);
+    await expect(fix).toHaveText(`Vi søgte efter "${meant}".`);
+  }
+  for (const q of ["gulerod", "baby vil ikke sove", "start i skole", "bade baby", "how to serve bread"]) {
+    await page.locator("#q").fill("lasange");
+    await expect(fix).not.toBeEmpty();
+    await page.locator("#q").fill(q);
+    await expect(fix).toBeEmpty();
+  }
+  await page.locator("#q").fill("");
+  await expect(fix).toBeEmpty();
+});
+
 test("søgningen virker stadig, når hæfternes sider ikke kan hentes", async ({ page }) => {
   await serveModel(page);
   await page.route("**/data/pages.json", r => r.abort());

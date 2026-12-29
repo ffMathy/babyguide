@@ -325,6 +325,91 @@ export function smartRank(q, qv, { chunks, vecs, index, synonyms, ...weights }) 
   }).sort((a, b) => b[1] - a[1]);
 }
 
+/* ---------- misspellings ---------- */
+
+const plainWords = s => s.toLowerCase().normalize("NFC").match(/[a-zæøåéü]+/g) || [];
+/** Without a Danish keyboard: ae, oe and aa stand for æ, ø and å. */
+const danish = w => w.replace(/ae/g, "æ").replace(/oe/g, "ø").replace(/aa/g, "å");
+// Letters that sound alike or are typed for each other count as half a mistake.
+const ALIKE = new Set(["æe", "æa", "åo", "åa", "øo", "øu", "ye", "yi", "yø", "yu", "iy", "ie", "ji", "ck", "cs", "sz", "dt", "bp", "gk", "gj", "vf", "wv", "ée", "kq"].flatMap(p => [p, p[1] + p[0]]));
+
+/** How far apart two words are: a wrong, missing or extra letter costs 1, two swapped 0.75, one that sounds the same 0.5. */
+export function misspelled(a, b, max = 2) {
+  if (Math.abs(a.length - b.length) > max * 2) return Infinity;
+  let before = [], prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let j = 1, c = 0; j <= b.length; j++) prev[j] = c += b[j - 1] === b[j - 2] ? 0.5 : 1;
+  for (let i = 1, last = 0; i <= a.length; i++) {
+    const drop = a[i - 1] === a[i - 2] ? 0.5 : 1, row = [prev[0] + drop];
+    let least = row[0];
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1] ? 0 : ALIKE.has(a[i - 1] + b[j - 1]) ? 0.5 : 1;
+      row[j] = Math.min(prev[j - 1] + same, prev[j] + drop, row[j - 1] + (b[j - 1] === b[j - 2] ? 0.5 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 0.75);
+      least = Math.min(least, row[j]);
+    }
+    if (least > max && last > max) return Infinity; // two rows, because a swap reaches back past one
+    last = least; before = prev; prev = row;
+  }
+  return prev[b.length];
+}
+
+/** Which letters a word has, as bits, so most words can be passed over without comparing them letter by letter. */
+const letters = w => { let m = 0; for (const c of w) m |= 1 << ("abcdefghijklmnopqrstuvwxyzæøå".indexOf(c) + 1); return m; };
+const bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n; };
+
+/** The words the guide and the booklet pages use, for spotting misspelled ones. `real` is data/words.json. */
+export function buildSpelling(texts, real = []) {
+  const count = new Map();
+  for (const w of texts.flatMap(plainWords)) count.set(w, (count.get(w) || 0) + 1);
+  const stems = new Set([...count.keys()].map(stem));
+  return { count, stems, real: new Set(real), targets: [...count].filter(([w]) => w.length >= 4).map(([w, n]) => ({ w, n, letters: letters(w) })) };
+}
+
+const allowed = length => (length < 5 ? 0.75 : length < 6 ? 1 : length < 9 ? 1.5 : 2);
+
+// Too short for the general rule, but common enough to know by heart.
+const SHORT = { lax: "laks", jus: "juice" };
+
+/** The word probably meant, or the word itself when it is spelled right or nothing is close enough. */
+export function respell(word, { count, stems, real, targets }) {
+  const known = w => count.has(w) || real.has(w) || (w.length > 4 && stems.has(stem(w)));
+  if (Object.hasOwn(SHORT, word)) return SHORT[word];
+  if (word.length < 4 || known(word)) return word;
+  const w = danish(word);
+  if (known(w)) return w;
+  // Two words written together (kartoffelbåd) are fine when both parts are known.
+  for (let i = 3; i <= w.length - 3; i++) {
+    const [a, b] = [w.slice(0, i), w.slice(i)];
+    if (count.has(b) && (count.has(a) || (/[se]$/.test(a) && count.has(a.slice(0, -1)) && a.length > 3))) return word;
+  }
+  let best = word, least = Infinity;
+  // "ae" can be æ, or just two swapped letters (knael → kanel), so both spellings get a try.
+  for (const w of new Set([danish(word), word])) {
+    const mine = letters(w), max = allowed(w.length);
+    for (const { w: t, n, letters: theirs } of targets) {
+      // Half a mistake is one letter for another, so it changes two of the letters at most.
+      if (Math.abs(t.length - w.length) > max * 2 || bits(mine ^ theirs) > max * 4) continue;
+      // People rarely get the first letter wrong; among equals the most used word wins.
+      const x = misspelled(w, t, Math.min(max, least + 0.05)) + (t[0] === w[0] ? 0 : 0.5) - Math.min(n, 50) / 1000;
+      if (x <= max && x < least) { least = x; best = t; }
+    }
+  }
+  return best;
+}
+/** The query as it was probably meant: misspelled words put right, and compounds written apart joined (pop corn). "Små børn" is right as it is. */
+export function respellQuery(q, spelling) {
+  const fixed = q.normalize("NFC").replace(/[a-zæøåéü]+/gi, w => {
+    const right = respell(w.toLowerCase(), spelling);
+    return right === w.toLowerCase() ? w : right;
+  });
+  return fixed.replace(/([a-zæøåéü]{3,}) (?=([a-zæøåéü]{3,}))/gi, (pair, a, b) => (a.toLowerCase() !== "små" && spelling.count.has((a + b).toLowerCase()) ? a : pair));
+}
+/** Every text whose words count as known, the same in the browser and in scripts/. */
+export const spellingTexts = (docs, pageDocs, { topics, offtopic, synonyms }) => [
+  ...[...docs, ...pageDocs].flatMap(d => [d.title, d.text, d.quote || "", ...d.questions]),
+  ...topics.map(t => t.title), ...offtopic, ...Object.entries(synonyms).flat(),
+];
+
 /** Keyword hits good enough to show as booklet pages: a page matching one word out of many is noise next to the guide. */
 export function pageKeywords(index, q, synonyms) {
   const full = fullMatch(index, q);

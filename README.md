@@ -52,6 +52,18 @@ Udsagn og punkter får emnets titel med som overskrift. Et punkt rangeres efter 
 
 Modellen kører i baggrunden, på grafikchippen hvis der er en, ellers på processoren. Browseren tester først modellen mod en kendt vektor, så en fejl i grafikdriveren ikke giver tilfældige resultater.
 
+**Stavefejl** rettes, før der søges (`lasange` → `lasagne`, `pop corn` → `popcorn`), og siden viser, hvad den søgte efter. Et ukendt ord bliver kun til et af guidens egne ord, når det ligner nok. `data/words.json` er rigtige ord, som ellers ville blive rettet forkert (`skole` → `skåle`). Byg den igen, hvis der kommer mange nye ord i `data/`:
+
+```bash
+npm pack dictionary-da dictionary-en
+```
+
+Pak dem ud, lav en ordliste af hver med `npx hunspell-reader words -o da.txt index.dic`, og kør:
+
+```bash
+npm run words -- da.txt en.txt
+```
+
 **Hæfternes sider** (`data/pages.json`) søges på samme måde, men for sig, og vises først, over guidens egne svar: en beskrivelse med egne ord, højst ét kort citat pr. trykt side og et link til siden. Hæfternes egen tekst ligger hverken i repoet eller på siden. Sunde børn og Håndbogen er ikke med.
 
 Mål effekten af en ændring med:
@@ -62,6 +74,10 @@ npm run eval-search
 
 ```bash
 npm run eval-pages
+```
+
+```bash
+npm run eval-misspelled
 ```
 
 ## Ret en fejl
@@ -129,5 +145,6 @@ Siden udgives på GitHub Pages med `.github/workflows/pages.yml` ved hvert push 
 - **Kildekoden** er under MIT-licens.
 - **Sammendragene** i `data/` er skrevet med egne ord og må genbruges under samme licens, så længe der henvises til kilderne.
 - **Hæfterne** tilhører deres udgivere. De ligger ikke i dette repo; siden linker kun til dem.
+- **Ordlisten** `data/words.json` er et udtræk af [Stavekontrolden](http://www.stavekontrolden.dk) (© Foreningen for frit tilgængelige sprogværktøjer) og er under Mozilla Public License 1.1, samt af SCOWL's engelske ordliste (© Kevin Atkinson).
 - **Skrifttyperne** Fraunces og Figtree er under SIL Open Font License (`assets/fonts/`).
 - **Sprogmodellen** EmbeddingGemma 300M til smart søgning er under [Gemma Terms of Use](https://ai.google.dev/gemma/terms) og hentes direkte fra Hugging Face.

@@ -1,0 +1,1604 @@
+{
+ "misspelled": [
+  {
+   "q": "hvilke grøntsgaer er gode til den første mos",
+   "meant": "hvilke grøntsager er gode til den første mos",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:11",
+    "mts:42",
+    "mtb:8–9"
+   ]
+  },
+  {
+   "q": "skal vandet koges til modermælkserstatnig",
+   "meant": "skal vandet koges til modermælkserstatning",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:19",
+    "mts:89"
+   ]
+  },
+  {
+   "q": "pålgæ til baby 8 mdr",
+   "meant": "pålæg til baby 8 mdr",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:22",
+    "mtb:10–11",
+    "mtb:12–13"
+   ]
+  },
+  {
+   "q": "frokots ideer 10 måneder",
+   "meant": "frokost ideer 10 måneder",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:28",
+    "mtb:16–17"
+   ]
+  },
+  {
+   "q": "hvornår må man få popkron",
+   "meant": "hvornår må man få popkorn",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:29",
+    "mtb:16–17",
+    "mtb:20–21"
+   ]
+  },
+  {
+   "q": "må små børn få lommekisk",
+   "meant": "må små børn få lommekiks",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:34",
+    "mts:97"
+   ]
+  },
+  {
+   "q": "opskrift på første grød med majsmmel",
+   "meant": "opskrift på første grød med majsmel",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:37",
+    "mtb:30–31"
+   ]
+  },
+  {
+   "q": "øllebørd af rugbrødsrester",
+   "meant": "øllebrød af rugbrødsrester",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:39"
+   ]
+  },
+  {
+   "q": "pastinka og persilerod mos",
+   "meant": "pastinak og persillerod mos",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:42",
+    "mts:43",
+    "mts:78"
+   ]
+  },
+  {
+   "q": "frugtsalat med kiwwi og mleon",
+   "meant": "frugtsalat med kiwi og melon",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:46"
+   ]
+  },
+  {
+   "q": "fiskefrikadelelr opskrift",
+   "meant": "fiskefrikadeler opskrift",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:52"
+   ]
+  },
+  {
+   "q": "nem aftensmda med æg",
+   "meant": "nem aftensmad med æg",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:59"
+   ]
+  },
+  {
+   "q": "totrilla med hakket oksekød og sasla",
+   "meant": "tortilla med hakket oksekød og salsa",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:66",
+    "mts:67"
+   ]
+  },
+  {
+   "q": "hvordan koger man majskobler",
+   "meant": "hvordan koger man majskolber",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:79"
+   ]
+  },
+  {
+   "q": "carrto bread rolls recipe",
+   "meant": "carrot bread rolls recipe",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:86"
+   ]
+  },
+  {
+   "q": "er plantemlæk ok i stedet for komælk",
+   "meant": "er plantemælk ok i stedet for komælk",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:90",
+    "mtb:28–29",
+    "mtb:30–31",
+    "mtb:32–33"
+   ]
+  },
+  {
+   "q": "er hindbræ fra frost farlige",
+   "meant": "er hindbær fra frost farlige",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:45",
+    "mts:100",
+    "mtb:8–9",
+    "mtb:12–13",
+    "mtb:16–17"
+   ]
+  },
+  {
+   "q": "why no hoeny for babies",
+   "meant": "why no honey for babies",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:102",
+    "mtb:8–9",
+    "mtb:12–13",
+    "mtb:16–17"
+   ]
+  },
+  {
+   "q": "spniat nitrat baby",
+   "meant": "spinat nitrat baby",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:11",
+    "mts:29",
+    "mts:105",
+    "mtb:8–9",
+    "mtb:12–13",
+    "mtb:16–17"
+   ]
+  },
+  {
+   "q": "arsne i ris",
+   "meant": "arsen i ris",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:10",
+    "mts:29",
+    "mts:95",
+    "mts:107",
+    "mtb:16–17",
+    "mtb:20–21"
+   ]
+  },
+  {
+   "q": "kræsne 3-årig vil ikke smgae noget nyt",
+   "meant": "kræsen 3-årig vil ikke smage noget nyt",
+   "kind": "typo",
+   "set": "pages",
+   "want": [
+    "mts:32",
+    "mtb:24–25",
+    "mtb:26–27"
+   ]
+  },
+  {
+   "q": "hvor meget modermælkserstatinng til 7 mdr gammel",
+   "meant": "hvor meget modermælkserstatning til 7 mdr gammel",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "daily:Mælk:1"
+   ]
+  },
+  {
+   "q": "hvornaar maa baby faa yoghrut",
+   "meant": "hvornaar maa baby faa yoghurt",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:yoghurt"
+   ]
+  },
+  {
+   "q": "hyteost ok til 1 årig?",
+   "meant": "hytteost ok til 1 årig?",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:protein-maelk"
+   ]
+  },
+  {
+   "q": "madpaln 8 mdr",
+   "meant": "madplan 8 mdr",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "phase:p8:day",
+    "daily:Måltider:3"
+   ]
+  },
+  {
+   "q": "hvornår må de få rugbrøf",
+   "meant": "hvornår må de få rugbrød",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:brod",
+    "skill:bite",
+    "phase:p8:can0",
+    "phase:p8:day",
+    "phase:p7:day"
+   ]
+  },
+  {
+   "q": "vi spiser ikke kød, mangler baby så jenr",
+   "meant": "vi spiser ikke kød, mangler baby så jern",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "dis:jern-vegetar"
+   ]
+  },
+  {
+   "q": "frikadeler fra pandne til 7 mdr",
+   "meant": "frikadeller fra panden til 7 mdr",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:stegt",
+    "rule:kanter"
+   ]
+  },
+  {
+   "q": "forebygge æggealelrgi",
+   "meant": "forebygge æggeallergi",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "dis:aeg",
+    "rule:aeg"
+   ]
+  },
+  {
+   "q": "hvorfor må babyer ikke få honnign",
+   "meant": "hvorfor må babyer ikke få honing",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:honning"
+   ]
+  },
+  {
+   "q": "er spinta farligt for babyer",
+   "meant": "er spinat farligt for babyer",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:nitrat",
+    "avoid:nitrat"
+   ]
+  },
+  {
+   "q": "popkrn til 2 årig",
+   "meant": "popkorn til 2 årig",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:haarde",
+    "rule:haarde"
+   ]
+  },
+  {
+   "q": "baby led waening hvornår kan man begynde",
+   "meant": "baby led weaning hvornår kan man begynde",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:fingre",
+    "skill:palm",
+    "phase:p6:can2",
+    "rule:grontsager-stykker"
+   ]
+  },
+  {
+   "q": "hinbær fra fryseren i grøden",
+   "meant": "hindbær fra fryseren i grøden",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:frosne-baer"
+   ]
+  },
+  {
+   "q": "knael på grøden til 1 årig",
+   "meant": "kanel på grøden til 1 årig",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:kanel",
+    "dis:kanel"
+   ]
+  },
+  {
+   "q": "hvor mange rosnier er for mange",
+   "meant": "hvor mange rosiner er for mange",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:rosiner"
+   ]
+  },
+  {
+   "q": "må jeg give komlæk i flasken",
+   "meant": "må jeg give komælk i flasken",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:komaelk",
+    "rule:komaelk-mad"
+   ]
+  },
+  {
+   "q": "førstehjlæp kvælnign baby",
+   "meant": "førstehjælp kvælning baby",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "aid:choking"
+   ]
+  },
+  {
+   "q": "hvornår må børn få hele nøddre",
+   "meant": "hvornår må børn få hele nødder",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:haarde"
+   ]
+  },
+  {
+   "q": "skal man skrælle tomatre til baby",
+   "meant": "skal man skrælle tomater til baby",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:blode-raa"
+   ]
+  },
+  {
+   "q": "må min baby få bannan",
+   "meant": "må min baby få banan",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:baer-frugt",
+    "rule:bidder",
+    "rule:al-frugt"
+   ]
+  },
+  {
+   "q": "røbdeder til baby",
+   "meant": "rødbeder til baby",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:nitrat",
+    "rule:nitrat"
+   ]
+  },
+  {
+   "q": "hvornår må baby få levepostej",
+   "meant": "hvornår må baby få leverpostej",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:brod",
+    "phase:p8:day",
+    "phase:p9:day"
+   ]
+  },
+  {
+   "q": "hyttoest til baby",
+   "meant": "hytteost til baby",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:protein-maelk"
+   ]
+  },
+  {
+   "q": "skal baby have jerndråebr",
+   "meant": "skal baby have jerndråber",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "dis:jern-vegetar"
+   ]
+  },
+  {
+   "q": "må baby få frikaedller",
+   "meant": "må baby få frikadeller",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:stegt",
+    "rule:kanter",
+    "rule:kod-aerter"
+   ]
+  },
+  {
+   "q": "makrle og tun på dåse",
+   "meant": "makrel og tun på dåse",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:daasetun",
+    "dis:rovfisk"
+   ]
+  },
+  {
+   "q": "må baby få kamilelte",
+   "meant": "må baby få kamillete",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "avoid:te"
+   ]
+  },
+  {
+   "q": "hvordan laver man grøntsagmsos",
+   "meant": "hvordan laver man grøntsagsmos",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:mos"
+   ]
+  },
+  {
+   "q": "må baby få lasange",
+   "meant": "må baby få lasagne",
+   "kind": "typo",
+   "set": "guide",
+   "want": [
+    "rule:familiens-mad",
+    "phase:p9:can0",
+    "phase:p12:can0",
+    "phase:p12:day"
+   ]
+  },
+  {
+   "q": "tejn på at baby er klar til skemaad",
+   "meant": "tegn på at baby er klar til skemad",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:8",
+    "mtb:6–7"
+   ]
+  },
+  {
+   "q": "smørr i babygrøj",
+   "meant": "smør i babygrød",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:12",
+    "mts:96",
+    "mts:99",
+    "mts:100",
+    "mtb:8–9",
+    "mtb:10–11"
+   ]
+  },
+  {
+   "q": "min datter får opkastfornemelser når hun får grøð",
+   "meant": "min datter får opkastfornemmelser når hun får grød",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:15"
+   ]
+  },
+  {
+   "q": "hvor længe kan blanet flaske stå i køleskabbet",
+   "meant": "hvor længe kan blandet flaske stå i køleskabet",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:19"
+   ]
+  },
+  {
+   "q": "lax til baby 7 måneder",
+   "meant": "laks til baby 7 måneder",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:21",
+    "mtb:12–13"
+   ]
+  },
+  {
+   "q": "hvad gør jeg hvis baby er ved at blive kvalgt i mad",
+   "meant": "hvad gør jeg hvis baby er ved at blive kvalt i mad",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:23"
+   ]
+  },
+  {
+   "q": "jogurt til baby hvornår",
+   "meant": "yoghurt til baby hvornår",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:25",
+    "mts:27",
+    "mts:87",
+    "mts:89",
+    "mts:93",
+    "mts:106",
+    "mtb:16–17",
+    "mtb:30–31"
+   ]
+  },
+  {
+   "q": "hvornår må børn få tunn på dose",
+   "meant": "hvornår må børn få tun på dåse",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:29",
+    "mts:94",
+    "mts:100",
+    "mtb:12–13",
+    "mtb:16–17",
+    "mtb:20–21"
+   ]
+  },
+  {
+   "q": "hvornår kan børn selv spise med ske og gafel",
+   "meant": "hvornår kan børn selv spise med ske og gaffel",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:30",
+    "mts:31",
+    "mtb:18–19"
+   ]
+  },
+  {
+   "q": "mapakke til vugestuen",
+   "meant": "madpakke til vuggestuen",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:33",
+    "mts:85",
+    "mtb:22–23"
+   ]
+  },
+  {
+   "q": "grød med hirsse og rumel",
+   "meant": "grød med hirse og rugmel",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:40"
+   ]
+  },
+  {
+   "q": "æbelmos til baby",
+   "meant": "æblemos til baby",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:44"
+   ]
+  },
+  {
+   "q": "tomatsupe kikerter",
+   "meant": "tomatsuppe kikærter",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:48"
+   ]
+  },
+  {
+   "q": "laks i ovn med ris og manggo",
+   "meant": "laks i ovn med ris og mango",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:54",
+    "mts:55"
+   ]
+  },
+  {
+   "q": "pasta med kødsovse",
+   "meant": "pasta med kødsovs",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:62"
+   ]
+  },
+  {
+   "q": "kylinglår i ovn med kartofler",
+   "meant": "kyllingelår i ovn med kartofler",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:68"
+   ]
+  },
+  {
+   "q": "hjemmelavet hummus",
+   "meant": "hjemmelavet humus",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:83"
+   ]
+  },
+  {
+   "q": "jus i suteflasken",
+   "meant": "juice i sutteflasken",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:90"
+   ]
+  },
+  {
+   "q": "ekstra jærn til premartur baby",
+   "meant": "ekstra jern til præmatur baby",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:9",
+    "mts:23",
+    "mts:100",
+    "mts:103",
+    "mts:104",
+    "mtb:8–9"
+   ]
+  },
+  {
+   "q": "giftige hylebær",
+   "meant": "giftige hyldebær",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:102"
+   ]
+  },
+  {
+   "q": "undgå bakterrier i køkkenet når jeg laver babymad",
+   "meant": "undgå bakterier i køkkenet når jeg laver babymad",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:105"
+   ]
+  },
+  {
+   "q": "kan min baby leve vegansgk",
+   "meant": "kan min baby leve vegansk",
+   "kind": "ear",
+   "set": "pages",
+   "want": [
+    "mts:108",
+    "mtb:32–33"
+   ]
+  },
+  {
+   "q": "må hun få æblemoss i stedet for aftensmad",
+   "meant": "må hun få æblemos i stedet for aftensmad",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:frugtmos"
+   ]
+  },
+  {
+   "q": "skal der olje i købegrød på glas",
+   "meant": "skal der olie i købegrød på glas",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "daily:Fedtstof:0"
+   ]
+  },
+  {
+   "q": "tøstig i varmen 3 måneder gammel",
+   "meant": "tørstig i varmen 3 måneder gammel",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "daily:Drikke:0",
+    "daily:Mælk:0"
+   ]
+  },
+  {
+   "q": "hvornår skal vi stoppe med sudeflasken",
+   "meant": "hvornår skal vi stoppe med sutteflasken",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:flaske-ned"
+   ]
+  },
+  {
+   "q": "må min søn på 10 mdr spise skyrr",
+   "meant": "må min søn på 10 mdr spise skyr",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:protein-maelk",
+    "rule:hoj-protein"
+   ]
+  },
+  {
+   "q": "morenmad til 11 mdr gammel",
+   "meant": "morgenmad til 11 mdr gammel",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "phase:p9:day",
+    "rule:yoghurt"
+   ]
+  },
+  {
+   "q": "brød med solsikekærner",
+   "meant": "brød med solsikkekerner",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:kerner",
+    "rule:brod"
+   ]
+  },
+  {
+   "q": "klumber i maden hvornår",
+   "meant": "klumper i maden hvornår",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:grovere-mos",
+    "phase:p6:can0"
+   ]
+  },
+  {
+   "q": "opdrage barn som vegarner",
+   "meant": "opdrage barn som veganer",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "dis:vegansk"
+   ]
+  },
+  {
+   "q": "hvilke fisk er der kviksøl i",
+   "meant": "hvilke fisk er der kviksølv i",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:rovfisk",
+    "dis:rovfisk"
+   ]
+  },
+  {
+   "q": "må han få blødkokt ægg",
+   "meant": "må han få blødkogt æg",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:raa-aeg",
+    "rule:aeg"
+   ]
+  },
+  {
+   "q": "far har alergi hvilken mme skal vi bruge",
+   "meant": "far har allergi hvilken mme skal vi bruge",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "dis:allergi-mme"
+   ]
+  },
+  {
+   "q": "kom til at give 8 mdr gammel honingkage er det farlit",
+   "meant": "kom til at give 8 mdr gammel honningkage er det farligt",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:honning"
+   ]
+  },
+  {
+   "q": "hvornår må børn få nøder",
+   "meant": "hvornår må børn få nødder",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:haarde",
+    "rule:haarde"
+   ]
+  },
+  {
+   "q": "kan hun få aguk nu hun er 6 mdr",
+   "meant": "kan hun få agurk nu hun er 6 mdr",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:blode-raa"
+   ]
+  },
+  {
+   "q": "hvornår kan de spise selv med bestikk",
+   "meant": "hvornår kan de spise selv med bestik",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:ske-gaffel",
+    "phase:p12:can1",
+    "skill:spoonself",
+    "phase:p9:can1"
+   ]
+  },
+  {
+   "q": "må baby på 5 mdr få kyling eller ost",
+   "meant": "må baby på 5 mdr få kylling eller ost",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:protein-tidligt",
+    "rule:kod-fisk",
+    "rule:ost"
+   ]
+  },
+  {
+   "q": "hvornår kan de tyge ordenligt uden tænder",
+   "meant": "hvornår kan de tygge ordentligt uden tænder",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "skill:chew",
+    "skill:chewwell",
+    "phase:p8:can0",
+    "phase:p8:can2",
+    "phase:p6:can0",
+    "phase:p9:can0"
+   ]
+  },
+  {
+   "q": "smutiposer fra supermarkedet er de sunde",
+   "meant": "smoothieposer fra supermarkedet er de sunde",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:sodt"
+   ]
+  },
+  {
+   "q": "kamilete mod ondt i maven",
+   "meant": "kamillete mod ondt i maven",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:te"
+   ]
+  },
+  {
+   "q": "hvornår skifter man til letmælg",
+   "meant": "hvornår skifter man til letmælk",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:letmaelk",
+    "daily:Mælk:3"
+   ]
+  },
+  {
+   "q": "hun gider ikke brokoli",
+   "meant": "hun gider ikke broccoli",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "rule:igen"
+   ]
+  },
+  {
+   "q": "min søn gylber og får kvalmelyde af klumper",
+   "meant": "min søn gylper og får kvalmelyde af klumper",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "aid:choking"
+   ]
+  },
+  {
+   "q": "skal vindruger skæres over",
+   "meant": "skal vindruer skæres over",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:vindruer"
+   ]
+  },
+  {
+   "q": "må baby få rå gullerod",
+   "meant": "må baby få rå gulerod",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:haarde",
+    "rule:haarde",
+    "rule:raa-grontsager"
+   ]
+  },
+  {
+   "q": "blåbæger fra fryseren",
+   "meant": "blåbær fra fryseren",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:frosne-baer"
+   ]
+  },
+  {
+   "q": "hvorfor må baby ikke få håning",
+   "meant": "hvorfor må baby ikke få honning",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:honning"
+   ]
+  },
+  {
+   "q": "kryderiger til baby",
+   "meant": "krydderier til baby",
+   "kind": "ear",
+   "set": "guide",
+   "want": [
+    "avoid:kanel",
+    "dis:kanel",
+    "avoid:salt"
+   ]
+  },
+  {
+   "q": "Hvilket tidspunkt på dagen skal vi prøve med grod?",
+   "meant": "Hvilket tidspunkt på dagen skal vi prøve med grød?",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:10",
+    "mtb:6–7"
+   ]
+  },
+  {
+   "q": "hvor tyk skal groeden være i starten",
+   "meant": "hvor tyk skal grøden være i starten",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:13",
+    "mtb:8–9"
+   ]
+  },
+  {
+   "q": "pincet greb",
+   "meant": "pincetgreb",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:18",
+    "mtb:10–11",
+    "mtb:14–15"
+   ]
+  },
+  {
+   "q": "må baby få blød kogt æg",
+   "meant": "må baby få blødkogt æg",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:22",
+    "mtb:8–9",
+    "mtb:12–13"
+   ]
+  },
+  {
+   "q": "vindruer kvaelning",
+   "meant": "vindruer kvælning",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:29",
+    "mts:94",
+    "mtb:16–17",
+    "mtb:20–21"
+   ]
+  },
+  {
+   "q": "opvarme baby mad i mikro ovn",
+   "meant": "opvarme babymad i mikroovn",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:36",
+    "mts:105"
+   ]
+  },
+  {
+   "q": "havre grød til baby opskrift",
+   "meant": "havregrød til baby opskrift",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:38"
+   ]
+  },
+  {
+   "q": "min kartoffel mos bliver sej og klistret",
+   "meant": "min kartoffelmos bliver sej og klistret",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:41"
+   ]
+  },
+  {
+   "q": "kan man fryse frugt mos",
+   "meant": "kan man fryse frugtmos",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:45",
+    "mts:100"
+   ]
+  },
+  {
+   "q": "suppe med kokos mælk og skinke kød",
+   "meant": "suppe med kokosmælk og skinkekød",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:50"
+   ]
+  },
+  {
+   "q": "torks bagt i papir",
+   "meant": "torsk bagt i papir",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:56"
+   ]
+  },
+  {
+   "q": "boller i kary børnevenlig",
+   "meant": "boller i karry børnevenlig",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:64",
+    "mts:65"
+   ]
+  },
+  {
+   "q": "lasagnge hjemme lavet",
+   "meant": "lasange hjemmelavet",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:76",
+    "mts:77"
+   ]
+  },
+  {
+   "q": "avokado smøre pålæg",
+   "meant": "avocado smørepålæg",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:81"
+   ]
+  },
+  {
+   "q": "er babymad på glas og klemme poser sundt nok",
+   "meant": "er babymad på glas og klemmeposer sundt nok",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:91",
+    "mtb:10–11",
+    "mtb:12–13"
+   ]
+  },
+  {
+   "q": "astma og høfeber i familien, får baby så også alergi?",
+   "meant": "astma og høfeber i familien, får baby så også allergi?",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:98",
+    "mtb:28–29"
+   ]
+  },
+  {
+   "q": "persile og purlog på maden til små børn",
+   "meant": "persille og purløg på maden til små børn",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:48",
+    "mts:101",
+    "mts:102",
+    "mtb:12–13",
+    "mtb:16–17"
+   ]
+  },
+  {
+   "q": "kanel sukker på risengrod farligt?",
+   "meant": "kanelsukker på risengrød farligt?",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:103",
+    "mtb:12–13",
+    "mtb:16–17",
+    "mtb:20–21"
+   ]
+  },
+  {
+   "q": "vegetar barn jern og protien",
+   "meant": "vegetarbarn jern og protein",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:21",
+    "mts:93",
+    "mts:103",
+    "mts:108",
+    "mtb:32–33"
+   ]
+  },
+  {
+   "q": "coliaki symptomer barn gluten fri mad",
+   "meant": "cøliaki symptomer barn glutenfri mad",
+   "kind": "plain",
+   "set": "pages",
+   "want": [
+    "mts:101",
+    "mtb:28–29"
+   ]
+  },
+  {
+   "q": "han spytter brocoli ud hver gang, skal jeg give op",
+   "meant": "han spytter broccoli ud hver gang, skal jeg give op",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:igen"
+   ]
+  },
+  {
+   "q": "kan man give almindelig maelk fra køleskabet til en på 8 mdr",
+   "meant": "kan man give almindelig mælk fra køleskabet til en på 8 mdr",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:komaelk",
+    "rule:komaelk-mad"
+   ]
+  },
+  {
+   "q": "pastinnak og gulerodder til baby hvordan serverer man det",
+   "meant": "pastinak og gulerødder til baby hvordan serverer man det",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:rodfrugter",
+    "rule:grontsager-stykker",
+    "rule:bidder",
+    "rule:mos"
+   ]
+  },
+  {
+   "q": "hvad kan man smøre på broedet til en lille en",
+   "meant": "hvad kan man smøre på brødet til en lille en",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "phase:p8:day",
+    "phase:p7:day",
+    "rule:brod",
+    "rule:ost"
+   ]
+  },
+  {
+   "q": "plante baseret kost til 1 årig farligt?",
+   "meant": "plantebaseret kost til 1 årig farligt?",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "dis:vegansk"
+   ]
+  },
+  {
+   "q": "sprød skorpe på kylingen, må han spise den",
+   "meant": "sprød skorpe på kyllingen, må han spise den",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:kanter",
+    "avoid:stegt"
+   ]
+  },
+  {
+   "q": "må min 2 årige få tun sandwhich",
+   "meant": "må min 2 årige få tunsandwich",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:daasetun",
+    "dis:rovfisk"
+   ]
+  },
+  {
+   "q": "hjemmelavet mayonaise eller kage dej med æg i",
+   "meant": "hjemmelavet mayonnaise eller kagedej med æg i",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:raa-aeg"
+   ]
+  },
+  {
+   "q": "hydroliseret erstatning hvor længe",
+   "meant": "hydrolyseret erstatning hvor længe",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "dis:allergi-mme"
+   ]
+  },
+  {
+   "q": "må man salte kartoflene når baby spiser med",
+   "meant": "må man salte kartoflerne når baby spiser med",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:salt"
+   ]
+  },
+  {
+   "q": "gulerodd at gnaske i, hvornår er det sikkert",
+   "meant": "gulerod at gnaske i, hvornår er det sikkert",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:haarde",
+    "avoid:haarde",
+    "rule:raa-grontsager"
+   ]
+  },
+  {
+   "q": "kan man give en hel kogt kartofel i hånden",
+   "meant": "kan man give en hel kogt kartoffel i hånden",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:hele-kartofler",
+    "dis:hele-groentsager"
+   ]
+  },
+  {
+   "q": "er ris grod giftigt",
+   "meant": "er risgrød giftigt",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:ris"
+   ]
+  },
+  {
+   "q": "spagetti til baby",
+   "meant": "spagetti til baby",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:ris-pasta"
+   ]
+  },
+  {
+   "q": "jordbaer og bannan må de få det rå",
+   "meant": "jordbær og banan må de få det rå",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:baer-frugt",
+    "rule:al-frugt",
+    "rule:bidder"
+   ]
+  },
+  {
+   "q": "gylper op og laver braeklyde når han får klumper, er det farligt",
+   "meant": "gylper op og laver bræklyde når han får klumper, er det farligt",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "aid:choking"
+   ]
+  },
+  {
+   "q": "hvornår må baby få havregrod",
+   "meant": "hvornår må baby få havregrød",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:tykkere-grod"
+   ]
+  },
+  {
+   "q": "hvor meget modermælks erstatning om dagen",
+   "meant": "hvor meget modermælkserstatning om dagen",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "daily:Mælk:0",
+    "daily:Mælk:1",
+    "daily:Mælk:2"
+   ]
+  },
+  {
+   "q": "må min etårige få mini mælk",
+   "meant": "må min etårige få minimælk",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:skummet",
+    "rule:letmaelk",
+    "daily:Mælk:3",
+    "daily:Mælk:4"
+   ]
+  },
+  {
+   "q": "hvornår må børn få pop corn",
+   "meant": "hvornår må børn få popcorn",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:haarde"
+   ]
+  },
+  {
+   "q": "hvornår kan hun gnave en gulerodd",
+   "meant": "hvornår kan hun gnave en gulerod",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:haarde",
+    "avoid:haarde"
+   ]
+  },
+  {
+   "q": "må baby få avokado",
+   "meant": "må baby få avocado",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:blode-raa"
+   ]
+  },
+  {
+   "q": "må baby få jordbar",
+   "meant": "må baby få jordbær",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:baer-frugt",
+    "rule:al-frugt"
+   ]
+  },
+  {
+   "q": "må baby få spinnat",
+   "meant": "må baby få spinat",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:nitrat",
+    "rule:nitrat"
+   ]
+  },
+  {
+   "q": "er smothies på pose okay",
+   "meant": "er smoothies på pose okay",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:sodt"
+   ]
+  },
+  {
+   "q": "må baby få risen grød",
+   "meant": "må baby få risengrød",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:ris",
+    "dis:kanel"
+   ]
+  },
+  {
+   "q": "rug brod med kerner",
+   "meant": "rugbrød med kerner",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:kerner",
+    "rule:brod"
+   ]
+  },
+  {
+   "q": "hvilken yougurt er bedst til baby",
+   "meant": "hvilken yoghurt er bedst til baby",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "rule:yoghurt",
+    "avoid:protein-maelk"
+   ]
+  },
+  {
+   "q": "må baby få rør æg",
+   "meant": "må baby få røræg",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "avoid:raa-aeg",
+    "rule:aeg",
+    "dis:aeg"
+   ]
+  },
+  {
+   "q": "vi har mælke alergi i familien",
+   "meant": "vi har mælkeallergi i familien",
+   "kind": "plain",
+   "set": "guide",
+   "want": [
+    "dis:allergi-mme"
+   ]
+  }
+ ],
+ "correct": [
+  "baby vil ikke sove",
+  "hvor længe skal baby sove",
+  "bade baby hver dag",
+  "hvor tit skal baby bade",
+  "baby hoste om natten",
+  "tør hoste hos baby",
+  "baby skåler med koppen",
+  "tarm virus baby",
+  "rejse med baby i fly",
+  "rejse til Spanien med baby",
+  "pas til baby",
+  "baby med feber",
+  "feber efter vaccine",
+  "baby ligger på maven",
+  "rulle fra mave til ryg",
+  "baby løfter hovedet",
+  "hvornår kan baby kravle",
+  "sut eller tommelfinger",
+  "baby taber sutten om natten",
+  "baby bider i alt",
+  "ondt i øret",
+  "røde kinder og tænder",
+  "rød numse",
+  "ble skift om natten",
+  "hue til nyfødt",
+  "uld body til vinter",
+  "luffer til baby",
+  "sko til baby der går",
+  "vaske babytøj første gang",
+  "start i vuggestue",
+  "baby græder i dagpleje",
+  "mor tilbage på job",
+  "barsel til far",
+  "baby i bil lang tur",
+  "autostol i fly",
+  "baby bange for vand",
+  "sang til baby",
+  "bog om søvn",
+  "hår falder af baby",
+  "baby sover med åben mund",
+  "baby kold om natten",
+  "lus hos små børn",
+  "må baby få blæksprutte",
+  "quinoa til baby",
+  "tahin til baby",
+  "hummus med tahin",
+  "bulgur eller couscous",
+  "må baby få rejer",
+  "hummer til baby",
+  "østers gravid",
+  "muslinger til børn",
+  "tang til baby",
+  "miso suppe til børn",
+  "tofu til baby",
+  "tempeh til baby",
+  "seitan til børn",
+  "okra til baby",
+  "kål og kørvel",
+  "pak choi til baby",
+  "rabarber til baby",
+  "kvæde mos",
+  "mispel frugt",
+  "litchi til børn",
+  "papaya til baby",
+  "granatæble til baby",
+  "figen til baby",
+  "dild i babymad",
+  "karse på brød",
+  "løvstikke i suppe",
+  "hirse grød",
+  "teff grød",
+  "boghvede pandekager",
+  "amarant til baby",
+  "polenta til baby",
+  "gnocchi til baby",
+  "halloumi til baby",
+  "feta salt baby",
+  "ricotta til baby",
+  "skyr til baby",
+  "kefir til baby"
+ ]
+}

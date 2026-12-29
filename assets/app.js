@@ -2,7 +2,7 @@
 import {
   DATA_FILES, pdfUrl, refLabel, mdr, ageOf, ageText, classify, rangeFor, buildDocs,
   buildChunks, SEMANTIC, unpackVec, hash, stem, buildIndex, queryTerms, bm25, rankScores, relevant, smartRank,
-  PAGES, buildPageDocs, buildPageChunks, pageKeywords,
+  PAGES, buildPageDocs, buildPageChunks, pageKeywords, buildSpelling, respellQuery, spellingTexts,
 } from "./core.js";
 
 const $ = s => document.querySelector(s);
@@ -233,7 +233,7 @@ function renderStatic() {
 
 const SHOWN = 8;
 const docById = new Map();
-const pages = { docs: null, byId: new Map(), chunks: null, index: null, loading: null };
+const pages = { docs: null, byId: new Map(), chunks: null, index: null, spelling: null, loading: null };
 const smart = { vecs: null, ask: null, loading: null, failures: 0, retryAt: 0 };
 
 // Smart search runs by itself wherever the browser can handle it, and stays out of the way elsewhere.
@@ -248,6 +248,10 @@ const loadPages = () => pages.loading ||= fetch("data/pages.json").then(r => (r.
   pages.chunks = buildPageChunks(found, D.offtopic);
   pages.index = buildIndex(found);
   pages.docs = found;
+  // Misspelled words are only put right when the list of real words is there to protect the ones spelled correctly.
+  return fetch("data/words.json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+    .then(real => { pages.spelling = buildSpelling(spellingTexts(docs, found, D), real); })
+    .catch(err => console.warn("Stavehjælpen kunne ikke hentes:", err));
 }).catch(err => { console.warn("Hæfternes sider kunne ikke hentes:", err); pages.loading = null; });
 const smartFailed = () => { smart.ask = null; smart.failures++; smart.retryAt = Date.now() + 5000; };
 
@@ -256,10 +260,12 @@ const highlightWords = (text, terms) =>
 
 let seq = 0;
 async function search() {
-  const q = $("#q").value.trim(), my = ++seq;
-  if (!q) { $("#results").innerHTML = ""; $("#shint").textContent = ""; return; }
+  const typed = $("#q").value.trim(), my = ++seq;
+  if (!typed) { $("#results").innerHTML = ""; $("#shint").textContent = $("#sfix").textContent = ""; return; }
   if (!pages.docs) await loadPages();
   if (my !== seq) return;
+  const q = pages.spelling ? respellQuery(typed, pages.spelling) : typed;
+  $("#sfix").textContent = q === typed ? "" : `Vi søgte efter "${q}".`;
   if (smartSupported() && !smart.ask) loadSmart();
   const keywords = more => renderKeywords(rankScores(bm25(index, q, D.synonyms)), pages.docs ? pageKeywords(pages.index, q, D.synonyms) : [], q, more);
   if (!smart.ask) { keywords(smart.loading); return; }
